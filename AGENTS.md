@@ -2,6 +2,8 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+- 共通運用の仕組みへの接続: TAS管理ファイルの共通構成・適用条件・skill呼出契約は tas-repository-standard（`registry/standards.yaml`）が所有し、標準の維持と適用は `repository-standard-maintenance` skill に従う。本ファイルはその接続点であり、共通ルールは複製しない。worker の作業入口は [docs/GOAL.md](docs/GOAL.md)・[docs/MILESTONES.md](docs/MILESTONES.md)・[docs/DOT.md](docs/DOT.md)、自律改善の実行規則は [LOOP.md](LOOP.md)。
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。
