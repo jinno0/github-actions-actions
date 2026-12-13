@@ -1,6 +1,6 @@
 # Adoption Metrics Report
 
-**Generated**: 2026-12-06 06:02:49 UTC
+**Generated**: 2026-12-13 11:55:09 UTC
 **Data Source**: metrics/telemetry/telemetry.log
 
 ---
