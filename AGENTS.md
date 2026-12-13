@@ -2,6 +2,9 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+- 共通運用の仕組みへの接続: TAS管理ファイルの共通構成・適用条件・skill呼出契約は[標準catalog](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml)と[repository-standard-maintenance skill](https://github.com/jinno0/tas-repository-standard/blob/main/skills/repository-standard-maintenance/SKILL.md)が所有する。共有規則をこのファイルへ複製しない。
+- 現行の作業: [docs/GOAL.md](docs/GOAL.md) の `## Next Action` が指す [docs/MILESTONES.md](docs/MILESTONES.md) の ready Work 1件だけ。worker 手順の正本は [docs/DOT.md](docs/DOT.md)。1 run の実行規約は [LOOP.md](LOOP.md)。
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。
@@ -30,16 +33,16 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 - **目的**: 何が禁止されているか、何が必須かを理解する
 - **更新頻度**: 極低（基本的に不変）
 
-### 3. hub/runtime.yml（必須）
+### 3. LOOP.md（必須）
 
-- **内容**: 実行設定（時間上限、テストコマンド）
-- **目的**: 実行時の制約を理解する
+- **内容**: 自律改善ループの実行規約（候補選択・時間分割・禁止事項）
+- **目的**: 1 run の実行単位と境界を理解する
+- **位置**: リポジトリルート
 
-### 4. hub/policy/policy.current.md（必須）
+### 4. docs/GOAL.md・docs/MILESTONES.md・docs/DOT.md（必須）
 
-- **内容**: コーディング方針（進化対象）
-- **目的**: どの順序で作業するか、何を優先するかを理解する
-- **更新頻度**: 中（評価結果に基づいて更新）
+- **内容**: 現行ゴール・次の Work・worker 手順
+- **目的**: 実行する Work とその受入条件を特定する
 
 ### 5. README.md（推奨）
 
@@ -57,11 +60,11 @@ AIエージェントがタスクを実行する際は、以下の手順を守っ
    - SYSTEM_CONSTITUTION.md を読む（絶対ルール）
 
 2. **方針決定**
-   - hub/policy/policy.current.md を参照
+   - docs/GOAL.md の `## Next Action` と docs/DOT.md「作業の決め方」を参照
    - 「テスト優先か実装優先か」「どこから触るか」を決定
 
 3. **実行**
-   - hub/templates/prompt_task.md に従って作業
+   - LOOP.md の手順に従って作業
    - 最小差分で変更を加える
 
 4. **検証**
