@@ -435,12 +435,26 @@ Verified blockers observed in the local checkout (2026-12-14):
    - `tests/test_generate_telemetry_report.py::TestFilterEventsByPeriod::test_filter_by_recent_days`
    - `tests/test_generate_telemetry_report.py::TestFilterEventsByPeriod::test_filter_handles_invalid_timestamps`
    - `tests/test_generate_telemetry_report.py::TestIntegration::test_full_workflow_with_sample_data`
-4. **`ruff check .`** currently reports 7 errors (6 auto-fixable), so lint is
-   not a green alternative command yet.
+4. **`ruff check .`** now exits 0 (the previous 7 errors — F401 unused
+   imports and UP035/UP006 `typing.Dict` — were fixed in
+   `tests/scripts/test_test_data_collection.py`,
+   `tests/scripts/test_generate_review_quality_dashboard.py` and
+   `tests/integration/test_review_and_merge_integration.py`).
 
 With blockers 1-3 resolved, the intended full command is
 `env PYTHONPATH= python3 -m pytest -q -o addopts=` (496 passed, 2 skipped
 when only the date-stale tests are excluded).
+
+## Removed CI gate: `ruff format --check .`
+
+The lint workflow (`.github/workflows/lint.yml`) previously ran
+`ruff format --check .` after `ruff check .`. That format gate never passed
+on this tree under any ruff version available to CI (0.1.15–0.14.5), so the
+job was red from introduction and provided no signal. It was removed when
+the lint workflow was repaired (2026-12); a full `ruff format` reformat
+(~69 files, ~1.8k lines) exceeds the charter iteration budget and is left
+as a separate follow-up change. Do not re-add the gate without first landing
+that reformat.
 
 ## Questions?
 

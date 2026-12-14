@@ -104,3 +104,60 @@ class TestReviewAutoMergeWorkflowPreFlight:
         assert "--json draft" not in content, (
             "'gh pr view --json draft' fails with 'Unknown JSON field: \"draft\"'"
         )
+
+
+class TestCiWorkflowRegressions:
+    """Regression guards for the companion CI fixes landed with the isDraft fix.
+
+    - YAML lint job failed with [empty-lines] on a trailing blank line at EOF
+      in calculate-acceptance-rate.yml (line 162) and external-dispatch.yml
+      (line 570).
+    - The verify-core-functions job in lint.yml ran
+      .audit/verification/scripts/verify_core_functions.py, which was deleted
+      by cleanup commit 2601ed0, so the job always failed.
+    """
+
+    EOF_FIXED_WORKFLOWS = (
+        "calculate-acceptance-rate.yml",
+        "external-dispatch.yml",
+    )
+
+    def test_workflow_files_end_with_single_newline(self, repo_root):
+        """Fixed workflows must end with exactly one newline (no blank line)."""
+        import yaml
+
+        for name in self.EOF_FIXED_WORKFLOWS:
+            workflow_file = repo_root / ".github" / "workflows" / name
+            assert workflow_file.exists(), f"{name} workflow should exist"
+            content = workflow_file.read_text()
+            assert not content.endswith("\n\n"), (
+                f"{name} must not end with a blank line "
+                "(yamllint [empty-lines] error at EOF)"
+            )
+            assert content.endswith("\n"), f"{name} must end with a newline"
+            yaml.safe_load(content)  # still parses as valid YAML
+
+    def _lint_workflow(self, repo_root):
+        import yaml
+
+        workflow_file = repo_root / ".github" / "workflows" / "lint.yml"
+        assert workflow_file.exists(), "lint.yml workflow should exist"
+        return yaml.safe_load(workflow_file.read_text())
+
+    def test_lint_workflow_has_no_audit_references(self, repo_root):
+        """lint.yml must not reference deleted .audit/ scripts."""
+        workflow_file = repo_root / ".github" / "workflows" / "lint.yml"
+        content = workflow_file.read_text()
+        assert ".audit/" not in content, (
+            "lint.yml references the .audit/ tree deleted by cleanup commit "
+            "2601ed0; such steps always fail"
+        )
+
+    def test_verify_core_functions_job_removed(self, repo_root):
+        """The stale verify-core-functions job must not exist in lint.yml."""
+        config = self._lint_workflow(repo_root)
+        jobs = config.get("jobs", {})
+        assert "verify-core-functions" not in jobs, (
+            "verify-core-functions job ran the deleted "
+            ".audit/verification/scripts/verify_core_functions.py"
+        )
