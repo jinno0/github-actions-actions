@@ -13,6 +13,10 @@
 
 AIエージェントは、以下のファイルを直接読んでプロジェクト情報を理解してください：
 
+## 計画の入口（TAS管理）
+
+着手する一手は `docs/GOAL.md`（Next Action）、実行Workと受入条件は `docs/MILESTONES.md`、長期方針とPlan IDは `docs/planning/LONG_TERM_DIRECTION.md`、ワーカー指示は `docs/DOT.md` を正本とする。
+
 ## 必読ファイル（この順で読むこと）
 
 以下のファイルを直接読んでください。
