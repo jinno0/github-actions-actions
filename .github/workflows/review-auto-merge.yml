@@ -45,7 +45,7 @@ jobs:
           echo "### Pre-flight Checks" >> $GITHUB_STEP_SUMMARY
 
           # Check if PR is draft
-          IS_DRAFT=$(gh pr view "$PR_NUMBER" --json draft -q '.draft')
+          IS_DRAFT=$(gh pr view "$PR_NUMBER" --json isDraft -q '.isDraft')
           if [ "$IS_DRAFT" = "true" ] && [ "$SKIP_DRAFT" = "true" ]; then
             echo "📝 Draft PR detected - skipping auto-merge" >> $GITHUB_STEP_SUMMARY
             echo "should_skip=true" >> $GITHUB_OUTPUT

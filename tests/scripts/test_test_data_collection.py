@@ -5,11 +5,7 @@ Note: Due to the script's use of hardcoded paths and direct file I/O,
 these tests focus on verifying the data structure rather than full integration testing.
 """
 
-import json
 from datetime import datetime
-from pathlib import Path
-
-import pytest
 
 
 class TestTestDataStructure:

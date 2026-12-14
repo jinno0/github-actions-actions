@@ -73,3 +73,34 @@ class TestReviewAutoMergeIntegration:
 
         assert action_dir.exists(), "Action directory should exist"
         assert (action_dir / "action.yml").exists(), "action.yml should exist"
+
+
+class TestReviewAutoMergeWorkflowPreFlight:
+    """Tests for the review-auto-merge workflow pre-flight checks.
+
+    Regression guard for the pre-flight failure on PR #24: the workflow
+    queried the nonexistent gh CLI JSON field 'draft' (correct: isDraft),
+    making the step exit 1 with 'Unknown JSON field: "draft"'.
+    """
+
+    def _workflow_content(self, repo_root):
+        workflow_file = repo_root / ".github" / "workflows" / "review-auto-merge.yml"
+        assert workflow_file.exists(), "review-auto-merge.yml workflow should exist"
+        return workflow_file.read_text()
+
+    def test_draft_check_uses_isDraft_json_field(self, repo_root):
+        """Draft check must query gh with the valid isDraft JSON field."""
+        content = self._workflow_content(repo_root)
+
+        assert "--json isDraft" in content, (
+            "pre-flight must use 'gh pr view --json isDraft' (gh has no 'draft' JSON field)"
+        )
+        assert "IS_DRAFT=$(gh pr view \"$PR_NUMBER\" --json isDraft -q '.isDraft')" in content
+
+    def test_no_invalid_draft_json_field_in_workflow(self, repo_root):
+        """No gh call may request the nonexistent 'draft' JSON field."""
+        content = self._workflow_content(repo_root)
+
+        assert "--json draft" not in content, (
+            "'gh pr view --json draft' fails with 'Unknown JSON field: \"draft\"'"
+        )

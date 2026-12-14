@@ -567,4 +567,3 @@ jobs:
           output-dir: ${{ github.event.client_payload.output_dir || 'src/' }}
           language: ${{ github.event.client_payload.language || 'python' }}
           claude-model: ${{ github.event.client_payload.model || 'claude-sonnet-4.5' }}
-
