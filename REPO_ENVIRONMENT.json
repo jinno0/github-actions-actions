@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "languages": [
+    "python"
+  ],
+  "generated": {
+    "by": "repository-standard-rollout",
+    "at": "2026-12-14",
+    "evidence": [
+      "pyproject.toml",
+      "pytest.ini",
+      "scripts/",
+      "tests/"
+    ]
+  }
+}
