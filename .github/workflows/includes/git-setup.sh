@@ -1,6 +1,6 @@
 # Reusable git configuration snippet
 # This should be sourced in actions that need to make git commits
-# Usage: Include this in your action's run: block with . .github/workflows/includes/git-setup.yml
+# Usage: Include this in your action's run: block with . .github/workflows/includes/git-setup.sh
 
 # Standard git user configuration (centralized to follow "1情報 = 1変数 = 1変数名" principle)
 git_setup() {
