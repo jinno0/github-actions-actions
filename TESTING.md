@@ -404,6 +404,44 @@ class Test[ActionName]Integration:
 
 We prioritize **speed and maintainability** with structural tests, while recognizing we need **functional tests** for higher confidence. The roadmap outlines how we'll add functional testing incrementally.
 
+## Minimal Runnable Test Command (host environments)
+
+Registered minimal command (verified 2026-12-14, exit code 0, 502 tests collected):
+
+```bash
+env PYTHONPATH= python3 -m pytest -q -o addopts= --collect-only
+```
+
+This command discovers and imports every test module without executing the
+suite, which is the smallest safely runnable verification in a bare host
+environment (only `python3` + `pytest` required, no `pytest-cov`).
+
+### Why the full `python3 -m pytest -q` run is not yet registrable
+
+Verified blockers observed in the local checkout (2026-12-14):
+
+1. **`pytest-cov` missing**: `pytest.ini` `addopts` include `--cov=...`
+   flags, so plain `python3 -m pytest` aborts with
+   `unrecognized arguments` unless `pytest-cov` is installed or addopts are
+   overridden (`-o addopts=`).
+2. **`PYTHONPATH` shadowing**: with `PYTHONPATH=/home/jinno/ai-hub` set, the
+   ai-hub `scripts/` package (which has `__init__.py`) shadows this repo's
+   `scripts/` namespace package during test collection
+   (`ModuleNotFoundError: No module named 'scripts.generate_review_quality_dashboard'`).
+   `env PYTHONPATH=` in the command above clears this.
+3. **4 date-stale tests** fail against the current date because they hardcode
+   2026-02 timestamps as "today":
+   - `tests/test_calculate_acceptance_rate.py::TestCliInterface::test_main_with_sample_data`
+   - `tests/test_generate_telemetry_report.py::TestFilterEventsByPeriod::test_filter_by_recent_days`
+   - `tests/test_generate_telemetry_report.py::TestFilterEventsByPeriod::test_filter_handles_invalid_timestamps`
+   - `tests/test_generate_telemetry_report.py::TestIntegration::test_full_workflow_with_sample_data`
+4. **`ruff check .`** currently reports 7 errors (6 auto-fixable), so lint is
+   not a green alternative command yet.
+
+With blockers 1-3 resolved, the intended full command is
+`env PYTHONPATH= python3 -m pytest -q -o addopts=` (496 passed, 2 skipped
+when only the date-stale tests are excluded).
+
 ## Questions?
 
 See also:
