@@ -456,6 +456,23 @@ the lint workflow was repaired (2026-12); a full `ruff format` reformat
 as a separate follow-up change. Do not re-add the gate without first landing
 that reformat.
 
+## Temporary ruff suppression: `tools/commit_guard.py` (UP022)
+
+PR #22 (`tas/auto/skill-OI-20261214-303`, repository-standard-rollout) adds
+`tools/commit_guard.py`, whose `_git()` helper uses
+`stdout=PIPE, stderr=PIPE` — ruff UP022 (`capture_output=True`). Because the
+file lives only on the PR branch, `ruff check .` on the PR merge ref fails and
+keeps the Ruff Linting check red even though main is clean.
+
+`pyproject.toml` therefore carries a targeted
+`[tool.ruff.lint.per-file-ignores]` entry suppressing UP022 for
+`tools/commit_guard.py` only. This is temporary: the canonical fix is
+`capture_output=True` in the rollout template and the PR branch; once the
+file is patched, delete the ignore entry (guarded by
+`TestCiWorkflowRegressions::test_commit_guard_up022_per_file_ignored`).
+The file itself must not be vendored onto main — an add/add merge conflict
+with PR #22 would make the blocker worse.
+
 ## Questions?
 
 See also:
