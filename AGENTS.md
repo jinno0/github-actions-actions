@@ -2,6 +2,13 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+## 共有運用の仕組みへの接続
+
+- リポ運用標準: tas-repository-standard の `registry/standards.yaml`（共通規約の正本。リポ固有ルールの正本は本リポの各文書）
+- 共通標準の保守・適用スキル: `repository-standard-maintenance`（commit guard・入口構成・GOAL/MILESTONES provisioning）
+- ローカル正本: [LOOP.md](LOOP.md)（継続改善ループ）・[docs/GOAL.md](docs/GOAL.md)（現在の目標）・[docs/MILESTONES.md](docs/MILESTONES.md)（Work と受入状況）・[docs/DOT.md](docs/DOT.md)（作業手順）
+- commit guard: `COMMIT_GUARD.json` + `tools/commit_guard.py`（commit-msg hook。登録必須入口の Git 追跡を検査）
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。
@@ -30,16 +37,15 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 - **目的**: 何が禁止されているか、何が必須かを理解する
 - **更新頻度**: 極低（基本的に不変）
 
-### 3. hub/runtime.yml（必須）
+### 3. LOOP.md（必須）
 
-- **内容**: 実行設定（時間上限、テストコマンド）
-- **目的**: 実行時の制約を理解する
+- **内容**: 自律改善ループ（実行単位・候補優先順位・禁止事項）
+- **目的**: 実行時の制約と 1 回の作業単位を理解する
 
-### 4. hub/policy/policy.current.md（必須）
+### 4. docs/GOAL.md / docs/MILESTONES.md / docs/DOT.md（必須）
 
-- **内容**: コーディング方針（進化対象）
-- **目的**: どの順序で作業するか、何を優先するかを理解する
-- **更新頻度**: 中（評価結果に基づいて更新）
+- **内容**: 現在の目標と次の作業（GOAL）、Work と受入状況（MILESTONES）、作業手順（DOT）
+- **目的**: 今何に着手すべきか、どう検証するかを理解する
 
 ### 5. README.md（推奨）
 
@@ -57,11 +63,11 @@ AIエージェントがタスクを実行する際は、以下の手順を守っ
    - SYSTEM_CONSTITUTION.md を読む（絶対ルール）
 
 2. **方針決定**
-   - hub/policy/policy.current.md を参照
+   - docs/DOT.md を参照
    - 「テスト優先か実装優先か」「どこから触るか」を決定
 
 3. **実行**
-   - hub/templates/prompt_task.md に従って作業
+   - docs/DOT.md の手順に従って作業
    - 最小差分で変更を加える
 
 4. **検証**
