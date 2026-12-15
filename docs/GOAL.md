@@ -1,6 +1,6 @@
 # GOAL
 
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 長期の正本は [PURPOSE.md](../PURPOSE.md) と [.concept/charter.yml](../.concept/charter.yml)、状況は [MILESTONES.md](MILESTONES.md)、ワーカー手順は [DOT.md](DOT.md)、継続作業の規則は [LOOP.md](../LOOP.md)。
 
