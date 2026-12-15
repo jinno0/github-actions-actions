@@ -7,11 +7,11 @@
     "updated_at": "2026-12-15"
   },
   "short_term": {
-    "summary": "pytest の失敗1件（test_calculate_acceptance_rate.py::TestCliInterface::test_main_with_sample_data）を Work GAA-001 として ready 配置。残る test_generate_telemetry_report.py の3件は後続 Work 候補。",
+    "summary": "pytest は全件緑化済み（GAA-001 done）。`ruff check .` の7件のlintエラー修正を Work GAA-002 として ready 配置。MS-002 の外部受入（パイロット導入・レビュー20件以上）はリポ外の利用データ待ち。",
     "source": "docs/GOAL.md",
-    "source_hash": "git-blob:4db86201d9628b640bc6f9ebd4ff463c6ef7c207",
+    "source_hash": "git-blob:62c369901e741f085ecdb0d5bb68fcb35e28561d",
     "updated_at": "2026-12-15",
     "status": "active"
   },
-  "verified_at": "2026-12-15T00:30:00+00:00"
+  "verified_at": "2026-12-15T02:35:00+00:00"
 }

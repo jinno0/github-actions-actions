@@ -4,6 +4,7 @@
 import json
 import sys
 import tempfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 # Add scripts directory to path
@@ -75,21 +76,23 @@ class TestFilterEventsByPeriod:
 
     def test_filter_by_recent_days(self):
         """Test filtering to last N days."""
+        old_timestamp = (datetime.now(UTC) - timedelta(days=365)).isoformat()
+        recent_timestamp = datetime.now(UTC).isoformat()
         events = [
-            {"timestamp": "2026-01-01T00:00:00Z"},  # Old event
-            {"timestamp": "2026-02-04T00:00:00Z"}   # Recent event (today)
+            {"timestamp": old_timestamp},     # Old event
+            {"timestamp": recent_timestamp}   # Recent event (today)
         ]
 
         # Filter to last 7 days - should only get recent event
         filtered = generate_telemetry_report.filter_events_by_period(events, 7)
         assert len(filtered) == 1
-        assert filtered[0]["timestamp"] == "2026-02-04T00:00:00Z"
+        assert filtered[0]["timestamp"] == recent_timestamp
 
     def test_filter_handles_invalid_timestamps(self):
         """Test that events with invalid timestamps are included."""
         events = [
             {"timestamp": "invalid-timestamp"},
-            {"timestamp": "2026-02-04T00:00:00Z"}
+            {"timestamp": datetime.now(UTC).isoformat()}
         ]
 
         filtered = generate_telemetry_report.filter_events_by_period(events, 7)
@@ -224,16 +227,17 @@ class TestIntegration:
         with tempfile.TemporaryDirectory() as tmpdir:
             # Setup: Create sample telemetry.log
             data_path = Path(tmpdir) / "telemetry.log"
+            now = datetime.now(UTC)
             sample_events = [
                 {
                     "action_name": "review-and-merge",
                     "status": "success",
-                    "timestamp": "2026-02-04T00:00:00Z"
+                    "timestamp": now.isoformat()
                 },
                 {
                     "action_name": "auto-refactor",
                     "status": "failure",
-                    "timestamp": "2026-02-04T01:00:00Z",
+                    "timestamp": (now - timedelta(hours=1)).isoformat(),
                     "error_type": "Test error"
                 }
             ]
