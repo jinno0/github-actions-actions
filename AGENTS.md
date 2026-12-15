@@ -2,6 +2,11 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+## TAS共通標準への接続
+
+- 共通運用の仕組みへの接続: TAS管理ファイルの共通構成・適用条件・skill呼出契約は tas-repository-standard の [registry/standards.yaml](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml) と [repository-standard-maintenance skill](https://github.com/jinno0/tas-repository-standard/blob/main/skills/repository-standard-maintenance/SKILL.md) が正本。共有規則をここへ複製しない。
+- 現行ゴールと次の1件は [docs/GOAL.md](docs/GOAL.md) → [docs/MILESTONES.md](docs/MILESTONES.md)、ワーカー標準指示は [docs/DOT.md](docs/DOT.md)、自律改善ループは [LOOP.md](LOOP.md) を参照する。
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。
