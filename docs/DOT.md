@@ -28,6 +28,7 @@ TAS管理ファイルの共通構成と skill 呼出契約は [標準catalog](ht
 ## 検証
 
 - 通常の検証は `pytest -q`（[pytest.ini](../pytest.ini): testpaths=tests、`--cov-fail-under=70`）。[LOOP.md](../LOOP.md) の検証コマンドも同じ。
+- lint ゲートは `ruff check .`（charter の quality_gates: lint+test）。
 - Action 変更時は [AGENTS.md](../AGENTS.md) の Dry Run 検証手順（YAML 構文チェックと構造チェック）を使う。CI 側の検証は `.github/workflows/test-all-actions.yml` が担う。
 - docs/判定成果物だけの変更では製品suiteを再実行しない。
 - 未計測・未確認を 0 や成功へ補完しない。
