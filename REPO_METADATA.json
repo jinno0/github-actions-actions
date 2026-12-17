@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "long_term": {
+    "summary": "組織全体の開発効率と品質を向上させるAIネイティブなGitHub Actionsと標準化ツールを提供するハブとなる。",
+    "source": "PURPOSE.md",
+    "source_hash": "git-blob:27ddab25cfc722d47bc4c74a5cc0e2cfb9ce686e",
+    "updated_at": "2026-12-17"
+  },
+  "short_term": {
+    "summary": "pytest は全件緑化済み（GAA-001 done）。`ruff check .` の7件のlintエラー修正を Work GAA-002 として ready 配置。MS-002 の外部受入（パイロット導入・レビュー20件以上）はリポ外の利用データ待ち。",
+    "source": "docs/GOAL.md",
+    "source_hash": "git-blob:26f48888d50ec876fa0d873c4c0fe67d1d6ee245",
+    "updated_at": "2026-12-17",
+    "status": "active"
+  },
+  "verified_at": "2026-12-17T08:45:00+00:00"
+}
