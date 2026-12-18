@@ -10,6 +10,7 @@ Status: in_progress
 根拠: 2026-12-18 の観測で `pytest -q --no-cov` は 4 failed / 496 passed / 2 skipped（tests/test_calculate_acceptance_rate.py と tests/test_generate_telemetry_report.py）。
 
 ### Work WP-G1-01
+
 Status: ready
 Task: tests/test_calculate_acceptance_rate.py::TestCliInterface::test_main_with_sample_data の失敗（実行時点で 'Acceptance Rate: 0.0%' が出力され '66.67%' を期待）を LOOP.md の規律に従い最小差分で修正する。サンプルデータと対象スクリプトのどちらが正かを確認し、assertion を弱めない。
 Acceptance: `pytest -q --no-cov tests/test_calculate_acceptance_rate.py::TestCliInterface::test_main_with_sample_data` が exit 0 になり、`pytest -q --no-cov` 全体の failed 数が 4 未満になる。
