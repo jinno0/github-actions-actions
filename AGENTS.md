@@ -78,6 +78,12 @@ AIエージェントは以下の場合に人間に報告してください：
 - PURPOSE.md に矛盾するタスクが与えられた場合
 - SYSTEM_CONSTITUTION.md に違反する変更を求められた場合
 
+## 共通運用の仕組みへの接続
+
+- TAS管理ファイルの共通構成・適用条件・skill呼出契約は [tas-repository-standard の標準catalog](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml) が正本。共有規則をこのファイルへ複製しない。
+- 共有標準の保守・対象repoへの適用は `repository-standard-maintenance` skill が担う（上記catalogが適用条件の正本）。
+- 本リポの継続作業は [LOOP.md](LOOP.md)、現行ゴールと次の1件は [docs/GOAL.md](docs/GOAL.md) → [docs/MILESTONES.md](docs/MILESTONES.md)、ワーカー標準指示は [docs/DOT.md](docs/DOT.md) を参照する。
+
 
 # GitHub Actions 開発ノウハウ
 
