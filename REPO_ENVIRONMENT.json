@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "name": "python",
+      "package_manager": "uv",
+      "markers": [
+        "pyproject.toml",
+        "uv.lock",
+        "pytest.ini"
+      ]
+    }
+  ],
+  "generated": {
+    "by": "repo-env-scan/v1",
+    "at": "2026-12-19",
+    "evidence": [
+      "pyproject.toml",
+      "uv.lock",
+      "pytest.ini"
+    ]
+  }
+}
