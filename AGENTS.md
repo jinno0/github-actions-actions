@@ -2,6 +2,10 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+## 共通運用の仕組みへの接続
+
+このリポジトリは TAS 共通のリポジトリ運用標準 [tas-repository-standard](https://github.com/nobu007/tas-repository-standard)（カタログ: [registry/standards.yaml](https://github.com/nobu007/tas-repository-standard/blob/main/registry/standards.yaml)）に従う。標準の変更・適用は `repository-standard-maintenance` スキル経由で行う。現在の作業と受入条件は [docs/GOAL.md](docs/GOAL.md)・[docs/MILESTONES.md](docs/MILESTONES.md)・[docs/DOT.md](docs/DOT.md)、継続作業は [LOOP.md](LOOP.md) を参照。
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。
