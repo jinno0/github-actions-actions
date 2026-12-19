@@ -228,6 +228,7 @@ Current adopters: Seeking pilot projects
 ## 🎯 プロジェクトの目的
 
 詳細なロードマップや現在のステータスについては、[PURPOSE.md](./PURPOSE.md) を参照してください。
+計画と実行の正本: [ORDER.md](./ORDER.md)（長期計画）・[docs/GOAL.md](./docs/GOAL.md)（現在のゴールと次の1件）・[docs/MILESTONES.md](./docs/MILESTONES.md)（実行分解）・[docs/DOT.md](./docs/DOT.md)（ワーカー指示）・[REPO_METADATA.json](./REPO_METADATA.json)（メタデータ投影）。
 
 ## ⚖️ 憲法
 

@@ -1,0 +1,17 @@
+{
+  "long_term": {
+    "source": "ORDER.md",
+    "source_hash": "git-blob:4096257593fd2ce5586d3186e2b6e0e106d24ff8",
+    "summary": "AIネイティブなGitHub Actionsハブとして、緑のテストスイートを回復し（WP-01/02）、採用・テレメトリー証拠（外部依存）を経て組織展開へ到達する。",
+    "updated_at": "2026-12-14"
+  },
+  "schema_version": 1,
+  "short_term": {
+    "source": "docs/GOAL.md",
+    "source_hash": "git-blob:70cfb30459b62765defb4ef0604acda81a160cbe",
+    "status": "in_progress",
+    "summary": "固定日付 fixture が原因の4件のテスト失敗を修正し pytest -q を緑に戻す。WP-01 ready、WP-02 pending（WP-01 依存）。MS-003 は外部依存で blocked。",
+    "updated_at": "2026-12-14"
+  },
+  "verified_at": "2026-12-14T09:31:29Z"
+}
