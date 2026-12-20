@@ -2,6 +2,8 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+- 共通運用の仕組みへの接続: このリポジトリは [tas-repository-standard](https://github.com/jinno0/tas-repository-standard) の [registry/standards.yaml](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml) を標準カタログとする登録済み TAS 対象であり、[repository-standard-maintenance](https://github.com/jinno0/tas-repository-standard/tree/main/skills/repository-standard-maintenance) スキル経由で標準を保守する。worker の入口ガイドは [docs/DOT.md](docs/DOT.md)、実行計画は [docs/GOAL.md](docs/GOAL.md) と [docs/MILESTONES.md](docs/MILESTONES.md)、短期の順序は [ORDER.md](ORDER.md)、bounded run の規則は [LOOP.md](LOOP.md)、commit guard の規則は `COMMIT_GUARD.json`（runner は `tools/commit_guard.py`）を参照する。
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。

@@ -253,10 +253,11 @@ class TestCliInterface:
         """Test main function with sample data."""
         # Create test metrics file
         metrics_file = tmp_path / "metrics.json"
+        now = datetime.now(UTC)
         test_metrics = [
-            {"outcome": "approved", "timestamp": "2026-02-03T00:00:00Z"},
-            {"outcome": "modified", "timestamp": "2026-02-03T01:00:00Z"},
-            {"outcome": "rejected", "timestamp": "2026-02-03T02:00:00Z"},
+            {"outcome": "approved", "timestamp": (now - timedelta(days=1)).isoformat()},
+            {"outcome": "modified", "timestamp": (now - timedelta(days=2)).isoformat()},
+            {"outcome": "rejected", "timestamp": (now - timedelta(days=3)).isoformat()},
         ]
         metrics_file.write_text(json.dumps(test_metrics))
 
