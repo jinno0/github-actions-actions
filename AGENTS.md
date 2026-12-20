@@ -13,6 +13,12 @@
 
 AIエージェントは、以下のファイルを直接読んでプロジェクト情報を理解してください：
 
+## 計画の正本（標準入口）
+
+- **全体計画（長期計画）**: [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)
+- **短期計画**: [ORDER.md](ORDER.md)
+- 実行入口: [docs/GOAL.md](docs/GOAL.md)（Next Action）→ [docs/MILESTONES.md](docs/MILESTONES.md)（Work ID・受入条件）→ [docs/DOT.md](docs/DOT.md)（専任ワーカー指示書）
+
 ## 必読ファイル（この順で読むこと）
 
 以下のファイルを直接読んでください。
