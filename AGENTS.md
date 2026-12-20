@@ -48,6 +48,16 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 1. **PURPOSE.mdを最優先**: このプロジェクトの「なぜ」「何を」「どう」を理解する
 2. **憲法は絶対**: SYSTEM_CONSTITUTION.md のルールは破ってはならない
 
+## 計画正本（dot-milestone-loop）
+
+計画系の正本は以下のチェーンで接続される。作業前にGOALのNext ActionとMILESTONESのWork IDを照合すること。
+
+- 全体計画（長期）: [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)
+- 短期計画: [ORDER.md](ORDER.md)
+- 小作業・受入条件: [docs/MILESTONES.md](docs/MILESTONES.md)
+- 現在のゴール・次アクション: [docs/GOAL.md](docs/GOAL.md)
+- 専任ワーカー指示書: [docs/DOT.md](docs/DOT.md)
+
 ## タスク実行時のワークフロー
 
 AIエージェントがタスクを実行する際は、以下の手順を守ってください：
