@@ -2,6 +2,9 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+- 共通運用の仕組みへの接続: 共通の配置・形式・profile・skill呼出契約は tas-repository-standard（`registry/standards.yaml`）が所有し、標準の維持と適用は `repository-standard-maintenance` skill に従う。本ファイルはその接続点であり、共通ルールは複製しない。
+- ローカルの正本: 短期計画は [ORDER.md](ORDER.md)、継続改善ループは [LOOP.md](LOOP.md)、現行ゴールは [docs/GOAL.md](docs/GOAL.md)、成果は [docs/MILESTONES.md](docs/MILESTONES.md)、ワーカー手引きは [docs/DOT.md](docs/DOT.md) を参照。
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。
