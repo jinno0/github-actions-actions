@@ -43,6 +43,14 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 
 ### 5. README.md（推奨）
 
+### 6. 計画正本（autonomous planning docs）
+
+- 全体計画（長期計画）: [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)
+- 短期計画: [ORDER.md](ORDER.md)
+- 実行単位と受入: [docs/MILESTONES.md](docs/MILESTONES.md)
+- 現在のゴールと次の一手: [docs/GOAL.md](docs/GOAL.md)
+- 専任ワーカー指示書: [docs/DOT_WORKER_INSTRUCTIONS.md](docs/DOT_WORKER_INSTRUCTIONS.md)
+
 ## 読み込み時の注意点
 
 1. **PURPOSE.mdを最優先**: このプロジェクトの「なぜ」「何を」「どう」を理解する
