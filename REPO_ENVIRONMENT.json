@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "name": "python",
+      "version_constraint": ">=3.11",
+      "package_manager": "uv",
+      "markers": [
+        "pyproject.toml",
+        "uv.lock"
+      ]
+    },
+    {
+      "name": "shell",
+      "package_manager": "none",
+      "markers": [
+        "actions/_shared/scripts/validate-template-path.sh",
+        "actions/review-and-merge/scripts/post-comment.sh"
+      ]
+    }
+  ],
+  "toolchain": {
+    "mise": false
+  },
+  "generated": {
+    "by": "repo-env-scan/v1",
+    "at": "2026-12-21",
+    "evidence": [
+      "pyproject.toml",
+      "uv.lock",
+      "pytest.ini",
+      "actions/_shared/scripts/validate-template-path.sh",
+      "actions/review-and-merge/scripts/post-comment.sh"
+    ]
+  }
+}
