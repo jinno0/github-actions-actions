@@ -2,6 +2,8 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
+- 共通運用の仕組みへの接続: 共有標準カタログは tas-repository-standard の `registry/standards.yaml`、適用・修復の経路は `repository-standard-maintenance` スキルが担う。本リポの正本: [docs/GOAL.md](docs/GOAL.md)（現行ゴール）→ [docs/MILESTONES.md](docs/MILESTONES.md)（Work と証拠）、[ORDER.md](ORDER.md)（短期計画）→ [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)（全体計画）、[EVAL.md](EVAL.md)（受入方法）、[docs/DOT.md](docs/DOT.md)（ワーカー手順）、[LOOP.md](LOOP.md)（自律改善ループ）。
+
 ## 実行環境と Claude Code CLI
 
 このリポジトリにおける複雑なロジックや高度な自動化タスク（例：PRの自動レビューやコードの自動修正）は、**self-hosted runner 上で動作する Claude Code CLI (`claude` コマンド)** によって処理されることを前提としています。
@@ -30,12 +32,12 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 - **目的**: 何が禁止されているか、何が必須かを理解する
 - **更新頻度**: 極低（基本的に不変）
 
-### 3. hub/runtime.yml（必須）
+### 3. hub/runtime.yml（存在する場合）
 
 - **内容**: 実行設定（時間上限、テストコマンド）
 - **目的**: 実行時の制約を理解する
 
-### 4. hub/policy/policy.current.md（必須）
+### 4. hub/policy/policy.current.md（存在する場合）
 
 - **内容**: コーディング方針（進化対象）
 - **目的**: どの順序で作業するか、何を優先するかを理解する
@@ -48,6 +50,15 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 1. **PURPOSE.mdを最優先**: このプロジェクトの「なぜ」「何を」「どう」を理解する
 2. **憲法は絶対**: SYSTEM_CONSTITUTION.md のルールは破ってはならない
 
+## 計画正本（Plan canonicals）
+
+- **全体計画（長期）**: [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)
+- **短期計画・Plan ID・次の一手**: [ORDER.md](ORDER.md)
+- **現在のゴールと Next Action**: [docs/GOAL.md](docs/GOAL.md)
+- **Work ID・受入条件・実行分解**: [docs/MILESTONES.md](docs/MILESTONES.md)
+- **専任ワーカー指示書**: [docs/DOT.md](docs/DOT.md)
+- **機械投影**: [REPO_METADATA.json](REPO_METADATA.json)（計画原本を変えるときは同一コミットで更新）
+
 ## タスク実行時のワークフロー
 
 AIエージェントがタスクを実行する際は、以下の手順を守ってください：
@@ -57,11 +68,11 @@ AIエージェントがタスクを実行する際は、以下の手順を守っ
    - SYSTEM_CONSTITUTION.md を読む（絶対ルール）
 
 2. **方針決定**
-   - hub/policy/policy.current.md を参照
+   - hub/policy/policy.current.md を参照（存在する場合）
    - 「テスト優先か実装優先か」「どこから触るか」を決定
 
 3. **実行**
-   - hub/templates/prompt_task.md に従って作業
+   - hub/templates/prompt_task.md に従って作業（存在する場合）
    - 最小差分で変更を加える
 
 4. **検証**

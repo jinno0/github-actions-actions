@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "long_term": {
+    "summary": "組織共通の AI ネイティブ Composite Actions の信頼できる唯一のソースを維持する。",
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:133bffddedf5b77614140b6509b87e5c245ca595",
+    "updated_at": "2026-12-22"
+  },
+  "short_term": {
+    "summary": "pytest -q の失敗 4 件を解消してテストスイートを緑に戻す（MS-001-fix-failing-tests が ready）。",
+    "source": "ORDER.md",
+    "source_hash": "git-blob:05dfae64d2f709a80d4a9058ed3dde33e9456d8a",
+    "updated_at": "2026-12-22",
+    "status": "not_started"
+  },
+  "verified_at": "2026-12-22T08:21:58Z"
+}
