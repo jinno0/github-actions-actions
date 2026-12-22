@@ -48,6 +48,15 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 1. **PURPOSE.mdを最優先**: このプロジェクトの「なぜ」「何を」「どう」を理解する
 2. **憲法は絶対**: SYSTEM_CONSTITUTION.md のルールは破ってはならない
 
+## 計画正本（Plan canonicals）
+
+- **全体計画（長期）**: [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)
+- **短期計画・Plan ID・次の一手**: [ORDER.md](ORDER.md)
+- **現在のゴールと Next Action**: [docs/GOAL.md](docs/GOAL.md)
+- **Work ID・受入条件・実行分解**: [docs/MILESTONES.md](docs/MILESTONES.md)
+- **専任ワーカー指示書**: [docs/DOT.md](docs/DOT.md)
+- **機械投影**: [REPO_METADATA.json](REPO_METADATA.json)（計画原本を変えるときは同一コミットで更新）
+
 ## タスク実行時のワークフロー
 
 AIエージェントがタスクを実行する際は、以下の手順を守ってください：
