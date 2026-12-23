@@ -16,9 +16,10 @@ steps:
   - name: verify
     image: python:3.11
     commands:
-      - python -m pip install ruff==0.17.8 yamllint==1.38.0 pytest==8.4.2 pytest-cov==7.1.0 PyYAML==6.0.3
+      - python -m pip install ruff==0.17.8 yamllint==1.38.0 uv==0.9.8
       - ruff check .
       - ruff format --check .
       - yamllint actions/*/action.yml examples/*.yml .github/workflows/*.yml .woodpecker.yml
-      - python -m pytest -q
-      - python .audit/verification/verify_core_functions.py || { cat .audit/output/verification_result.json && exit 1; }
+      - uv sync --locked --extra dev
+      - .venv/bin/pytest -q
+      - .venv/bin/python .audit/verification/verify_core_functions.py || { cat .audit/output/verification_result.json && exit 1; }
