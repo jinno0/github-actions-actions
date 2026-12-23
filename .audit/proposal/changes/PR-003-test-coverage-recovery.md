@@ -39,6 +39,7 @@ uncovered_scripts:
 """
 Tests for generate_review_quality_dashboard.py script
 """
+
 import json
 import pytest
 from pathlib import Path
@@ -47,8 +48,9 @@ from scripts.generate_review_quality_dashboard import (
     calculate_acceptance_rate,
     generate_dashboard_markdown,
     analyze_trends,
-    identify_rejection_reasons
+    identify_rejection_reasons,
 )
+
 
 def test_load_review_metrics(temp_metrics_file):
     """Test loading review metrics from JSON file"""
@@ -56,53 +58,55 @@ def test_load_review_metrics(temp_metrics_file):
     assert isinstance(metrics, list)
     assert len(metrics) > 0
 
+
 def test_calculate_acceptance_rate():
     """Test acceptance rate calculation"""
     metrics = [
         {"outcome": "approved"},
         {"outcome": "approved"},
         {"outcome": "modified"},
-        {"outcome": "rejected"}
+        {"outcome": "rejected"},
     ]
     rate = calculate_acceptance_rate(metrics)
     assert rate == 50.0  # 2/4 = 50%
+
 
 def test_calculate_acceptance_rate_empty():
     """Test acceptance rate with empty metrics"""
     rate = calculate_acceptance_rate([])
     assert rate == 0.0
 
+
 def test_generate_dashboard_markdown():
     """Test dashboard markdown generation"""
     metrics = [
-        {
-            "outcome": "approved",
-            "timestamp": "2026-02-01T00:00:00Z",
-            "confidence_score": 0.9
-        }
+        {"outcome": "approved", "timestamp": "2026-02-01T00:00:00Z", "confidence_score": 0.9}
     ]
     markdown = generate_dashboard_markdown(metrics)
     assert "# AI Review Quality Dashboard" in markdown
     assert "60.0%" in markdown or "Acceptance Rate" in markdown
 
+
 def test_analyze_trends():
     """Test trend analysis"""
     metrics = [
         {"outcome": "approved", "timestamp": "2026-02-01T00:00:00Z"},
-        {"outcome": "rejected", "timestamp": "2026-02-08T00:00:00Z"}
+        {"outcome": "rejected", "timestamp": "2026-02-08T00:00:00Z"},
     ]
     trends = analyze_trends(metrics)
     assert "weekly_breakdown" in trends
     assert "trend_direction" in trends
 
+
 def test_identify_rejection_reasons():
     """Test rejection reason identification"""
     metrics = [
         {"outcome": "rejected", "rejection_reasons": ["Low quality suggestions"]},
-        {"outcome": "approved"}
+        {"outcome": "approved"},
     ]
     reasons = identify_rejection_reasons(metrics)
     assert "Low quality suggestions" in reasons
+
 
 def test_integration_end_to_end(temp_metrics_file, temp_output_file):
     """Test end-to-end dashboard generation"""

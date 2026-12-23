@@ -28,10 +28,19 @@ def verify_all_actions_exist() -> VerificationResult:
     """Verify all 13 core function actions exist and have action.yml"""
 
     expected_actions = [
-        "review-and-merge", "spec-to-code", "action-fixer", "auto-refactor",
-        "auto-document", "release-notes-ai", "auto-merge", "auto-rebase",
-        "review-auto-merge", "publish-pr", "bulk-merge-prs", "bulk-rebase-prs",
-        "pr-review-enqueuer"
+        "review-and-merge",
+        "spec-to-code",
+        "action-fixer",
+        "auto-refactor",
+        "auto-document",
+        "release-notes-ai",
+        "auto-merge",
+        "auto-rebase",
+        "review-auto-merge",
+        "publish-pr",
+        "bulk-merge-prs",
+        "bulk-rebase-prs",
+        "pr-review-enqueuer",
     ]
 
     actions_dir = Path("actions")
@@ -53,8 +62,10 @@ def verify_all_actions_exist() -> VerificationResult:
         passed=passed,
         actual_output={"present": len(present_actions), "missing": len(missing_actions)},
         expected_output={"present": 13, "missing": 0},
-        interpretation="全13個のActionが存在する" if passed else f"{len(missing_actions)}個のActionが欠落",
-        file_location="actions/"
+        interpretation="全13個のActionが存在する"
+        if passed
+        else f"{len(missing_actions)}個のActionが欠落",
+        file_location="actions/",
     )
 
 
@@ -68,6 +79,7 @@ def verify_yaml_syntax() -> VerificationResult:
     for action_yml in actions_dir.glob("*/action.yml"):
         try:
             import yaml
+
             with open(action_yml) as f:
                 yaml.safe_load(f)
             valid_files.append(str(action_yml))
@@ -83,7 +95,7 @@ def verify_yaml_syntax() -> VerificationResult:
         actual_output={"valid": len(valid_files), "invalid": len(invalid_files)},
         expected_output={"valid": 13, "invalid": 0},
         interpretation=f"全{len(valid_files)}個のaction.ymlが有効なYAML",
-        file_location="actions/*/action.yml"
+        file_location="actions/*/action.yml",
     )
 
 
@@ -101,14 +113,14 @@ def verify_test_coverage() -> VerificationResult:
             expected_output="coverage.json with >= 80% coverage",
             error_message="Run pytest with --cov to generate coverage.json",
             interpretation="カバレッジデータが存在しません",
-            file_location="coverage.json"
+            file_location="coverage.json",
         )
 
     try:
         with open(coverage_json) as f:
             coverage_data = json.load(f)
 
-        total_coverage = coverage_data.get('totals', {}).get('percent_covered', 0)
+        total_coverage = coverage_data.get("totals", {}).get("percent_covered", 0)
         target = 80.0
 
         passed = total_coverage >= target
@@ -120,7 +132,7 @@ def verify_test_coverage() -> VerificationResult:
             actual_output={"coverage_percent": round(total_coverage, 2)},
             expected_output={"coverage_percent": target},
             interpretation=f"テストカバレッジ: {total_coverage:.2f}% (目標: {target}%)",
-            file_location="coverage.json"
+            file_location="coverage.json",
         )
     except Exception as e:
         return VerificationResult(
@@ -131,7 +143,7 @@ def verify_test_coverage() -> VerificationResult:
             expected_output="Valid coverage.json",
             error_message=str(e),
             interpretation=f"カバレッジデータの読み込みに失敗: {e}",
-            file_location="coverage.json"
+            file_location="coverage.json",
         )
 
 
@@ -143,7 +155,7 @@ def verify_documentation_coverage() -> VerificationResult:
     not_documented = []
 
     for action_dir in actions_dir.iterdir():
-        if not action_dir.is_dir() or action_dir.name.startswith('_'):
+        if not action_dir.is_dir() or action_dir.name.startswith("_"):
             continue
 
         has_instructions = (action_dir / "instructions.md").exists()
@@ -154,8 +166,8 @@ def verify_documentation_coverage() -> VerificationResult:
         else:
             not_documented.append(action_dir.name)
 
-    user_facing_actions = [d for d in documented + not_documented if d not in ['lib', '_shared']]
-    documented_count = len([d for d in documented if d not in ['lib', '_shared']])
+    user_facing_actions = [d for d in documented + not_documented if d not in ["lib", "_shared"]]
+    documented_count = len([d for d in documented if d not in ["lib", "_shared"]])
     total_user_facing = len(user_facing_actions)
 
     passed = documented_count >= 13
@@ -167,11 +179,13 @@ def verify_documentation_coverage() -> VerificationResult:
         actual_output={
             "documented": documented_count,
             "total": total_user_facing,
-            "coverage_percent": round(documented_count / total_user_facing * 100, 1) if total_user_facing > 0 else 0
+            "coverage_percent": round(documented_count / total_user_facing * 100, 1)
+            if total_user_facing > 0
+            else 0,
         },
         expected_output={"documented": 13, "total": 13},
         interpretation=f"ドキュメントカバレッジ: {documented_count}/{total_user_facing} ({round(documented_count / total_user_facing * 100, 1)}%)",
-        file_location="actions/*/instructions.md"
+        file_location="actions/*/instructions.md",
     )
 
 
@@ -188,18 +202,27 @@ def verify_spec_to_code() -> VerificationResult:
             actual_output="File not found",
             expected_output="actions/spec-to-code/action.yml",
             interpretation="基本構造が欠落",
-            file_location="actions/spec-to-code/"
+            file_location="actions/spec-to-code/",
         )
 
     try:
         import yaml
+
         with open(action_yml) as f:
             config = yaml.safe_load(f)
 
-        inputs = config.get('inputs', {})
+        inputs = config.get("inputs", {})
         # Check for spec-related input (spec-path, spec-file, specFile, etc.)
-        has_spec_input = any(k for k in inputs.keys() if 'spec' in k.lower() and 'path' in k.lower() or k == 'spec-path')
-        has_output = any(k for k in inputs.keys() if 'output' in k.lower() and 'dir' in k.lower() or k == 'output-dir')
+        has_spec_input = any(
+            k
+            for k in inputs.keys()
+            if "spec" in k.lower() and "path" in k.lower() or k == "spec-path"
+        )
+        has_output = any(
+            k
+            for k in inputs.keys()
+            if "output" in k.lower() and "dir" in k.lower() or k == "output-dir"
+        )
 
         # Check for template
         template_path = Path("actions/spec-to-code/templates/gen_prompt.txt")
@@ -214,15 +237,13 @@ def verify_spec_to_code() -> VerificationResult:
             actual_output={
                 "has_spec_input": has_spec_input,
                 "has_output_dir": has_output,
-                "has_template": has_template
+                "has_template": has_template,
             },
-            expected_output={
-                "has_spec_input": True,
-                "has_output_dir": True,
-                "has_template": True
-            },
-            interpretation="spec-to-codeは正しく構成されている" if passed else "spec-to-codeの構成が不完全",
-            file_location="actions/spec-to-code/"
+            expected_output={"has_spec_input": True, "has_output_dir": True, "has_template": True},
+            interpretation="spec-to-codeは正しく構成されている"
+            if passed
+            else "spec-to-codeの構成が不完全",
+            file_location="actions/spec-to-code/",
         )
     except Exception as e:
         return VerificationResult(
@@ -232,7 +253,7 @@ def verify_spec_to_code() -> VerificationResult:
             actual_output=None,
             error_message=str(e),
             interpretation=f"検証に失敗: {e}",
-            file_location="actions/spec-to-code/"
+            file_location="actions/spec-to-code/",
         )
 
 
@@ -279,8 +300,16 @@ def main():
     results_dict = []
     for r in results:
         r_dict = asdict(r)
-        r_dict['actual_output'] = str(r.actual_output) if not isinstance(r.actual_output, (dict, list, str, int, float, bool, type(None))) else r.actual_output
-        r_dict['expected_output'] = str(r.expected_output) if not isinstance(r.expected_output, (dict, list, str, int, float, bool, type(None))) else r.expected_output
+        r_dict["actual_output"] = (
+            str(r.actual_output)
+            if not isinstance(r.actual_output, (dict, list, str, int, float, bool, type(None)))
+            else r.actual_output
+        )
+        r_dict["expected_output"] = (
+            str(r.expected_output)
+            if not isinstance(r.expected_output, (dict, list, str, int, float, bool, type(None)))
+            else r.expected_output
+        )
         results_dict.append(r_dict)
 
     output_path.write_text(json.dumps(results_dict, ensure_ascii=False, indent=2))
