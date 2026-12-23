@@ -20,7 +20,7 @@ class TestMockClaudeCLI:
             [str(mock_path), "code", "test instruction"],
             capture_output=True,
             text=True,
-            env={**subprocess.os.environ, "MOCK_OUTPUT_DIR": str(tmp_path / "output")}
+            env={**subprocess.os.environ, "MOCK_OUTPUT_DIR": str(tmp_path / "output")},
         )
 
         assert result.returncode == 0
@@ -32,7 +32,7 @@ class TestMockClaudeCLI:
             [str(mock_path), "code", "review this PR"],
             capture_output=True,
             text=True,
-            env={**subprocess.os.environ, "MOCK_SCENARIO": "lgtm"}
+            env={**subprocess.os.environ, "MOCK_SCENARIO": "lgtm"},
         )
 
         assert result.returncode == 0
@@ -45,7 +45,7 @@ class TestMockClaudeCLI:
             [str(mock_path), "code", "review this PR"],
             capture_output=True,
             text=True,
-            env={**subprocess.os.environ, "MOCK_SCENARIO": "request_changes"}
+            env={**subprocess.os.environ, "MOCK_SCENARIO": "request_changes"},
         )
 
         assert result.returncode == 0
@@ -58,7 +58,7 @@ class TestMockClaudeCLI:
             [str(mock_path), "code", "test"],
             capture_output=True,
             text=True,
-            env={**subprocess.os.environ, "MOCK_SCENARIO": "error"}
+            env={**subprocess.os.environ, "MOCK_SCENARIO": "error"},
         )
 
         assert result.returncode == 1
@@ -122,4 +122,5 @@ class TestSecurityChecklist:
         assert "Compliant Rate:" in content
         # Check for compliant rate percentage (e.g., "100%", "95%", etc.)
         import re
-        assert re.search(r'\d+%', content)  # More flexible than hardcoded "100%"
+
+        assert re.search(r"\d+%", content)  # More flexible than hardcoded "100%"

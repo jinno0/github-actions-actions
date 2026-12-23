@@ -135,7 +135,9 @@ class IssueAnalyzer:
                 error_type = type(e).__name__
                 if not fallback_to_keywords:
                     raise ValueError(f"Claude API initialization failed ({error_type}): {e}") from e
-                print(f"Warning: Claude API initialization failed ({error_type}), using keyword-based analysis: {e}")
+                print(
+                    f"Warning: Claude API initialization failed ({error_type}), using keyword-based analysis: {e}"
+                )
         else:
             if not fallback_to_keywords:
                 raise ValueError("ANTHROPIC_API_KEY environment variable is required")
@@ -163,7 +165,7 @@ class IssueAnalyzer:
 
         # Limit length to prevent token abuse
         if len(text) > self.MAX_INPUT_LENGTH:
-            text = text[:self.MAX_INPUT_LENGTH] + "... [truncated]"
+            text = text[: self.MAX_INPUT_LENGTH] + "... [truncated]"
 
         # Remove potentially dangerous content patterns
         # Add any specific sanitization needed for your use case
@@ -181,9 +183,7 @@ class IssueAnalyzer:
             print(
                 f"Warning: Content length ({len(content)}) exceeds maximum ({max_length}), truncating..."
             )
-            content = (
-                content[:max_length] + "\n\n[Content truncated due to excessive length]"
-            )
+            content = content[:max_length] + "\n\n[Content truncated due to excessive length]"
 
         return content
 
@@ -252,17 +252,13 @@ Respond with valid JSON only:
                 analysis_data = json.loads(response_text)
 
             # Convert to our internal types and validate output
-            suggested_body = self._validate_output(
-                analysis_data.get("suggested_body", body or "")
-            )
+            suggested_body = self._validate_output(analysis_data.get("suggested_body", body or ""))
             suggested_title = analysis_data.get("suggested_title", title)
 
             # Validate title length too
             if len(suggested_title) > self.MAX_TITLE_LENGTH:
-                print(
-                    f"Warning: Title length ({len(suggested_title)}) is excessive, truncating..."
-                )
-                suggested_title = suggested_title[:self.MAX_TITLE_LENGTH] + "..."
+                print(f"Warning: Title length ({len(suggested_title)}) is excessive, truncating...")
+                suggested_title = suggested_title[: self.MAX_TITLE_LENGTH] + "..."
 
             return IssueAnalysis(
                 type=self._parse_issue_type(analysis_data.get("type", "unknown")),
@@ -309,10 +305,8 @@ Respond with valid JSON only:
 
         # Validate title length too
         if len(suggested_title) > self.MAX_TITLE_LENGTH:
-            print(
-                f"Warning: Title length ({len(suggested_title)}) is excessive, truncating..."
-            )
-            suggested_title = suggested_title[:self.MAX_TITLE_LENGTH] + "..."
+            print(f"Warning: Title length ({len(suggested_title)}) is excessive, truncating...")
+            suggested_title = suggested_title[: self.MAX_TITLE_LENGTH] + "..."
 
         # Calculate confidence
         confidence_score = self._calculate_confidence(title, body, issue_type)
@@ -416,9 +410,7 @@ Respond with valid JSON only:
 
         return list(components)
 
-    def _identify_missing_info(
-        self, title: str, body: str, issue_type: IssueType
-    ) -> list[str]:
+    def _identify_missing_info(self, title: str, body: str, issue_type: IssueType) -> list[str]:
         """Identify missing information based on issue type"""
         missing = []
         body_lower = body.lower()
@@ -561,9 +553,7 @@ Respond with valid JSON only:
 
         return improved_body
 
-    def _generate_template_body(
-        self, issue_type: IssueType, missing_info: list[str]
-    ) -> str:
+    def _generate_template_body(self, issue_type: IssueType, missing_info: list[str]) -> str:
         """Generate complete body template"""
         templates = self._get_section_templates(issue_type)
 
@@ -660,9 +650,7 @@ Respond with valid JSON only:
 
         return labels
 
-    def _calculate_confidence(
-        self, title: str, body: str, issue_type: IssueType
-    ) -> float:
+    def _calculate_confidence(self, title: str, body: str, issue_type: IssueType) -> float:
         """Calculate confidence score for the analysis"""
         score = 0.0
 

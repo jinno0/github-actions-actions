@@ -58,8 +58,9 @@ from scripts.generate_review_quality_dashboard import (
     generate_dashboard,
     calculate_acceptance_rate,
     generate_outcome_breakdown,
-    format_trend_section
+    format_trend_section,
 )
+
 
 class TestCalculateAcceptanceRate:
     """受入率計算のテスト"""
@@ -85,6 +86,7 @@ class TestCalculateAcceptanceRate:
         with pytest.raises(ValueError):
             calculate_acceptance_rate([])
 
+
 class TestGenerateOutcomeBreakdown:
     """アウトカム集計のテスト"""
 
@@ -98,6 +100,7 @@ class TestGenerateOutcomeBreakdown:
         assert breakdown["approved"] == 2
         assert breakdown["modified"] == 1
         assert breakdown["rejected"] == 0
+
 
 class TestGenerateDashboard:
     """ダッシュボード生成の統合テスト"""
@@ -126,7 +129,7 @@ class TestGenerateDashboard:
 
     def test_generate_dashboard_invalid_json(self, tmp_path):
         metrics_file = tmp_path / "invalid.json"
-        metrics_file.write_text('{invalid json}')
+        metrics_file.write_text("{invalid json}")
 
         output_file = tmp_path / "dashboard.md"
 
@@ -158,18 +161,15 @@ import pytest
 from scripts.test_data_collection import (
     collect_review_data,
     validate_review_entry,
-    deduplicate_entries
+    deduplicate_entries,
 )
+
 
 class TestValidateReviewEntry:
     """レビューエントリ検証のテスト"""
 
     def test_valid_entry(self):
-        entry = {
-            "pr_number": 1,
-            "outcome": "approved",
-            "timestamp": "2026-02-09T12:00:00Z"
-        }
+        entry = {"pr_number": 1, "outcome": "approved", "timestamp": "2026-02-09T12:00:00Z"}
         assert validate_review_entry(entry) is True
 
     def test_missing_required_field(self):
@@ -177,12 +177,9 @@ class TestValidateReviewEntry:
         assert validate_review_entry(entry) is False
 
     def test_invalid_outcome(self):
-        entry = {
-            "pr_number": 1,
-            "outcome": "invalid_outcome",
-            "timestamp": "2026-02-09T12:00:00Z"
-        }
+        entry = {"pr_number": 1, "outcome": "invalid_outcome", "timestamp": "2026-02-09T12:00:00Z"}
         assert validate_review_entry(entry) is False
+
 
 class TestDeduplicateEntries:
     """重複排除のテスト"""
@@ -250,32 +247,35 @@ import subprocess
 import sys
 from pathlib import Path
 
+
 def get_new_python_files():
     """git diffで新規追加されたPythonファイルを取得"""
     result = subprocess.run(
-        ['git', 'diff', '--name-only', '--diff-filter=A', 'origin/main', 'HEAD'],
+        ["git", "diff", "--name-only", "--diff-filter=A", "origin/main", "HEAD"],
         capture_output=True,
-        text=True
+        text=True,
     )
-    return [f for f in result.stdout.split('\n') if f.endswith('.py')]
+    return [f for f in result.stdout.split("\n") if f.endswith(".py")]
+
 
 def check_test_exists(py_file):
     """Pythonファイルに対応するテストファイルが存在するか"""
     path = Path(py_file)
 
     # テスト対象外のディレクトリ
-    if any(excluded in str(path) for excluded in ['tests/', '.venv/', '__pycache__']):
+    if any(excluded in str(path) for excluded in ["tests/", ".venv/", "__pycache__"]):
         return True
 
     # 対応するテストファイルのパス
-    if 'scripts/' in str(path):
-        test_file = Path('tests') / 'scripts' / path.name.replace('.py', '_test.py')
-    elif 'actions/' in str(path):
-        test_file = Path('tests') / 'actions' / path.name.replace('.py', '_test.py')
+    if "scripts/" in str(path):
+        test_file = Path("tests") / "scripts" / path.name.replace(".py", "_test.py")
+    elif "actions/" in str(path):
+        test_file = Path("tests") / "actions" / path.name.replace(".py", "_test.py")
     else:
         return True  # その他のディレクトリは対象外
 
     return test_file.exists()
+
 
 def main():
     new_files = get_new_python_files()
@@ -295,7 +295,8 @@ def main():
     print("✅ All new Python files have corresponding tests.")
     sys.exit(0)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 

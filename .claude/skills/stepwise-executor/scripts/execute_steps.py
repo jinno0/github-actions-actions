@@ -115,9 +115,7 @@ def print_step_header(step: dict[str, Any]):
     print()
 
 
-def execute_step(
-    step: dict[str, Any], progress: dict[str, Any], interactive: bool
-) -> bool:
+def execute_step(step: dict[str, Any], progress: dict[str, Any], interactive: bool) -> bool:
     """
     単一のステップを実行する
 
@@ -141,9 +139,9 @@ def execute_step(
     # 実行プロンプトを生成
     execution_prompt = f"""次のステップを実行してください:
 
-タイトル: {step['title']}
-説明: {step['description']}
-推定作業量: {step['estimated_effort']}
+タイトル: {step["title"]}
+説明: {step["description"]}
+推定作業量: {step["estimated_effort"]}
 
 このステップを完了させるために必要な作業を実行してください。
 完了したら、実行内容をまとめて報告してください。"""
@@ -238,16 +236,12 @@ def execute_all_steps(
         progress["completed_at"] = datetime.now().isoformat()
         print("\n🎉 すべてのステップが完了しました！")
     else:
-        print(
-            f"\n📊 進捗: {progress['completed_steps']}/{progress['total_steps']} ステップ完了"
-        )
+        print(f"\n📊 進捗: {progress['completed_steps']}/{progress['total_steps']} ステップ完了")
 
 
 def main():
     parser = argparse.ArgumentParser(description="分解された中間目標を順次実行します")
-    parser.add_argument(
-        "goal_file", help="分解結果ファイル（decompose_goal.py の出力）"
-    )
+    parser.add_argument("goal_file", help="分解結果ファイル（decompose_goal.py の出力）")
     parser.add_argument(
         "-p",
         "--progress",
@@ -260,9 +254,7 @@ def main():
         action="store_true",
         help="インタラクティブモード（各ステップで入力を求める）",
     )
-    parser.add_argument(
-        "--resume", action="store_true", help="既存の進捗ファイルから再開する"
-    )
+    parser.add_argument("--resume", action="store_true", help="既存の進捗ファイルから再開する")
 
     args = parser.parse_args()
 

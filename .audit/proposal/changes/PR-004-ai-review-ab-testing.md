@@ -51,11 +51,13 @@ A/B Testing Framework for AI Review Prompts
 
 Enables statistical comparison between different prompt versions.
 """
+
 import json
 import os
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict
+
 
 class PromptABTest:
     """Manages A/B testing for review prompts"""
@@ -69,7 +71,7 @@ class PromptABTest:
         """Create A and B prompt variants"""
         return {
             "A": open("prompts/review_prompt_v1.md").read(),  # Control (old)
-            "B": open("prompts/review_prompt_v2.md").read()   # Treatment (new)
+            "B": open("prompts/review_prompt_v2.md").read(),  # Treatment (new)
         }
 
     def assign_variant(self, pr_number: int) -> str:
@@ -86,7 +88,7 @@ class PromptABTest:
             "outcome": outcome["status"],  # approved/modified/rejected
             "confidence_score": outcome.get("confidence", 0.0),
             "suggestions_count": outcome.get("suggestions", 0),
-            "accepted_suggestions": outcome.get("accepted", 0)
+            "accepted_suggestions": outcome.get("accepted", 0),
         }
 
         self.metrics_dir.mkdir(parents=True, exist_ok=True)
@@ -122,13 +124,13 @@ class PromptABTest:
         lift = ((rate_b - rate_a) / rate_a) * 100 if rate_a > 0 else 0
 
         return {
-            "variant_a_acceptance": f"{rate_a*100:.1f}%",
-            "variant_b_acceptance": f"{rate_b*100:.1f}%",
+            "variant_a_acceptance": f"{rate_a * 100:.1f}%",
+            "variant_b_acceptance": f"{rate_b * 100:.1f}%",
             "lift": f"{lift:+.1f}%",
             "sample_size_a": len(variant_a),
             "sample_size_b": len(variant_b),
             "winner": "B" if rate_b > rate_a else "A",
-            "significant": len(variant_a) >= 10 and len(variant_b) >= 10
+            "significant": len(variant_a) >= 10 and len(variant_b) >= 10,
         }
 
     def generate_report(self) -> str:
@@ -144,14 +146,14 @@ class PromptABTest:
 
 | Metric | Variant A (Control) | Variant B (Treatment) |
 |--------|---------------------|----------------------|
-| Acceptance Rate | {stats.get('variant_a_acceptance', 'N/A')} | {stats.get('variant_b_acceptance', 'N/A')} |
-| Sample Size | {stats.get('sample_size_a', 0)} reviews | {stats.get('sample_size_b', 0)} reviews |
+| Acceptance Rate | {stats.get("variant_a_acceptance", "N/A")} | {stats.get("variant_b_acceptance", "N/A")} |
+| Sample Size | {stats.get("sample_size_a", 0)} reviews | {stats.get("sample_size_b", 0)} reviews |
 
 ## Conclusion
 
-**Winner:** Variant {stats.get('winner', 'TBD')}
-**Lift:** {stats.get('lift', 'N/A')}
-**Statistical Significance:** {'Yes' if stats.get('significant') else 'Not yet (need 20+ samples per variant)'}
+**Winner:** Variant {stats.get("winner", "TBD")}
+**Lift:** {stats.get("lift", "N/A")}
+**Statistical Significance:** {"Yes" if stats.get("significant") else "Not yet (need 20+ samples per variant)"}
 
 ## Recommendation
 
@@ -172,6 +174,7 @@ class PromptABTest:
                 return "Variant B shows marginal improvement. Consider refining prompt."
         else:
             return "Variant A (control) performs better. Revert to old prompt."
+
 
 # CLI interface
 if __name__ == "__main__":

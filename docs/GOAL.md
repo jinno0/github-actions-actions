@@ -1,16 +1,13 @@
-# GOAL — github-actions-actions
+# GOAL
 
-現在の目標と次の一手。大目標は [PURPOSE.md](../PURPOSE.md)、絶対ルールは [SYSTEM_CONSTITUTION.md](../SYSTEM_CONSTITUTION.md)、
-マイルストーンと受入状況は [MILESTONES.md](MILESTONES.md)、作業手順は [DOT.md](DOT.md) を参照。
+Updated: 2026-12-24
 
-## Active Goal: 検証スイートの復旧（uv build とテスト収集）
+持続する成果は [長期計画](GOAL_LONG_TERM.md)、短期優先順位は [ORDER.md](../ORDER.md)、状況は [MILESTONES.md](MILESTONES.md)、作業手順は [DOT.md](DOT.md) を参照する。
 
-リポジトリの Python プロジェクトが `uv sync` で setuptools の flat-layout discovery error によりビルド不能
-（2026-12-14 観測: `error: Multiple top-level packages discovered in a flat-layout: ['metrics', 'actions', 'instructions']`）。
-さらに `tests/scripts/` に `__init__.py` がなく、`tests/scripts/test_generate_review_quality_dashboard.py` の
-`scripts.*` import が collection error になる環境がある。MS-001 の受入条件（pytest 全テスト PASS）を
-維持できる状態へ戻す。
+## Active Goal
+
+Plan `GHA-ACTIONS-STABLE-001` の次の判断に使うため、現行版で採用状況と受入率の集計を再現し、対象範囲と欠測を [作業記録](MILESTONES.md) に残す。
 
 ## Next Action
 
-Milestone Work: [restore-verification-suite](MILESTONES.md#work-restore-verification-suite)
+Milestone Work: [MS-002-W1](MILESTONES.md#work-ms-002-w1)

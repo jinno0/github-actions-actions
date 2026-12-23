@@ -1,7 +1,6 @@
 """Tests for the auto-refactor GitHub Action."""
 
 
-
 class TestAutoRefactorAction:
     """Test suite for auto-refactor action."""
 
@@ -61,7 +60,9 @@ class TestAutoRefactorAction:
         content = action_file.read_text()
 
         assert "[ ! -e" in content or "if [ ! -e" in content, "Action should check path exists"
-        assert "Target path not found" in content or "not found" in content, "Action should error if path not found"
+        assert "Target path not found" in content or "not found" in content, (
+            "Action should error if path not found"
+        )
 
     def test_action_validates_template_path(self, action_path):
         """Test that action validates template path."""
@@ -69,7 +70,9 @@ class TestAutoRefactorAction:
         content = action_file.read_text()
 
         assert "validate-template-path.sh" in content, "Action should validate template path"
-        assert "validate_template_path" in content, "Action should call validate_template_path function"
+        assert "validate_template_path" in content, (
+            "Action should call validate_template_path function"
+        )
 
     def test_action_uses_safe_variable_substitution(self, action_path):
         """Test that action uses awk for safe variable substitution."""
@@ -105,6 +108,7 @@ class TestAutoRefactorIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "auto-refactor" / "action.yml"
 
         with open(action_file) as f:

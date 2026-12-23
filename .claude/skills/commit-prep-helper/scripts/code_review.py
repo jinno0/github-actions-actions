@@ -108,9 +108,9 @@ def analyze_security_issues(content: str, file_path: str) -> list[dict[str, Any]
         stripped_line = line.strip()
 
         # Skip comment lines if configured
-        is_comment = stripped_line.startswith(
-            ("#", "//", "/*", "*")
-        ) or stripped_line.endswith("*/")
+        is_comment = stripped_line.startswith(("#", "//", "/*", "*")) or stripped_line.endswith(
+            "*/"
+        )
 
         for pattern_config in security_patterns:
             pattern = pattern_config["pattern"]
@@ -204,11 +204,7 @@ def analyze_complexity(content: str, file_path: str) -> list[dict[str, Any]]:
             lines = remaining_content.split("\n")
             func_lines = 0
             for line in lines[1:]:
-                if (
-                    line.strip()
-                    and not line.startswith(" ")
-                    and not line.startswith("\t")
-                ):
+                if line.strip() and not line.startswith(" ") and not line.startswith("\t"):
                     break
                 func_lines += 1
         else:

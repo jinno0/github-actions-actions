@@ -214,9 +214,7 @@ except ImportError:
 
             return self.get_issue(repo, issue_number)
 
-        def add_comment(
-            self, repo: str, issue_number: int, body: str
-        ) -> dict[str, Any]:
+        def add_comment(self, repo: str, issue_number: int, body: str) -> dict[str, Any]:
             if self.allow_read_only:
                 return {
                     "id": f"dry-run-{issue_number}",

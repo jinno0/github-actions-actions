@@ -30,7 +30,7 @@ def calculate_acceptance_rate(metrics: list[dict[str, Any]]) -> dict[str, Any]:
             "acceptance_rate": 0.0,
             "total_reviews": 0,
             "outcome_breakdown": {},
-            "interpretation": "No reviews to analyze"
+            "interpretation": "No reviews to analyze",
         }
 
     total = len(metrics)
@@ -43,21 +43,22 @@ def calculate_acceptance_rate(metrics: list[dict[str, Any]]) -> dict[str, Any]:
 
     # Calculate acceptance rate
     # Accepted = approved + modified (human made changes but ultimately accepted)
-    accepted_count = (
-        outcome_counts.get("approved", 0) +
-        outcome_counts.get("modified", 0)
-    )
+    accepted_count = outcome_counts.get("approved", 0) + outcome_counts.get("modified", 0)
 
     acceptance_rate = (accepted_count / total * 100) if total > 0 else 0.0
 
     # Calculate other statistics
     avg_suggestions = 0.0
-    suggestions_data = [m.get("suggestions_count", 0) for m in metrics if m.get("suggestions_count")]
+    suggestions_data = [
+        m.get("suggestions_count", 0) for m in metrics if m.get("suggestions_count")
+    ]
     if suggestions_data:
         avg_suggestions = sum(suggestions_data) / len(suggestions_data)
 
     avg_accepted = 0.0
-    accepted_data = [m.get("accepted_count", 0) for m in metrics if m.get("accepted_count") is not None]
+    accepted_data = [
+        m.get("accepted_count", 0) for m in metrics if m.get("accepted_count") is not None
+    ]
     if accepted_data:
         avg_accepted = sum(accepted_data) / len(accepted_data)
 
@@ -80,7 +81,7 @@ def calculate_acceptance_rate(metrics: list[dict[str, Any]]) -> dict[str, Any]:
         "average_suggestions": round(avg_suggestions, 2),
         "average_accepted_suggestions": round(avg_accepted, 2),
         "common_rejection_reasons": common_rejections,
-        "interpretation": get_interpretation(acceptance_rate, total)
+        "interpretation": get_interpretation(acceptance_rate, total),
     }
 
 
@@ -90,6 +91,7 @@ def get_common_items(items: list[str], top_n: int = 5) -> list[dict[str, Any]]:
         return []
 
     from collections import Counter
+
     counter = Counter(items)
 
     return [
@@ -116,7 +118,7 @@ def get_interpretation(acceptance_rate: float, total_reviews: int) -> str:
 def load_metrics_from_file(filepath: str) -> list[dict[str, Any]]:
     """Load metrics from a JSON file."""
     try:
-        with open(filepath, encoding='utf-8') as f:
+        with open(filepath, encoding="utf-8") as f:
             data = json.load(f)
             return data if isinstance(data, list) else []
     except (FileNotFoundError, json.JSONDecodeError):
@@ -124,8 +126,7 @@ def load_metrics_from_file(filepath: str) -> list[dict[str, Any]]:
 
 
 def filter_metrics_by_time(
-    metrics: list[dict[str, Any]],
-    time_period: str = "7d"
+    metrics: list[dict[str, Any]], time_period: str = "7d"
 ) -> list[dict[str, Any]]:
     """Filter metrics by time period."""
     if not metrics:
@@ -134,13 +135,13 @@ def filter_metrics_by_time(
     # Parse time period (e.g., "7d", "24h", "1w")
     now = datetime.now(UTC)
 
-    if time_period.endswith('d'):
+    if time_period.endswith("d"):
         days = int(time_period[:-1])
         cutoff = now - timedelta(days=days)
-    elif time_period.endswith('h'):
+    elif time_period.endswith("h"):
         hours = int(time_period[:-1])
         cutoff = now - timedelta(hours=hours)
-    elif time_period.endswith('w'):
+    elif time_period.endswith("w"):
         weeks = int(time_period[:-1])
         cutoff = now - timedelta(weeks=weeks)
     else:
@@ -156,7 +157,7 @@ def filter_metrics_by_time(
             filtered.append(metric)
         else:
             try:
-                timestamp = datetime.fromisoformat(timestamp_str.replace('Z', '+00:00'))
+                timestamp = datetime.fromisoformat(timestamp_str.replace("Z", "+00:00"))
                 # Both timestamps are timezone-aware - direct comparison
                 if timestamp >= cutoff:
                     filtered.append(metric)
@@ -209,7 +210,7 @@ def generate_quality_report(metrics: list[dict[str, Any]], time_period: str = "7
         report.append("## Common Rejection Reasons")
         report.append("")
         for item in common_rejections:
-            report.append(f"{item['count']}. \"{item['reason']}\" ({item['percentage']}%)")
+            report.append(f'{item["count"]}. "{item["reason"]}" ({item["percentage"]}%)')
         report.append("")
 
     interpretation = stats.get("interpretation", "")
@@ -228,33 +229,26 @@ def main():
         description="Calculate acceptance rate for AI review quality metrics"
     )
     parser.add_argument(
-        "--metrics-file",
-        default="metrics/review_metrics.json",
-        help="Path to metrics JSON file"
+        "--metrics-file", default="metrics/review_metrics.json", help="Path to metrics JSON file"
     )
     parser.add_argument(
-        "--time-period",
-        default="7d",
-        help="Time period to analyze (e.g., 7d, 24h, 1w)"
+        "--time-period", default="7d", help="Time period to analyze (e.g., 7d, 24h, 1w)"
     )
     parser.add_argument(
-        "--output",
-        choices=["json", "report", "summary"],
-        default="summary",
-        help="Output format"
+        "--output", choices=["json", "report", "summary"], default="summary", help="Output format"
     )
     parser.add_argument(
-        "--target-rate",
-        type=float,
-        default=70.0,
-        help="Target acceptance rate (default: 70%%)"
+        "--target-rate", type=float, default=70.0, help="Target acceptance rate (default: 70%%)"
     )
 
     args = parser.parse_args()
 
     # Respect privacy settings - check if telemetry is disabled
     if is_telemetry_disabled():
-        print("Quality metrics analysis is disabled via DISABLE_TELEMETRY environment variable.", file=sys.stderr)
+        print(
+            "Quality metrics analysis is disabled via DISABLE_TELEMETRY environment variable.",
+            file=sys.stderr,
+        )
         return 0
 
     # Load metrics

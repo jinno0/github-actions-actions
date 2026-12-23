@@ -44,10 +44,7 @@ def detect_commit_type(files: list[str], diff_stats: str) -> str:
     file_names = [os.path.basename(f) for f in files]
 
     # Check for specific patterns
-    if any(
-        "package.json" in f or "requirements.txt" in f or "yarn.lock" in f
-        for f in files
-    ):
+    if any("package.json" in f or "requirements.txt" in f or "yarn.lock" in f for f in files):
         return "chore"
 
     if any("README" in f or "CHANGELOG" in f or f.endswith(".md") for f in files):
@@ -202,9 +199,7 @@ def main():
     files_info = get_staged_files_info()
 
     if files_info["total_files"] == 0:
-        print(
-            json.dumps({"success": False, "error": "No staged files found"}, indent=2)
-        )
+        print(json.dumps({"success": False, "error": "No staged files found"}, indent=2))
         return
 
     # Load results from other scripts
@@ -222,9 +217,9 @@ def main():
                     "error": "Quality checks failed. Please fix issues before committing.",
                     "lint_success": lint_result.get("overall_success", False),
                     "test_success": test_result.get("success", False),
-                    "high_severity_issues": review_result.get(
-                        "severity_breakdown", {}
-                    ).get("high", 0),
+                    "high_severity_issues": review_result.get("severity_breakdown", {}).get(
+                        "high", 0
+                    ),
                 },
                 indent=2,
             )
@@ -232,9 +227,7 @@ def main():
         return
 
     # Generate commit message
-    commit_message = generate_commit_message(
-        files_info, lint_result, test_result, review_result
-    )
+    commit_message = generate_commit_message(files_info, lint_result, test_result, review_result)
 
     # Create commit
     commit_result = create_commit(commit_message)
@@ -248,9 +241,9 @@ def main():
                     "tests_passed": test_result.get("success", False),
                     "test_coverage": test_result.get("coverage_percentage", 0),
                     "security_issues": review_result.get("total_issues", 0),
-                    "high_severity_issues": review_result.get(
-                        "severity_breakdown", {}
-                    ).get("high", 0),
+                    "high_severity_issues": review_result.get("severity_breakdown", {}).get(
+                        "high", 0
+                    ),
                 }
             }
         )

@@ -15,9 +15,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 
-def find_metrics_files(
-    root_dir: str = ".", since: datetime | None = None
-) -> list[str]:
+def find_metrics_files(root_dir: str = ".", since: datetime | None = None) -> list[str]:
     """
     Find all metrics JSON files in the repository.
 
@@ -81,9 +79,7 @@ def load_metrics_data(file_paths: list[str]) -> list[dict]:
     return all_metrics
 
 
-def aggregate_metrics(
-    metrics_data: list[dict], action_name: str | None = None
-) -> dict:
+def aggregate_metrics(metrics_data: list[dict], action_name: str | None = None) -> dict:
     """
     Aggregate metrics by action.
 
@@ -115,7 +111,12 @@ def aggregate_metrics(
             }
 
         # Aggregate metrics
-        for key in ["suggestions_made", "suggestions_accepted", "suggestions_rejected", "suggestions_modified"]:
+        for key in [
+            "suggestions_made",
+            "suggestions_accepted",
+            "suggestions_rejected",
+            "suggestions_modified",
+        ]:
             if key in entry.get("metrics", {}):
                 aggregated[action][key] += entry["metrics"][key]
 
@@ -179,9 +180,7 @@ def calculate_overall_metrics(aggregated: dict) -> dict:
     if total > 0:
         overall["acceptance_rate"] = (overall["suggestions_accepted"] / total) * 100
         overall["rejection_rate"] = (overall["suggestions_rejected"] / total) * 100
-        overall["modification_rate"] = (
-            overall["suggestions_modified"] / total
-        ) * 100
+        overall["modification_rate"] = (overall["suggestions_modified"] / total) * 100
     else:
         overall["acceptance_rate"] = 0.0
         overall["rejection_rate"] = 0.0

@@ -91,13 +91,11 @@ def apply_improvements_from_file(
                 }
 
                 # Calculate what would change
-                result["title_changed"] = (
-                    issue_data.get("suggested_title") != issue.title
-                )
+                result["title_changed"] = issue_data.get("suggested_title") != issue.title
                 result["body_changed"] = issue_data.get("suggested_body") != issue.body
-                result["labels_changed"] = set(
-                    issue_data.get("suggested_labels", [])
-                ) != set(issue.labels)
+                result["labels_changed"] = set(issue_data.get("suggested_labels", [])) != set(
+                    issue.labels
+                )
 
             else:
                 # Apply actual updates
@@ -180,19 +178,13 @@ Examples:
     )
 
     parser.add_argument("--repo", required=True, help="Repository in format owner/repo")
-    parser.add_argument(
-        "--token", help="GitHub token (optional, will also check .env file)"
-    )
-    parser.add_argument(
-        "--dry-run", action="store_true", help="Preview changes without applying"
-    )
+    parser.add_argument("--token", help="GitHub token (optional, will also check .env file)")
+    parser.add_argument("--dry-run", action="store_true", help="Preview changes without applying")
 
     subparsers = parser.add_subparsers(dest="action", help="Action to perform")
 
     # Template generation
-    template_parser = subparsers.add_parser(
-        "template", help="Generate improvements template"
-    )
+    template_parser = subparsers.add_parser("template", help="Generate improvements template")
     template_parser.add_argument(
         "--issues",
         nargs="+",
@@ -200,9 +192,7 @@ Examples:
         required=True,
         help="Issue numbers to generate template for",
     )
-    template_parser.add_argument(
-        "--output", help="Output file for template (default: stdout)"
-    )
+    template_parser.add_argument("--output", help="Output file for template (default: stdout)")
 
     # Apply improvements
     apply_parser = subparsers.add_parser("apply", help="Apply improvements from file")

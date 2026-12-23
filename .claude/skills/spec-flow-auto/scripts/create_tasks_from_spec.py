@@ -202,9 +202,7 @@ class SpecToTasksConverter:
 
         return tasks
 
-    def _refine_existing_tasks(
-        self, new_tasks: list[dict], existing_tasks: dict
-    ) -> list[dict]:
+    def _refine_existing_tasks(self, new_tasks: list[dict], existing_tasks: dict) -> list[dict]:
         """既存タスクリストを洗練"""
         # 既存タスクの情報で新しいタスクを補強
         return new_tasks
@@ -213,9 +211,7 @@ class SpecToTasksConverter:
         """優先順位でタスクを整理"""
         priority_order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
-        sorted_tasks = sorted(
-            tasks, key=lambda x: (priority_order.get(x["priority"], 99), x["id"])
-        )
+        sorted_tasks = sorted(tasks, key=lambda x: (priority_order.get(x["priority"], 99), x["id"]))
 
         # 依存関係に基づいてタスクを再配置
         ordered_tasks = []
@@ -227,9 +223,7 @@ class SpecToTasksConverter:
                     continue
 
                 # 依存タスクがすべて処理済みか確認
-                deps_met = all(
-                    dep in processed_ids for dep in task.get("dependencies", [])
-                )
+                deps_met = all(dep in processed_ids for dep in task.get("dependencies", []))
 
                 if deps_met:
                     ordered_tasks.append(task)
@@ -378,9 +372,7 @@ class SpecToTasksConverter:
             json.dumps(integration_data, indent=2, ensure_ascii=False), encoding="utf-8"
         )
 
-    def _write_execution_plan(
-        self, detailed_tasks: list[dict], miyabi_tasks: dict
-    ) -> None:
+    def _write_execution_plan(self, detailed_tasks: list[dict], miyabi_tasks: dict) -> None:
         """実行計画をMarkdownファイルに出力"""
         output_file = self.output_path / "execution_plan.md"
 
@@ -394,36 +386,36 @@ Miyabiフレームワークの7エージェントで自律実行するための�
 ## Task Summary
 
 - **総タスク数**: {len(detailed_tasks)}
-- **総工数**: {sum(t['estimated_hours'] for t in detailed_tasks)}時間
-- **クリティカルパス**: {len([t for t in detailed_tasks if t['priority'] == 'critical'])}タスク
+- **総工数**: {sum(t["estimated_hours"] for t in detailed_tasks)}時間
+- **クリティカルパス**: {len([t for t in detailed_tasks if t["priority"] == "critical"])}タスク
 
 ## Phase-by-Phase Execution
 
 ### Phase 1: Infrastructure Setup (Week 1)
-{self._generate_phase_content([t for t in detailed_tasks if t['type'] in ['technical', 'database']])}
+{self._generate_phase_content([t for t in detailed_tasks if t["type"] in ["technical", "database"]])}
 
 ### Phase 2: Core Development (Week 2-3)
-{self._generate_phase_content([t for t in detailed_tasks if t['type'] in ['development', 'feature']])}
+{self._generate_phase_content([t for t in detailed_tasks if t["type"] in ["development", "feature"]])}
 
 ### Phase 3: Integration & Testing (Week 4)
-{self._generate_phase_content([t for t in detailed_tasks if t['type'] == 'testing'])}
+{self._generate_phase_content([t for t in detailed_tasks if t["type"] == "testing"])}
 
 ### Phase 4: Security & Deployment (Week 5-6)
-{self._generate_phase_content([t for t in detailed_tasks if t['type'] in ['security', 'deployment']])}
+{self._generate_phase_content([t for t in detailed_tasks if t["type"] in ["security", "deployment"]])}
 
 ## Agent Assignment
 
 ### CoordinatorAgent
-{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks['coordinator_tasks']])}
+{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks["coordinator_tasks"]])}
 
 ### IssueAgent
-{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks['issue_agent_tasks']])}
+{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks["issue_agent_tasks"]])}
 
 ### CodeGenAgent
-{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks['codegen_agent_tasks']])}
+{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks["codegen_agent_tasks"]])}
 
 ### TestAgent
-{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks['test_agent_tasks']])}
+{chr(10).join([f"- {task['task_id']}: {task['title']}" for task in miyabi_tasks["test_agent_tasks"]])}
 
 ## Dependencies Graph
 
@@ -455,9 +447,7 @@ Miyabiフレームワークの7エージェントで自律実行するための�
 
         content = ""
         for task in tasks:
-            content += (
-                f"- **{task['id']}**: {task['title']} ({task['estimated_hours']}h)\n"
-            )
+            content += f"- **{task['id']}**: {task['title']} ({task['estimated_hours']}h)\n"
 
         return content
 
@@ -473,9 +463,7 @@ Miyabiフレームワークの7エージェントで自律実行するための�
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Convert SPEC to detailed implementation tasks"
-    )
+    parser = argparse.ArgumentParser(description="Convert SPEC to detailed implementation tasks")
     parser.add_argument("--spec-path", required=True, help="Path to SPEC directory")
     parser.add_argument("--output", required=True, help="Output directory for tasks")
 

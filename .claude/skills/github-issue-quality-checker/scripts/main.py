@@ -246,12 +246,12 @@ class GitHubIssueQualityChecker:
         return f"""# 低品質Issue検出結果
 
 ## Issue情報
-- **番号**: #{issue['number']}
-- **タイトル**: {issue['title']}
-- **状態**: {issue['state']}
-- **作成者**: {issue['user']['login']}
-- **作成日**: {issue['created_at'][:10]}
-- **URL**: {issue['html_url']}
+- **番号**: #{issue["number"]}
+- **タイトル**: {issue["title"]}
+- **状態**: {issue["state"]}
+- **作成者**: {issue["user"]["login"]}
+- **作成日**: {issue["created_at"][:10]}
+- **URL**: {issue["html_url"]}
 
 ## 品質評価
 - **スコア**: {score:.1f}/100 （低いほど品質が低い）
@@ -262,15 +262,15 @@ class GitHubIssueQualityChecker:
 
 ## タイトル
 ```
-{issue['title']}
+{issue["title"]}
 ```
 
 ## 本文（最初200文字）
 ```
-{(issue.get('body') or '')[:200]}...
+{(issue.get("body") or "")[:200]}...
 ```
 ---
-*分析時刻: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*
+*分析時刻: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}*
 """
 
 
@@ -289,9 +289,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        checker = GitHubIssueQualityChecker(
-            token=args.token, repository=args.repository
-        )
+        checker = GitHubIssueQualityChecker(token=args.token, repository=args.repository)
 
         print(f"リポジトリ '{checker.repository}' のIssueを分析中...", file=sys.stderr)
 

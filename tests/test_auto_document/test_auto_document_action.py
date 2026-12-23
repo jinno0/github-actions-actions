@@ -1,7 +1,6 @@
 """Tests for the auto-document GitHub Action."""
 
 
-
 class TestAutoDocumentAction:
     """Test suite for auto-document action."""
 
@@ -28,12 +27,7 @@ class TestAutoDocumentAction:
         content = action_file.read_text()
 
         # All inputs are optional in this action
-        expected_inputs = [
-            "source-path",
-            "doc-path",
-            "claude-model",
-            "doc-prompt-template"
-        ]
+        expected_inputs = ["source-path", "doc-path", "claude-model", "doc-prompt-template"]
 
         for input_name in expected_inputs:
             assert f"{input_name}:" in content, f"Input {input_name} should be defined"
@@ -67,7 +61,9 @@ class TestAutoDocumentAction:
         content = action_file.read_text()
 
         assert "validate-template-path.sh" in content, "Action should validate template path"
-        assert "validate_template_path" in content, "Action should call validate_template_path function"
+        assert "validate_template_path" in content, (
+            "Action should call validate_template_path function"
+        )
 
     def test_action_checks_claude_cli(self, action_path):
         """Test that action checks Claude CLI availability."""
@@ -111,6 +107,7 @@ class TestAutoDocumentIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "auto-document" / "action.yml"
 
         with open(action_file) as f:

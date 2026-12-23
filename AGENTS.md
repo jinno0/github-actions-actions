@@ -2,12 +2,7 @@
 
 このファイルは、AIエージェント（Claude Code等）がこのリポジトリで作業する際に最初に読むべき指示です。
 
-## 共有運用の仕組みへの接続
-
-- リポ運用標準: tas-repository-standard の `registry/standards.yaml`（共通規約の正本。リポ固有ルールの正本は本リポの各文書）
-- 共通標準の保守・適用スキル: `repository-standard-maintenance`（commit guard・入口構成・GOAL/MILESTONES provisioning）
-- ローカル正本: [LOOP.md](LOOP.md)（継続改善ループ）・[docs/GOAL.md](docs/GOAL.md)（現在の目標）・[docs/MILESTONES.md](docs/MILESTONES.md)（Work と受入状況）・[docs/DOT.md](docs/DOT.md)（作業手順）
-- commit guard: `COMMIT_GUARD.json` + `tools/commit_guard.py`（commit-msg hook。登録必須入口の Git 追跡を検査）
+- 共通運用の仕組みへの接続: TAS管理ファイルの共通構成・適用条件は[標準catalog](https://github.com/jinno0/tas-repository-standard/blob/main/registry/standards.yaml)、skill呼出契約は[repository-standard-maintenance skill](https://github.com/jinno0/tas-repository-standard/blob/main/skills/repository-standard-maintenance/SKILL.md)を参照する。計画の正本は [長期計画](docs/GOAL_LONG_TERM.md) → [短期計画](ORDER.md) → [Workと受入条件](docs/MILESTONES.md) → [現在の一手](docs/GOAL.md) → [DOT worker guidance](docs/DOT.md) の順にたどる。自律改善loopは [LOOP.md](LOOP.md) が正本。
 
 ## 実行環境と Claude Code CLI
 
@@ -39,13 +34,13 @@ AIエージェントは、以下のファイルを直接読んでプロジェク
 
 ### 3. LOOP.md（必須）
 
-- **内容**: 自律改善ループ（実行単位・候補優先順位・禁止事項）
-- **目的**: 実行時の制約と 1 回の作業単位を理解する
+- **内容**: 自律改善ループ（候補の優先順位・手順・禁止事項）
+- **目的**: 実行時の制約と作業の選び方を理解する
 
-### 4. docs/GOAL.md / docs/MILESTONES.md / docs/DOT.md（必須）
+### 4. docs/GOAL.md と docs/MILESTONES.md（必須）
 
-- **内容**: 現在の目標と次の作業（GOAL）、Work と受入状況（MILESTONES）、作業手順（DOT）
-- **目的**: 今何に着手すべきか、どう検証するかを理解する
+- **内容**: 現在の一手と Work の受入条件
+- **目的**: どの作業をどの順序で行うかを理解する
 
 ### 5. README.md（推奨）
 
@@ -63,7 +58,7 @@ AIエージェントがタスクを実行する際は、以下の手順を守っ
    - SYSTEM_CONSTITUTION.md を読む（絶対ルール）
 
 2. **方針決定**
-   - docs/DOT.md を参照
+   - docs/GOAL.md の Next Action と LOOP.md の優先順位を参照
    - 「テスト優先か実装優先か」「どこから触るか」を決定
 
 3. **実行**

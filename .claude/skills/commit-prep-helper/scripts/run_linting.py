@@ -56,12 +56,8 @@ def run_eslint() -> dict[str, Any]:
             "success": result.returncode == 0,
             "issues": issues,
             "error_output": result.stderr if result.returncode != 0 else None,
-            "warning_count": len(
-                [issue for issue in issues if issue.get("severity") == 1]
-            ),
-            "error_count": len(
-                [issue for issue in issues if issue.get("severity") == 2]
-            ),
+            "warning_count": len([issue for issue in issues if issue.get("severity") == 1]),
+            "error_count": len([issue for issue in issues if issue.get("severity") == 2]),
         }
     except subprocess.TimeoutExpired:
         return {
@@ -246,9 +242,7 @@ def run_linting() -> dict[str, Any]:
         prettier_result = run_prettier_check()
         results["tools"].extend([eslint_result, prettier_result])
 
-        results["overall_success"] = (
-            eslint_result["success"] and prettier_result["success"]
-        )
+        results["overall_success"] = eslint_result["success"] and prettier_result["success"]
 
     elif project_type == "python":
         # Try different Python linting tools in order of preference
@@ -260,10 +254,7 @@ def run_linting() -> dict[str, Any]:
         # At least one linting tool should pass for formatting
         results["overall_success"] = black_result["success"]
         # Include warnings from flake8/pylint but don't block commit
-        if (
-            not flake8_result["success"]
-            and flake8_result["error_output"] != "flake8 not found"
-        ):
+        if not flake8_result["success"] and flake8_result["error_output"] != "flake8 not found":
             results["overall_success"] = False
 
     else:

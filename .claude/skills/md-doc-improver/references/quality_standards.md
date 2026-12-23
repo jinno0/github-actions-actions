@@ -193,26 +193,26 @@ def calculate_completeness_score(content: str) -> float:
 
     # Check for required sections (0.4 points)
     required_patterns = [
-        r'#\s*(Overview|Purpose|Introduction)',
-        r'##\s*(Installation|Setup|Getting Started)',
-        r'##\s*(Usage|Examples|How to Use)',
-        r'##\s*(Troubleshooting|FAQ|Issues)'
+        r"#\s*(Overview|Purpose|Introduction)",
+        r"##\s*(Installation|Setup|Getting Started)",
+        r"##\s*(Usage|Examples|How to Use)",
+        r"##\s*(Troubleshooting|FAQ|Issues)",
     ]
 
     found_required = sum(1 for pattern in required_patterns if re.search(pattern, content, re.I))
     score += (found_required / len(required_patterns)) * 0.4
 
     # Check for code examples (0.3 points)
-    code_blocks = re.findall(r'```[\s\S]*?```', content)
+    code_blocks = re.findall(r"```[\s\S]*?```", content)
     if code_blocks:
         score += 0.3
 
     # Check for links (0.2 points)
-    if re.search(r'\[.*?\]\(.*?\)', content):
+    if re.search(r"\[.*?\]\(.*?\)", content):
         score += 0.2
 
     # Check for error coverage (0.1 points)
-    error_keywords = ['error', 'exception', 'issue', 'problem', 'troubleshooting']
+    error_keywords = ["error", "exception", "issue", "problem", "troubleshooting"]
     if any(keyword in content.lower() for keyword in error_keywords):
         score += 0.1
 
@@ -340,10 +340,10 @@ The document validator performs automated checks:
 
 ```python
 validation_results = {
-    'structure_issues': [...],      # Missing sections, hierarchy problems
-    'content_issues': [...],        # Missing examples, links
-    'style_issues': [...],          # Formatting, consistency
-    'technical_issues': [...]       # Code syntax, technical accuracy hints
+    "structure_issues": [...],  # Missing sections, hierarchy problems
+    "content_issues": [...],  # Missing examples, links
+    "style_issues": [...],  # Formatting, consistency
+    "technical_issues": [...],  # Code syntax, technical accuracy hints
 }
 ```
 

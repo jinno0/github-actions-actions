@@ -1,41 +1,28 @@
-# DOT.md — github-actions-actions 作業手順（worker guidance）
+# DOT.md — github-actions-actions 専任ワーカー指示書
 
-作業する AI worker が最初に開く手順書。目的は [PURPOSE.md](../PURPOSE.md)、絶対ルールは
-[SYSTEM_CONSTITUTION.md](../SYSTEM_CONSTITUTION.md)、継続改善ループは [LOOP.md](../LOOP.md)、
-現在の目標と次の作業は [GOAL.md](GOAL.md) と [MILESTONES.md](MILESTONES.md)。
+目的は [SYSTEM_CONSTITUTION.md](../SYSTEM_CONSTITUTION.md) と [PURPOSE.md](../PURPOSE.md)、持続する成果は [長期計画](GOAL_LONG_TERM.md)、短期優先順位は [ORDER.md](../ORDER.md)、Work と受入条件は [MILESTONES.md](MILESTONES.md)、実行選択は [GOAL.md](GOAL.md) が正本。AI 作業の入口規約は [AGENTS.md](../AGENTS.md)、自律改善 loop の詳細は [LOOP.md](../LOOP.md) を参照する。この文書は既存 TAS driver の下で使う手順であり、新しい driver・daemon・通知路を作らない。
 
-## このリポジトリの守備範囲
+## 任務と境界
 
-- Composite Actions（`actions/*/action.yml`）とその `templates/`・`examples/`・`instructions/` の保守。
-- メトリクス収集・集計スクリプト（`scripts/`）とテスト（`tests/`）。
-- 管轄外: workflow テンプレート（github-actions-templates）・runner 管理（github-actions-hub）・
-  アプリ固有 CI/CD。SYSTEM_CONSTITUTION.md の非目標を参照。
+- 起動時は GOAL の `Next Action` が指す一意な ready Work だけを選び、その Task・Acceptance・対象範囲を確定する。無関係な backlog や他担当の変更を取り込まない。
+- 権限・保護条件は SYSTEM_CONSTITUTION・AGENTS・LOOP および dispatch の Task Packet に従う。未知の事業参照・作業・権限を推測しない。
+- LOOP.md の禁止事項を守る: push・force-push・履歴改変・タグ/リリース操作・deploy・外部送信・秘密情報の読出し/コミットはしない。対象外リポジトリのファイルは編集しない。
+- commit は変更ファイルのみ・1 件。publish が許可された作業では対象 repo の既存 TAS route で非 draft PR として既存 merge scope へ渡す。default branch へ直接 push しない。CI 待ちを完了扱いにしない。
 
-## 作業の入口
+## 起動・再開
 
-1. [GOAL.md](GOAL.md) の `## Next Action` リンク先 Work（[MILESTONES.md](MILESTONES.md)）を確認し、
-   その Task と Acceptance に従う。
-2. 実行可能な Work が無いときは [LOOP.md](../LOOP.md) の候補順
-   （`python3 -m pytest -q` の失敗 → ソース内 TODO/FIXME → README/docs と実装の不一致）で 1 件を選ぶ。
-3. Action の新規作成・大幅修正では `actions/{name}/`・`examples/{name}-example.yml`・
-   `instructions/{name}.md` の 3 点セットを同期する（[AGENTS.md](../AGENTS.md)「Action構造標準」）。
+1. 現在の worktree・branch/base/head・GOAL の Next Action・Plan Ref・MILESTONES・既存 PR/run を照合する。
+2. Work を `ready / in_progress / waiting / done / not_needed` に分類する。同じ条件で有効な既存 evidence を再利用し、文書や PR の存在だけで done にしない。
+3. 入力・権限・外部結果が欠ける場合は該当 Work だけ waiting にし、解除条件を記録する。
 
-## 検証コマンド
+## 検証
 
-- テスト: `python3 -m pytest -q`（失敗 1 件を直すのが最優先候補）。
-- YAML 構文: `find actions -name 'action.yml' -exec python3 -c "import yaml; yaml.safe_load(open('{}'))" \;`
-- Action 構造（example/instruction 対応）: `tests/integration/test_action_structure.py`。
-- CI の dry run 検証は `.github/workflows/test-all-actions.yml` を参照。
-
-## 安全境界
-
-- [LOOP.md](../LOOP.md) の禁止事項に従う: push / force-push / 履歴改変 / deploy・リリース・対外送信の実行禁止。
-- 秘密（`.env`・トークン・認証情報）の読み出し・コミット禁止。本番 API はモックで検証する。
-- 既存テストを壊したまま commit しない。1 run は 1 改善。
+- 標準の検証入口は `pytest -q`（pytest.ini 管理、coverage 閾値あり）。同一 commit・同一条件の成功証拠は再利用し、未確認分だけを実行する。
+- Action の構造・YAML の変更は AGENTS.md「Dry Run 検証」のローカルテスト手順（YAML 構文チェック・構造チェック・プレースホルダー確認）を使う。文書だけの変更では製品 suite を再実行せず、リンク・見出し・実コマンドを照合する。
+- 失敗時は原因に対応する最小修正と再実行結果を記録し、対象外の修正に広げない。
 
 ## 引き継ぎ
 
-- 成果は説明的な commit として残し、該当 Work の Evidence に検証結果を追記する。
-- 共通リポ運用標準（commit guard・入口構成・GOAL/MILESTONES provisioning）の変更は
-  tas-repository-standard の `repository-standard-maintenance` スキル経由で行う
-  （[AGENTS.md](../AGENTS.md)「共有運用の仕組みへの接続」参照）。
+- checkpoint は既存の TAS task/run metadata・PR・receipt に保存する。repo に独立台帳を作らない。
+- Acceptance を満たしたら依存と ORDER の優先順から次の既存 Work だけを選び、`Status: ready` と GOAL の Next Action を同じ変更で更新する。
+- GOAL に有効な ready Work がない場合、自分で目的や作業を発行せず、不足を具体化して終了する。

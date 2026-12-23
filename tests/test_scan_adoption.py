@@ -86,10 +86,12 @@ class TestTryScanGithubOrg:
 
         mock_search_result = Mock()
         mock_search_result.returncode = 0
-        mock_search_result.stdout = json.dumps([
-            {"name": "repo1", "url": "https://github.com/testorg/repo1"},
-            {"name": "repo2", "url": "https://github.com/testorg/repo2"}
-        ])
+        mock_search_result.stdout = json.dumps(
+            [
+                {"name": "repo1", "url": "https://github.com/testorg/repo1"},
+                {"name": "repo2", "url": "https://github.com/testorg/repo2"},
+            ]
+        )
 
         with patch.dict(os.environ, {"GITHUB_ORG": "testorg"}):
             with patch("subprocess.run") as mock_run:
@@ -124,10 +126,7 @@ class TestTryScanGithubOrg:
 
         with patch.dict(os.environ, {"GITHUB_ORG": "testorg"}):
             with patch("subprocess.run") as mock_run:
-                mock_run.side_effect = [
-                    mock_version_result,
-                    subprocess.TimeoutExpired("gh", 30)
-                ]
+                mock_run.side_effect = [mock_version_result, subprocess.TimeoutExpired("gh", 30)]
                 result = scan_adoption.try_scan_github_org()
                 assert result == []
 
@@ -493,13 +492,8 @@ class TestMainFunction:
         with patch("scan_adoption.generate_adoption_report") as mock_report:
             mock_report.return_value = {
                 "total_adopters": 1,
-                "adopters": [
-                    {
-                        "name": "Project A",
-                        "team": "Team X"
-                    }
-                ],
-                "last_updated": datetime.now().isoformat()
+                "adopters": [{"name": "Project A", "team": "Team X"}],
+                "last_updated": datetime.now().isoformat(),
             }
 
             with patch("scan_adoption.Path") as mock_path_class:
@@ -524,7 +518,7 @@ class TestMainFunction:
             mock_report.return_value = {
                 "total_adopters": 0,
                 "adopters": [],
-                "last_updated": datetime.now().isoformat()
+                "last_updated": datetime.now().isoformat(),
             }
 
             with patch("scan_adoption.Path") as mock_path_class:
@@ -549,7 +543,7 @@ class TestMainFunction:
         with patch("scan_adoption.generate_adoption_report") as mock_report:
             mock_report.return_value = {
                 "total_adopters": 0,
-                "last_updated": datetime.now().isoformat()
+                "last_updated": datetime.now().isoformat(),
             }
 
             with patch("scan_adoption.Path") as mock_path_class:
@@ -579,7 +573,7 @@ class TestMainFunction:
                     {"name": "Project D", "team": "Team W"},
                     {"name": "Project E", "team": "Team V"},
                 ],
-                "last_updated": datetime.now().isoformat()
+                "last_updated": datetime.now().isoformat(),
             }
 
             with patch("scan_adoption.Path") as mock_path_class:
@@ -608,7 +602,7 @@ class TestMainFunction:
         with patch("scan_adoption.generate_adoption_report") as mock_report:
             mock_report.return_value = {
                 "total_adopters": 0,
-                "last_updated": datetime.now().isoformat()
+                "last_updated": datetime.now().isoformat(),
             }
 
             with patch("scan_adoption.Path") as mock_path_class:
@@ -638,7 +632,7 @@ class TestMainFunction:
         with patch("scan_adoption.generate_adoption_report") as mock_report:
             mock_report.return_value = {
                 "total_adopters": 1,
-                "last_updated": datetime.now().isoformat()
+                "last_updated": datetime.now().isoformat(),
             }
 
             with patch("scan_adoption.Path") as mock_path_class:
@@ -668,7 +662,7 @@ class TestScriptExecution:
         with patch("scan_adoption.generate_adoption_report") as mock_report:
             mock_report.return_value = {
                 "total_adopters": 0,
-                "last_updated": datetime.now().isoformat()
+                "last_updated": datetime.now().isoformat(),
             }
 
             with patch("scan_adoption.Path") as mock_path_class:
@@ -696,7 +690,9 @@ class TestEdgeCases:
 
         mock_search_result = Mock()
         mock_search_result.returncode = 0
-        mock_search_result.stdout = json.dumps([{"name": "repo1", "url": "https://github.com/test/repo1"}])
+        mock_search_result.stdout = json.dumps(
+            [{"name": "repo1", "url": "https://github.com/test/repo1"}]
+        )
 
         with patch.dict(os.environ, {"GITHUB_ORG": "testorg"}):
             with patch("subprocess.run") as mock_run:

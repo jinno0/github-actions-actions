@@ -1,7 +1,6 @@
 """Tests for the publish-pr GitHub Action."""
 
 
-
 class TestPublishPrAction:
     """Test suite for publish-pr action."""
 
@@ -67,6 +66,7 @@ class TestPublishPrIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "publish-pr" / "action.yml"
 
         with open(action_file) as f:

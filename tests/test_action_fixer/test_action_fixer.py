@@ -23,12 +23,7 @@ class TestActionFixer:
 
         # action-fixer has no strictly required inputs (all have defaults)
         # Check that important inputs are defined
-        important_inputs = [
-            "github-token",
-            "fail-on-error",
-            "auto-fix",
-            "claude-model"
-        ]
+        important_inputs = ["github-token", "fail-on-error", "auto-fix", "claude-model"]
         for input_name in important_inputs:
             assert f"{input_name}:" in content, f"Input {input_name} should be defined"
 
@@ -44,7 +39,7 @@ class TestActionFixer:
             "auto-fix": "false",
             "claude-model": "sonnet",
             "commit-message": "fix: correct workflow validation issues",
-            "fix-prompt-template": ""
+            "fix-prompt-template": "",
         }
 
         for input_name, _default_value in optional_inputs.items():
@@ -114,8 +109,12 @@ class TestActionFixer:
         content = action_file.read_text()
 
         # Check for AI fix capability
-        assert "claude" in content.lower() or "ai" in content.lower(), "Action should reference Claude/AI"
-        assert "auto-fix" in content.lower() or "auto_fix" in content, "Action should have auto-fix functionality"
+        assert "claude" in content.lower() or "ai" in content.lower(), (
+            "Action should reference Claude/AI"
+        )
+        assert "auto-fix" in content.lower() or "auto_fix" in content, (
+            "Action should have auto-fix functionality"
+        )
 
     def test_template_files_readable(self, action_path):
         """Test that template files are readable."""
@@ -127,7 +126,9 @@ class TestActionFixer:
                     # Try to read the file
                     try:
                         content = template_file.read_text()
-                        assert len(content) > 0, f"Template file {template_file.name} should not be empty"
+                        assert len(content) > 0, (
+                            f"Template file {template_file.name} should not be empty"
+                        )
                     except Exception as e:
                         pytest.fail(f"Template file {template_file.name} is not readable: {e}")
 
@@ -143,7 +144,9 @@ class TestActionFixer:
         assert "description" in action_config, "action.yml should have a description"
         description = action_config["description"]
         assert len(description) > 20, "Description should be meaningful (more than 20 characters)"
-        assert "validate" in description.lower() or "fix" in description.lower(), "Description should mention validation or fixing"
+        assert "validate" in description.lower() or "fix" in description.lower(), (
+            "Description should mention validation or fixing"
+        )
 
 
 class TestActionFixerIntegration:

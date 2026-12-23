@@ -106,9 +106,7 @@ class AgentValidator:
             if not line.strip():
                 consecutive_empty += 1
                 if consecutive_empty > 3:
-                    self.warnings.append(
-                        f"Too many consecutive empty lines at line {i+1}"
-                    )
+                    self.warnings.append(f"Too many consecutive empty lines at line {i + 1}")
                     break
             else:
                 consecutive_empty = 0
@@ -141,9 +139,7 @@ class AgentValidator:
     def _validate_tool_references(self, content: str):
         """Validate tool references in Tool Access section"""
         # Extract tool access section
-        tool_match = re.search(
-            r"## Tool Access\n\n(.*?)(?=\n## |\n$)", content, re.DOTALL
-        )
+        tool_match = re.search(r"## Tool Access\n\n(.*?)(?=\n## |\n$)", content, re.DOTALL)
         if not tool_match:
             self.errors.append("Could not find Tool Access section")
             return
@@ -152,9 +148,7 @@ class AgentValidator:
 
         # Look for tool list items
         tool_lines = [
-            line.strip()
-            for line in tools_content.split("\n")
-            if line.strip().startswith("- ")
+            line.strip() for line in tools_content.split("\n") if line.strip().startswith("- ")
         ]
 
         if not tool_lines:
@@ -217,9 +211,7 @@ class AgentValidator:
             re.search(r"\n- ", workflow_content)
         )
         if not has_steps:
-            self.warnings.append(
-                "Consider using numbered steps or bullet points in workflow"
-            )
+            self.warnings.append("Consider using numbered steps or bullet points in workflow")
 
         # Check for specific action verbs
         action_verbs = [
@@ -234,9 +226,7 @@ class AgentValidator:
         ]
         has_actions = any(verb in workflow_content.lower() for verb in action_verbs)
         if not has_actions:
-            self.warnings.append(
-                "Include specific action verbs in workflow instructions"
-            )
+            self.warnings.append("Include specific action verbs in workflow instructions")
 
         # Check for examples or patterns
         if "example" not in workflow_content.lower():
@@ -266,9 +256,7 @@ class AgentValidator:
         if total_issues == 0:
             print("\n🎉 Perfect! No issues found.")
         else:
-            print(
-                f"\n📊 Summary: {len(self.errors)} error(s), {len(self.warnings)} warning(s)"
-            )
+            print(f"\n📊 Summary: {len(self.errors)} error(s), {len(self.warnings)} warning(s)")
 
 
 def validate_directory(agents_dir: Path):
@@ -317,12 +305,8 @@ def main():
 
     parser = argparse.ArgumentParser(description="Validate agent definition files")
     parser.add_argument("agent_file", nargs="?", help="Specific agent file to validate")
-    parser.add_argument(
-        "--all", action="store_true", help="Validate all agents in the directory"
-    )
-    parser.add_argument(
-        "--directory", help="Agents directory path (default: .claude/agents)"
-    )
+    parser.add_argument("--all", action="store_true", help="Validate all agents in the directory")
+    parser.add_argument("--directory", help="Agents directory path (default: .claude/agents)")
 
     args = parser.parse_args()
 

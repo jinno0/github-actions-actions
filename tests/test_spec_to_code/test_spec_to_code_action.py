@@ -65,8 +65,9 @@ class TestSpecToCodeAction:
         for input_name, default_value in optional_inputs.items():
             assert f"{input_name}:" in content, f"Input {input_name} should be defined"
             # Check for default value (might be with or without quotes)
-            assert f"default: '{default_value}'" in content or f"default: \"{default_value}\"" in content, \
-                f"Input {input_name} should have default {default_value}"
+            assert (
+                f"default: '{default_value}'" in content or f'default: "{default_value}"' in content
+            ), f"Input {input_name} should have default {default_value}"
 
     def test_action_has_path_validation(self, action_path):
         """Test that the action validates paths to prevent directory traversal."""
@@ -89,24 +90,25 @@ class TestSpecToCodeAction:
         """Test that the action validates the spec file."""
         content = self._get_action_content(action_path)
 
-
         # Check for file validation
         assert "[ ! -f" in content or "[[ ! -f" in content, "Action should check if file exists"
-        assert "[ ! -r" in content or "[[ ! -r" in content, "Action should check if file is readable"
+        assert "[ ! -r" in content or "[[ ! -r" in content, (
+            "Action should check if file is readable"
+        )
 
     def test_action_uses_base64_encoding(self, action_path):
         """Test that the action uses base64 encoding for safe content handling."""
         content = self._get_action_content(action_path)
 
-
         # Check for base64 encoding
         assert "base64" in content, "Action should use base64 encoding for safe content handling"
-        assert "base64 -d" in content or "base64 --decode" in content, "Action should decode base64 content"
+        assert "base64 -d" in content or "base64 --decode" in content, (
+            "Action should decode base64 content"
+        )
 
     def test_action_uses_envsubst(self, action_path):
         """Test that the action uses envsubst for safe variable substitution."""
         content = self._get_action_content(action_path)
-
 
         # Check for envsubst usage
         assert "envsubst" in content, "Action should use envsubst for safer variable substitution"
@@ -114,7 +116,6 @@ class TestSpecToCodeAction:
     def test_action_supports_custom_template(self, action_path):
         """Test that the action supports custom generation templates."""
         content = self._get_action_content(action_path)
-
 
         # Check for custom template support
         assert "GEN_PROMPT_TEMPLATE" in content, "Action should accept custom template path"
@@ -124,7 +125,6 @@ class TestSpecToCodeAction:
         """Test that the action invokes Claude Code CLI."""
         content = self._get_action_content(action_path)
 
-
         # Check for Claude CLI invocation
         assert "claude" in content, "Action should invoke Claude CLI"
         assert "--model" in content, "Action should pass model parameter"
@@ -132,7 +132,6 @@ class TestSpecToCodeAction:
     def test_action_sets_environment_variables(self, action_path):
         """Test that the action sets required environment variables."""
         content = self._get_action_content(action_path)
-
 
         # Check for environment variable usage
         assert "GITHUB_ENV" in content, "Action should set GitHub environment variables"
@@ -142,7 +141,6 @@ class TestSpecToCodeAction:
     def test_action_has_error_handling(self, action_path):
         """Test that the action has proper error handling."""
         content = self._get_action_content(action_path)
-
 
         # Check for error handling
         assert "exit 1" in content, "Action should exit on error"
@@ -165,8 +163,9 @@ class TestSpecToCodeAction:
 
         # Check for generation instructions
         content_lower = content.lower()
-        assert any(word in content_lower for word in ["generate", "create", "implement"]), \
+        assert any(word in content_lower for word in ["generate", "create", "implement"]), (
             "Template should mention code generation"
+        )
 
 
 class TestSpecToCodeIntegration:
@@ -198,6 +197,7 @@ class TestSpecToCodeIntegration:
 
         # Try to parse as YAML
         import yaml
+
         with open(action_file) as f:
             try:
                 config = yaml.safe_load(f)
@@ -245,12 +245,13 @@ class TestSpecToCodeIntegration:
         found_languages = [lang for lang in common_languages if lang in content]
 
         # At least some languages should be mentioned
-        assert len(found_languages) > 0, "Template should mention at least some programming languages"
+        assert len(found_languages) > 0, (
+            "Template should mention at least some programming languages"
+        )
 
     def test_action_handles_special_characters(self, action_path):
         """Test that the action can handle special characters in spec content."""
         content = self._get_action_content(action_path)
-
 
         # Check for proper escaping mechanisms
         assert "base64" in content, "Action should use base64 to handle special characters"
@@ -260,7 +261,6 @@ class TestSpecToCodeIntegration:
         """Test that the action properly handles output directory creation."""
         content = self._get_action_content(action_path)
 
-
         # Check for directory creation
         assert "mkdir -p" in content, "Action should create output directory with parents"
         assert "OUTPUT_DIR" in content, "Action should track output directory"
@@ -268,7 +268,6 @@ class TestSpecToCodeIntegration:
     def test_claude_model_parameter(self, action_path):
         """Test that the action properly passes the model parameter."""
         content = self._get_action_content(action_path)
-
 
         # Check for model parameter handling
         assert "MODEL=" in content, "Action should set MODEL variable"
@@ -278,16 +277,21 @@ class TestSpecToCodeIntegration:
         """Test that the workflow steps are in the correct sequence."""
         content = self._get_action_content(action_path)
 
-
         # Steps should be in order: ensure output dir, validate spec, generate code
-        lines = [line.strip() for line in content.split('\n') if line.strip()]
+        lines = [line.strip() for line in content.split("\n") if line.strip()]
 
         # Find key step markers
-        ensure_dir_idx = next((i for i, line in enumerate(lines) if "Ensure output directory exists" in line), -1)
-        validate_spec_idx = next((i for i, line in enumerate(lines) if "Validate Spec Path" in line), -1)
+        ensure_dir_idx = next(
+            (i for i, line in enumerate(lines) if "Ensure output directory exists" in line), -1
+        )
+        validate_spec_idx = next(
+            (i for i, line in enumerate(lines) if "Validate Spec Path" in line), -1
+        )
         generate_code_idx = next((i for i, line in enumerate(lines) if "Generate Code" in line), -1)
 
         assert ensure_dir_idx >= 0, "Should have 'Ensure output directory exists' step"
         assert validate_spec_idx >= 0, "Should have 'Validate Spec Path' step"
         assert generate_code_idx >= 0, "Should have 'Generate Code' step"
-        assert ensure_dir_idx < validate_spec_idx < generate_code_idx, "Steps should be in correct order"
+        assert ensure_dir_idx < validate_spec_idx < generate_code_idx, (
+            "Steps should be in correct order"
+        )

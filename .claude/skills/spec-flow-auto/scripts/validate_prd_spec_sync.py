@@ -85,9 +85,7 @@ class PRDSpecValidator:
             )
 
         result["checks"]["file_existence"] = check_result
-        print(
-            f"{'✅' if check_result['passed'] else '❌'} File existence check completed"
-        )
+        print(f"{'✅' if check_result['passed'] else '❌'} File existence check completed")
 
     def _check_content_coverage(self, result: dict) -> None:
         """内容網羅性チェック"""
@@ -112,9 +110,7 @@ class PRDSpecValidator:
         coverage_check = self._analyze_keyword_coverage(prd_content, spec_content)
 
         # 要件網羅性チェック
-        requirements_check = self._analyze_requirements_coverage(
-            prd_content, spec_content
-        )
+        requirements_check = self._analyze_requirements_coverage(prd_content, spec_content)
 
         check_result = {
             "passed": coverage_check["passed"] and requirements_check["passed"],
@@ -148,9 +144,7 @@ class PRDSpecValidator:
                 )
 
         result["checks"]["content_coverage"] = check_result
-        print(
-            f"{'✅' if check_result['passed'] else '❌'} Content coverage check completed"
-        )
+        print(f"{'✅' if check_result['passed'] else '❌'} Content coverage check completed")
 
     def _check_technical_consistency(self, result: dict) -> None:
         """技術的一貫性チェック"""
@@ -187,9 +181,7 @@ class PRDSpecValidator:
                 )
 
         result["checks"]["technical_consistency"] = check_result
-        print(
-            f"{'✅' if check_result['passed'] else '❌'} Technical consistency check completed"
-        )
+        print(f"{'✅' if check_result['passed'] else '❌'} Technical consistency check completed")
 
     def _check_task_coverage(self, result: dict) -> None:
         """タスク網羅性チェック"""
@@ -225,9 +217,7 @@ class PRDSpecValidator:
             )
 
         result["checks"]["task_coverage"] = check_result
-        print(
-            f"{'✅' if check_result['passed'] else '❌'} Task coverage check completed"
-        )
+        print(f"{'✅' if check_result['passed'] else '❌'} Task coverage check completed")
 
     def _extract_prd_content(self) -> dict:
         """PRDからキーコンテンツを抽出"""
@@ -323,15 +313,11 @@ class PRDSpecValidator:
 
         # 数字付きリスト
         numbered_items = re.findall(r"^\d+\.\s+(.+)$", text, re.MULTILINE)
-        requirements.extend(
-            [req.strip() for req in numbered_items if len(req.strip()) > 20]
-        )
+        requirements.extend([req.strip() for req in numbered_items if len(req.strip()) > 20])
 
         # 箇条書き
         bullet_items = re.findall(r"^[•\-\*]\s+(.+)$", text, re.MULTILINE)
-        requirements.extend(
-            [req.strip() for req in bullet_items if len(req.strip()) > 20]
-        )
+        requirements.extend([req.strip() for req in bullet_items if len(req.strip()) > 20])
 
         return requirements[:20]  # 上位20個
 
@@ -346,9 +332,7 @@ class PRDSpecValidator:
         coverage = prd_keywords.intersection(spec_keywords)
         missing = prd_keywords - spec_keywords
 
-        coverage_percentage = (
-            (len(coverage) / len(prd_keywords) * 100) if prd_keywords else 100
-        )
+        coverage_percentage = (len(coverage) / len(prd_keywords) * 100) if prd_keywords else 100
 
         return {
             "passed": coverage_percentage >= 70,  # 70%以上で合格
@@ -359,9 +343,7 @@ class PRDSpecValidator:
             "coverage_percentage": coverage_percentage,
         }
 
-    def _analyze_requirements_coverage(
-        self, prd_content: dict, spec_content: dict
-    ) -> dict:
+    def _analyze_requirements_coverage(self, prd_content: dict, spec_content: dict) -> dict:
         """要件網羅性を分析"""
         prd_requirements = prd_content["requirements"]
 
@@ -375,9 +357,7 @@ class PRDSpecValidator:
         coverage_count = 0
         for prd_req in prd_requirements:
             for spec_req in spec_requirements:
-                similarity = SequenceMatcher(
-                    None, prd_req.lower(), spec_req.lower()
-                ).ratio()
+                similarity = SequenceMatcher(None, prd_req.lower(), spec_req.lower()).ratio()
                 if similarity > 0.6:  # 60%以上の類似度で対応とみなす
                     coverage_count += 1
                     break
@@ -494,8 +474,7 @@ class PRDSpecValidator:
 
         # タイムラインのチェック
         has_timeline = any(
-            keyword in tasks_content.lower()
-            for keyword in ["week", "timeline", "schedule"]
+            keyword in tasks_content.lower() for keyword in ["week", "timeline", "schedule"]
         )
 
         return {
@@ -565,46 +544,46 @@ class PRDSpecValidator:
         report = f"""# PRD-SPEC Validation Report
 
 ## Summary
-- **Validation Timestamp**: {validation_result['timestamp']}
-- **Overall Status**: {validation_result['overall_status'].upper()}
-- **PRD File**: {validation_result['prd_file']}
-- **Spec Path**: {validation_result['spec_path']}
+- **Validation Timestamp**: {validation_result["timestamp"]}
+- **Overall Status**: {validation_result["overall_status"].upper()}
+- **PRD File**: {validation_result["prd_file"]}
+- **Spec Path**: {validation_result["spec_path"]}
 
 ## Quality Metrics
-- **Completeness Score**: {validation_result['quality_metrics']['completeness_score']:.1f}/100
-- **Consistency Score**: {validation_result['quality_metrics']['consistency_score']:.1f}/100
-- **Detail Score**: {validation_result['quality_metrics']['detail_score']:.1f}/100
-- **Overall Score**: {validation_result['quality_metrics']['overall_score']:.1f}/100
+- **Completeness Score**: {validation_result["quality_metrics"]["completeness_score"]:.1f}/100
+- **Consistency Score**: {validation_result["quality_metrics"]["consistency_score"]:.1f}/100
+- **Detail Score**: {validation_result["quality_metrics"]["detail_score"]:.1f}/100
+- **Overall Score**: {validation_result["quality_metrics"]["overall_score"]:.1f}/100
 
 ## Detailed Results
 
 ### File Existence Check
-{self._format_check_result(validation_result.get('checks', {}).get('file_existence', {}))}
+{self._format_check_result(validation_result.get("checks", {}).get("file_existence", {}))}
 
 ### Content Coverage Check
-{self._format_check_result(validation_result.get('checks', {}).get('content_coverage', {}))}
+{self._format_check_result(validation_result.get("checks", {}).get("content_coverage", {}))}
 
 ### Technical Consistency Check
-{self._format_check_result(validation_result.get('checks', {}).get('technical_consistency', {}))}
+{self._format_check_result(validation_result.get("checks", {}).get("technical_consistency", {}))}
 
 ### Task Coverage Check
-{self._format_check_result(validation_result.get('checks', {}).get('task_coverage', {}))}
+{self._format_check_result(validation_result.get("checks", {}).get("task_coverage", {}))}
 
-## Issues Found ({len(validation_result['issues'])})
+## Issues Found ({len(validation_result["issues"])})
 """
 
         for i, issue in enumerate(validation_result["issues"], 1):
             report += f"""
-### {i}. {issue['type'].replace('_', ' ').title()}
-- **Severity**: {issue['severity'].upper()}
-- **Description**: {issue['description']}
-- **Recommendation**: {issue['recommendation']}
+### {i}. {issue["type"].replace("_", " ").title()}
+- **Severity**: {issue["severity"].upper()}
+- **Description**: {issue["description"]}
+- **Recommendation**: {issue["recommendation"]}
 """
 
         report += f"""
 
 ## Recommendations
-{chr(10).join([f"- {rec}" for rec in validation_result['recommendations']])}
+{chr(10).join([f"- {rec}" for rec in validation_result["recommendations"]])}
 
 ---
 Generated by Spec Flow Auto Validator

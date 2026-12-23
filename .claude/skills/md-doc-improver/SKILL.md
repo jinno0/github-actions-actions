@@ -241,18 +241,18 @@ The skill automatically adapts its evaluation criteria based on document content
 #### API Documentation Focus
 ```python
 api_weights = {
-    'technical': 0.6,    # Higher emphasis on accuracy
-    'ux': 0.2,          # Lower emphasis on educational aspects
-    'educational': 0.2  # Lower emphasis on learning progression
+    "technical": 0.6,  # Higher emphasis on accuracy
+    "ux": 0.2,  # Lower emphasis on educational aspects
+    "educational": 0.2,  # Lower emphasis on learning progression
 }
 ```
 
 #### Tutorial Documentation Focus
 ```python
 tutorial_weights = {
-    'technical': 0.2,    # Lower emphasis on deep technical accuracy
-    'ux': 0.3,          # Higher emphasis on user experience
-    'educational': 0.5  # Highest emphasis on learning effectiveness
+    "technical": 0.2,  # Lower emphasis on deep technical accuracy
+    "ux": 0.3,  # Higher emphasis on user experience
+    "educational": 0.5,  # Highest emphasis on learning effectiveness
 }
 ```
 

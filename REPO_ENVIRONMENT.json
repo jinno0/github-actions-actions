@@ -5,18 +5,40 @@
       "name": "python",
       "package_manager": "uv",
       "markers": [
-        "uv.lock",
-        "pyproject.toml"
+        "pyproject.toml",
+        "uv.lock"
       ],
       "version_constraint": ">=3.11"
+    },
+    {
+      "name": "yaml",
+      "markers": [
+        "actions/*/action.yml",
+        ".github/workflows/*.yml",
+        "examples/*.yml"
+      ]
+    },
+    {
+      "name": "shell",
+      "markers": [
+        "actions/*/scripts/*.sh"
+      ]
     }
   ],
   "generated": {
     "by": "repo-env-scan/v1",
-    "at": "2026-12-14",
+    "at": "2026-12-24",
     "evidence": [
       "pyproject.toml",
-      "uv.lock"
+      "uv.lock",
+      "pytest.ini",
+      ".pre-commit-config.yaml",
+      ".yamllint"
     ]
+  },
+  "toolchain": {
+    "pre_commit": true,
+    "ruff": true,
+    "yamllint": true
   }
 }
