@@ -1,7 +1,6 @@
 """Tests for the auto-rebase GitHub Action."""
 
 
-
 class TestAutoRebaseAction:
     """Test suite for auto-rebase action."""
 
@@ -39,7 +38,9 @@ class TestAutoRebaseAction:
         assert "default: 'sonnet'" in content, "claude-model should default to 'sonnet'"
 
         assert "rebase-strategy:" in content
-        assert "default: 'interactive'" in content, "rebase-strategy should default to 'interactive'"
+        assert "default: 'interactive'" in content, (
+            "rebase-strategy should default to 'interactive'"
+        )
 
     def test_action_has_outputs(self, action_path):
         """Test that action defines outputs."""
@@ -80,6 +81,7 @@ class TestAutoRebaseIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "auto-rebase" / "action.yml"
 
         with open(action_file) as f:

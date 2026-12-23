@@ -30,17 +30,17 @@ class TestLoadTelemetryData:
                 "action_name": "review-and-merge",
                 "status": "success",
                 "timestamp": "2026-02-04T00:00:00Z",
-                "repository_anonymous_id": "abc123def456"
+                "repository_anonymous_id": "abc123def456",
             },
             {
                 "action_name": "auto-refactor",
                 "status": "failure",
                 "timestamp": "2026-02-04T01:00:00Z",
-                "repository_anonymous_id": "def456ghi789"
-            }
+                "repository_anonymous_id": "def456ghi789",
+            },
         ]
 
-        with open(data_path, 'w') as f:
+        with open(data_path, "w") as f:
             for event in sample_events:
                 f.write(json.dumps(event) + "\n")
 
@@ -54,9 +54,9 @@ class TestLoadTelemetryData:
         """Test that invalid JSON lines are skipped gracefully."""
         data_path = tmp_path / "telemetry.log"
 
-        with open(data_path, 'w') as f:
+        with open(data_path, "w") as f:
             f.write('{"valid": "event"}\n')
-            f.write('invalid json line\n')
+            f.write("invalid json line\n")
             f.write('{"another": "event"}\n')
 
         events = generate_adoption_report.load_telemetry_data(data_path)
@@ -70,10 +70,10 @@ class TestLoadTelemetryData:
         """Test that empty lines are skipped gracefully."""
         data_path = tmp_path / "telemetry.log"
 
-        with open(data_path, 'w') as f:
+        with open(data_path, "w") as f:
             f.write('{"event": "1"}\n')
-            f.write('\n')
-            f.write('   \n')
+            f.write("\n")
+            f.write("   \n")
             f.write('{"event": "2"}\n')
 
         events = generate_adoption_report.load_telemetry_data(data_path)
@@ -96,10 +96,7 @@ class TestFilterEventsByPeriod:
 
     def test_filter_with_zero_days_returns_all(self):
         """Test that days=0 returns all events."""
-        events = [
-            {"timestamp": "2026-01-01T00:00:00Z"},
-            {"timestamp": "2026-02-01T00:00:00Z"}
-        ]
+        events = [{"timestamp": "2026-01-01T00:00:00Z"}, {"timestamp": "2026-02-01T00:00:00Z"}]
 
         filtered = generate_adoption_report.filter_events_by_period(events, 0)
         assert len(filtered) == 2
@@ -111,7 +108,7 @@ class TestFilterEventsByPeriod:
         # timestamps to timezone-aware, so we just test that it doesn't crash
         events = [
             {"timestamp": "2025-01-01T00:00:00Z"},  # Old event
-            {"timestamp": "2026-12-31T23:59:59Z"}   # Future event (definitely recent)
+            {"timestamp": "2026-12-31T23:59:59Z"},  # Future event (definitely recent)
         ]
 
         filtered = generate_adoption_report.filter_events_by_period(events, 30)
@@ -122,7 +119,7 @@ class TestFilterEventsByPeriod:
         """Test that events with invalid timestamps are skipped."""
         events = [
             {"timestamp": "invalid-timestamp"},
-            {"timestamp": "2026-12-31T23:59:59Z"}  # Future timestamp
+            {"timestamp": "2026-12-31T23:59:59Z"},  # Future timestamp
         ]
 
         filtered = generate_adoption_report.filter_events_by_period(events, 7)
@@ -134,7 +131,7 @@ class TestFilterEventsByPeriod:
         """Test that events without timestamps are skipped."""
         events = [
             {"action_name": "test"},  # No timestamp
-            {"timestamp": "2026-12-31T23:59:59Z", "action_name": "test2"}
+            {"timestamp": "2026-12-31T23:59:59Z", "action_name": "test2"},
         ]
 
         filtered = generate_adoption_report.filter_events_by_period(events, 7)
@@ -147,7 +144,7 @@ class TestFilterEventsByPeriod:
         events = [
             {"timestamp": "2099-01-01T00:00:00Z"},
             {"timestamp": "2099-01-08T00:00:00Z"},
-            {"timestamp": "2099-01-09T00:00:00Z"}
+            {"timestamp": "2099-01-09T00:00:00Z"},
         ]
 
         # Filter to 7 days - just verify it runs without error
@@ -174,7 +171,7 @@ class TestCalculateUniqueRepos:
             {"repository_anonymous_id": "repo1"},
             {"repository_anonymous_id": "repo2"},
             {"repository_anonymous_id": "repo1"},  # Duplicate
-            {"repository_anonymous_id": "repo3"}
+            {"repository_anonymous_id": "repo3"},
         ]
 
         count = generate_adoption_report.calculate_unique_repos(events)
@@ -187,7 +184,7 @@ class TestCalculateUniqueRepos:
             {"repository_anonymous_id": "unknown"},
             {"repository_anonymous_id": "repo2"},
             {"repository_anonymous_id": "unknown"},
-            {"repository_anonymous_id": "repo1"}
+            {"repository_anonymous_id": "repo1"},
         ]
 
         count = generate_adoption_report.calculate_unique_repos(events)
@@ -198,7 +195,7 @@ class TestCalculateUniqueRepos:
         events = [
             {"repository_anonymous_id": "repo1"},
             {"action_name": "test"},  # No repo_id
-            {"repository_anonymous_id": "repo2"}
+            {"repository_anonymous_id": "repo2"},
         ]
 
         count = generate_adoption_report.calculate_unique_repos(events)
@@ -216,22 +213,10 @@ class TestCalculateActionUsage:
     def test_calculate_usage_by_action(self):
         """Test calculating action usage breakdown."""
         events = [
-            {
-                "action_name": "action-a",
-                "repository_anonymous_id": "repo1"
-            },
-            {
-                "action_name": "action-a",
-                "repository_anonymous_id": "repo2"
-            },
-            {
-                "action_name": "action-b",
-                "repository_anonymous_id": "repo1"
-            },
-            {
-                "action_name": "action-a",
-                "repository_anonymous_id": "repo1"
-            }
+            {"action_name": "action-a", "repository_anonymous_id": "repo1"},
+            {"action_name": "action-a", "repository_anonymous_id": "repo2"},
+            {"action_name": "action-b", "repository_anonymous_id": "repo1"},
+            {"action_name": "action-a", "repository_anonymous_id": "repo1"},
         ]
 
         usage = generate_adoption_report.calculate_action_usage(events)
@@ -242,18 +227,9 @@ class TestCalculateActionUsage:
     def test_calculate_usage_filters_unknown_repos(self):
         """Test that 'unknown' repositories are filtered from usage counts."""
         events = [
-            {
-                "action_name": "action-a",
-                "repository_anonymous_id": "repo1"
-            },
-            {
-                "action_name": "action-a",
-                "repository_anonymous_id": "unknown"
-            },
-            {
-                "action_name": "action-a",
-                "repository_anonymous_id": "repo2"
-            }
+            {"action_name": "action-a", "repository_anonymous_id": "repo1"},
+            {"action_name": "action-a", "repository_anonymous_id": "unknown"},
+            {"action_name": "action-a", "repository_anonymous_id": "repo2"},
         ]
 
         usage = generate_adoption_report.calculate_action_usage(events)
@@ -262,10 +238,7 @@ class TestCalculateActionUsage:
     def test_calculate_usage_handles_missing_fields(self):
         """Test events with missing fields."""
         events = [
-            {
-                "action_name": "action-a",
-                "repository_anonymous_id": "repo1"
-            },
+            {"action_name": "action-a", "repository_anonymous_id": "repo1"},
             {"action_name": "action-b"},  # No repo_id
             {"repository_anonymous_id": "repo1"},  # No action_name
         ]
@@ -287,7 +260,7 @@ class TestCalculateSuccessRate:
         events = [
             {"action_name": "action-a", "status": "success"},
             {"action_name": "action-a", "status": "success"},
-            {"action_name": "action-a", "status": "success"}
+            {"action_name": "action-a", "status": "success"},
         ]
 
         rates = generate_adoption_report.calculate_success_rate(events)
@@ -299,7 +272,7 @@ class TestCalculateSuccessRate:
             {"action_name": "action-a", "status": "success"},
             {"action_name": "action-a", "status": "success"},
             {"action_name": "action-a", "status": "failure"},
-            {"action_name": "action-a", "status": "success"}
+            {"action_name": "action-a", "status": "success"},
         ]
 
         rates = generate_adoption_report.calculate_success_rate(events)
@@ -311,7 +284,7 @@ class TestCalculateSuccessRate:
             {"action_name": "action-a", "status": "success"},
             {"action_name": "action-a", "status": "failure"},
             {"action_name": "action-b", "status": "success"},
-            {"action_name": "action-b", "status": "success"}
+            {"action_name": "action-b", "status": "success"},
         ]
 
         rates = generate_adoption_report.calculate_success_rate(events)
@@ -323,7 +296,7 @@ class TestCalculateSuccessRate:
         events = [
             {"action_name": "action-a", "status": "success"},
             {"action_name": "action-a"},  # No status
-            {"action_name": "action-a", "status": "failure"}
+            {"action_name": "action-a", "status": "failure"},
         ]
 
         rates = generate_adoption_report.calculate_success_rate(events)
@@ -375,28 +348,26 @@ class TestGenerateReport:
                 "action_name": "action-a",
                 "repository_anonymous_id": "repo1",
                 "status": "success",
-                "timestamp": "2026-02-01T00:00:00Z"
+                "timestamp": "2026-02-01T00:00:00Z",
             },
             {
                 "action_name": "action-a",
                 "repository_anonymous_id": "repo2",
                 "status": "success",
-                "timestamp": "2026-02-02T00:00:00Z"
+                "timestamp": "2026-02-02T00:00:00Z",
             },
             {
                 "action_name": "action-b",
                 "repository_anonymous_id": "repo1",
                 "status": "failure",
-                "timestamp": "2026-02-03T00:00:00Z"
-            }
+                "timestamp": "2026-02-03T00:00:00Z",
+            },
         ]
 
         events_30d = all_events[:2]  # First 2 events
         events_7d = [all_events[0]]  # Just first event
 
-        generate_adoption_report.generate_report(
-            all_events, events_30d, events_7d, output_path
-        )
+        generate_adoption_report.generate_report(all_events, events_30d, events_7d, output_path)
 
         report = output_path.read_text()
 
@@ -467,14 +438,14 @@ class TestGenerateReport:
         report = output_path.read_text()
 
         # Find action usage section
-        lines = report.split('\n')
-        action_lines = [line for line in lines if '| `action-' in line]
+        lines = report.split("\n")
+        action_lines = [line for line in lines if "| `action-" in line]
 
         # Should be sorted: action-a (3), action-b (2), action-c (1)
         # Check that action-a comes before action-b and action-c
-        action_a_line = [line for line in action_lines if 'action-a' in line][0]
-        action_b_line = [line for line in action_lines if 'action-b' in line][0]
-        action_c_line = [line for line in action_lines if 'action-c' in line][0]
+        action_a_line = [line for line in action_lines if "action-a" in line][0]
+        action_b_line = [line for line in action_lines if "action-b" in line][0]
+        action_c_line = [line for line in action_lines if "action-c" in line][0]
 
         # Verify order by position in report
         a_pos = report.index(action_a_line)
@@ -499,8 +470,8 @@ class TestGenerateReport:
         report = output_path.read_text()
 
         # action-a (100%) should appear before action-b (50%)
-        action_a_pos = report.find('`action-a`')
-        action_b_pos = report.find('`action-b`')
+        action_a_pos = report.find("`action-a`")
+        action_b_pos = report.find("`action-b`")
 
         # In success rates section, action-a should come first
         success_section_start = report.find("## Success Rates")
@@ -518,11 +489,14 @@ class TestMain:
         output_path = tmp_path / "ADOPTION_REPORT.md"
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_adoption_report.py",
-            "--telemetry-data", str(telemetry_path),
-            "--output", str(output_path)
+            "--telemetry-data",
+            str(telemetry_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -549,20 +523,23 @@ class TestMain:
                 "action_name": "action-a",
                 "repository_anonymous_id": "repo1",
                 "status": "success",
-                "timestamp": datetime.now(UTC).isoformat().replace('+00:00', 'Z')
+                "timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             }
         ]
 
-        with open(telemetry_path, 'w') as f:
+        with open(telemetry_path, "w") as f:
             for event in events:
                 f.write(json.dumps(event) + "\n")
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_adoption_report.py",
-            "--telemetry-data", str(telemetry_path),
-            "--output", str(output_path)
+            "--telemetry-data",
+            str(telemetry_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -591,6 +568,7 @@ class TestMain:
         telemetry_path.write_text('{"action_name": "test", "repository_anonymous_id": "repo1"}\n')
 
         import sys
+
         old_argv = sys.argv
         sys.argv = ["generate_adoption_report.py"]
 
@@ -620,37 +598,37 @@ class TestIntegration:
                 "action_name": "review-and-merge",
                 "repository_anonymous_id": "repo1",
                 "status": "success",
-                "timestamp": "2099-01-01T00:00:00Z"
+                "timestamp": "2099-01-01T00:00:00Z",
             },
             # "Last 30 days"
             {
                 "action_name": "auto-refactor",
                 "repository_anonymous_id": "repo2",
                 "status": "success",
-                "timestamp": "2099-12-01T00:00:00Z"
+                "timestamp": "2099-12-01T00:00:00Z",
             },
             {
                 "action_name": "review-and-merge",
                 "repository_anonymous_id": "repo1",
                 "status": "failure",
-                "timestamp": "2099-12-10T00:00:00Z"
+                "timestamp": "2099-12-10T00:00:00Z",
             },
             # "Last 7 days"
             {
                 "action_name": "auto-test",
                 "repository_anonymous_id": "repo3",
                 "status": "success",
-                "timestamp": "2099-12-28T00:00:00Z"
+                "timestamp": "2099-12-28T00:00:00Z",
             },
             {
                 "action_name": "review-and-merge",
                 "repository_anonymous_id": "repo2",
                 "status": "success",
-                "timestamp": "2099-12-30T00:00:00Z"
+                "timestamp": "2099-12-30T00:00:00Z",
             },
         ]
 
-        with open(telemetry_path, 'w') as f:
+        with open(telemetry_path, "w") as f:
             for event in events:
                 f.write(json.dumps(event) + "\n")
 
@@ -660,9 +638,7 @@ class TestIntegration:
         events_7d = generate_adoption_report.filter_events_by_period(all_events, 7)
 
         # Generate report
-        generate_adoption_report.generate_report(
-            all_events, events_30d, events_7d, output_path
-        )
+        generate_adoption_report.generate_report(all_events, events_30d, events_7d, output_path)
 
         report = output_path.read_text()
 
@@ -692,17 +668,17 @@ class TestIntegration:
                 "action_name": "action-a",
                 "repository_anonymous_id": "unknown",
                 "status": "success",
-                "timestamp": "2026-02-04T00:00:00Z"
+                "timestamp": "2026-02-04T00:00:00Z",
             },
             {
                 "action_name": "action-b",
                 "repository_anonymous_id": "unknown",
                 "status": "failure",
-                "timestamp": "2026-02-04T01:00:00Z"
-            }
+                "timestamp": "2026-02-04T01:00:00Z",
+            },
         ]
 
-        with open(telemetry_path, 'w') as f:
+        with open(telemetry_path, "w") as f:
             for event in events:
                 f.write(json.dumps(event) + "\n")
 
@@ -721,17 +697,17 @@ class TestIntegration:
                 "action_name": "action-a",
                 "repository_anonymous_id": "repo1",
                 "status": "success",
-                "timestamp": "2026-02-04T00:00:00Z"
+                "timestamp": "2026-02-04T00:00:00Z",
             },
             {
                 "action_name": "action-a",
                 "repository_anonymous_id": "repo1",
                 "status": "success",
-                "timestamp": "2026-02-04T00:00:00Z"
-            }
+                "timestamp": "2026-02-04T00:00:00Z",
+            },
         ]
 
-        with open(telemetry_path, 'w') as f:
+        with open(telemetry_path, "w") as f:
             for event in events:
                 f.write(json.dumps(event) + "\n")
 

@@ -29,9 +29,7 @@ from pathlib import Path
 class AISpecGenerator:
     """AI連携仕様生成器"""
 
-    def __init__(
-        self, prd_path: str, spec_name: str, output_dir: str = ".spec-workflow"
-    ):
+    def __init__(self, prd_path: str, spec_name: str, output_dir: str = ".spec-workflow"):
         self.prd_path = Path(prd_path)
         self.spec_name = spec_name
         self.output_dir = Path(output_dir)
@@ -132,9 +130,7 @@ class AISpecGenerator:
             return self._get_default_guidelines()
 
         except Exception as e:
-            print(
-                f"⚠️ Warning: Could not load {tool_name}, using default guidelines: {e}"
-            )
+            print(f"⚠️ Warning: Could not load {tool_name}, using default guidelines: {e}")
             return self._get_default_guidelines()
 
     def _get_default_guidelines(self) -> dict:
@@ -230,9 +226,7 @@ class AISpecGenerator:
                         {
                             "name": current_section,
                             "type": "feature",
-                            "priority": self._estimate_priority_from_text(
-                                current_section
-                            ),
+                            "priority": self._estimate_priority_from_text(current_section),
                             "description": f"Feature related to {current_section}",
                         }
                     )
@@ -243,9 +237,7 @@ class AISpecGenerator:
             # 制約条件の特定
             constraints.extend(self._extract_constraints_from_content(content))
 
-            confidence_score = min(
-                0.9, len(features) * 0.1 + 0.5
-            )  # 特徴量に基づく信頼度
+            confidence_score = min(0.9, len(features) * 0.1 + 0.5)  # 特徴量に基づく信頼度
 
             return {
                 "features": features,
@@ -257,13 +249,9 @@ class AISpecGenerator:
             }
 
         except Exception as e:
-            print(
-                f"⚠️ Warning: AI analysis simulation failed, using basic analysis: {e}"
-            )
+            print(f"⚠️ Warning: AI analysis simulation failed, using basic analysis: {e}")
             return {
-                "features": [
-                    {"name": "Basic Feature", "type": "feature", "priority": "medium"}
-                ],
+                "features": [{"name": "Basic Feature", "type": "feature", "priority": "medium"}],
                 "requirements": [],
                 "constraints": [],
                 "summary": "Basic analysis completed",
@@ -274,10 +262,7 @@ class AISpecGenerator:
     def _estimate_priority_from_text(self, text: str) -> str:
         """テキストから優先度を推定"""
         text_lower = text.lower()
-        if any(
-            keyword in text_lower
-            for keyword in ["critical", "security", "auth", "核心"]
-        ):
+        if any(keyword in text_lower for keyword in ["critical", "security", "auth", "核心"]):
             return "high"
         if any(keyword in text_lower for keyword in ["feature", "function", "機能"]):
             return "medium"
@@ -290,8 +275,7 @@ class AISpecGenerator:
 
         for line in lines:
             if any(
-                keyword in line.lower()
-                for keyword in ["requirement", "must", "should", "要件"]
+                keyword in line.lower() for keyword in ["requirement", "must", "should", "要件"]
             ):
                 requirements.append(
                     {
@@ -309,10 +293,7 @@ class AISpecGenerator:
         lines = content.split("\n")
 
         for line in lines:
-            if any(
-                keyword in line.lower()
-                for keyword in ["constraint", "limit", "制約", "制限"]
-            ):
+            if any(keyword in line.lower() for keyword in ["constraint", "limit", "制約", "制限"]):
                 constraints.append({"text": line.strip(), "type": "constraint"})
 
         return constraints
@@ -356,9 +337,7 @@ class AISpecGenerator:
         req_file = self.spec_dir / "requirements.md"
         if req_file.exists():
             content = req_file.read_text(encoding="utf-8")
-            enhanced_content = self._add_ai_insights_to_requirements(
-                content, prd_analysis
-            )
+            enhanced_content = self._add_ai_insights_to_requirements(content, prd_analysis)
             req_file.write_text(enhanced_content, encoding="utf-8")
 
         # design.mdの強化
@@ -375,8 +354,8 @@ class AISpecGenerator:
 ## AI-Generated Insights
 
 ### Feature Analysis
-- **Total Features Identified**: {len(analysis.get('features', []))}
-- **Priority Distribution**: {self._analyze_priorities(analysis.get('features', []))}
+- **Total Features Identified**: {len(analysis.get("features", []))}
+- **Priority Distribution**: {self._analyze_priorities(analysis.get("features", []))}
 - **Implementation Complexity**: {self._estimate_complexity(analysis)}
 
 ### Risk Assessment
@@ -385,7 +364,7 @@ class AISpecGenerator:
 ### Success Metrics
 {self._generate_success_metrics(analysis)}
 
-### AI Confidence Score: {analysis.get('confidence', 0.8):.1%}
+### AI Confidence Score: {analysis.get("confidence", 0.8):.1%}
 
 ---
 *Generated by Claude Sonnet 4 AI Analysis*
@@ -437,9 +416,7 @@ class AISpecGenerator:
                 result = subprocess.run(cmd, capture_output=True, text=True)
 
                 if result.returncode != 0:
-                    print(
-                        f"⚠️ Task creation script failed, using AI generation: {result.stderr}"
-                    )
+                    print(f"⚠️ Task creation script failed, using AI generation: {result.stderr}")
                     self._generate_tasks_with_ai()
 
             # AIによるタスク最適化
@@ -715,9 +692,7 @@ class AISpecGenerator:
                 "execution_order": self._determine_execution_order(agent_name),
                 "tasks": agent_data["tasks"],
                 "dependencies": self._get_agent_dependencies(agent_name),
-                "estimated_duration": self._estimate_agent_duration(
-                    agent_data["tasks"]
-                ),
+                "estimated_duration": self._estimate_agent_duration(agent_data["tasks"]),
                 "success_criteria": self._define_success_criteria(agent_name),
             }
 
@@ -737,7 +712,7 @@ class AISpecGenerator:
 - **Specification Name**: {self.spec_name}
 - **Input PRD**: {self.prd_path.name}
 - **Output Directory**: {self.output_dir}
-- **Completion Time**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+- **Completion Time**: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 - **AI Processing**: Claude Sonnet 4 Enhanced
 
 ## Generated Artifacts
@@ -782,9 +757,9 @@ class AISpecGenerator:
    ```
 
 ## Risk Assessment (AI-Analyzed)
-- **Implementation Complexity**: {stats.get('complexity_score', 'Medium')}
-- **Quality Confidence**: {stats.get('quality_confidence', 'High')}
-- **Integration Readiness**: {stats.get('integration_readiness', 'Ready')}
+- **Implementation Complexity**: {stats.get("complexity_score", "Medium")}
+- **Quality Confidence**: {stats.get("quality_confidence", "High")}
+- **Integration Readiness**: {stats.get("integration_readiness", "Ready")}
 
 ## AI Recommendations
 {self._generate_ai_recommendations(stats)}
@@ -794,13 +769,9 @@ Generated by Spec Flow Auto Skill with Claude Sonnet 4
 🧠 Enhanced with AI-powered analysis and optimization
 """
 
-        (self.output_dir / "enhanced_completion_report.md").write_text(
-            report, encoding="utf-8"
-        )
+        (self.output_dir / "enhanced_completion_report.md").write_text(report, encoding="utf-8")
 
-        print(
-            f"✅ Enhanced report generated: {self.output_dir / 'enhanced_completion_report.md'}"
-        )
+        print(f"✅ Enhanced report generated: {self.output_dir / 'enhanced_completion_report.md'}")
 
     # Helper methods
     def _analyze_priorities(self, features: list) -> str:
@@ -817,9 +788,7 @@ Generated by Spec Flow Auto Skill with Claude Sonnet 4
 
     def _generate_success_metrics(self, analysis: dict) -> str:
         """成功指標を生成"""
-        return (
-            "- 90%+ test coverage\n- <2s response time\n- Zero critical security issues"
-        )
+        return "- 90%+ test coverage\n- <2s response time\n- Zero critical security issues"
 
     def _recommend_architecture_patterns(self, analysis: dict) -> str:
         """アーキテクチャパターンを推奨"""
@@ -827,7 +796,9 @@ Generated by Spec Flow Auto Skill with Claude Sonnet 4
 
     def _recommend_tech_stack(self, analysis: dict) -> str:
         """技術スタックを推奨"""
-        return "- TypeScript for type safety\n- React 18 for modern UI\n- PostgreSQL for reliability"
+        return (
+            "- TypeScript for type safety\n- React 18 for modern UI\n- PostgreSQL for reliability"
+        )
 
     def _analyze_performance_requirements(self, analysis: dict) -> str:
         """性能要件を分析"""
@@ -1025,31 +996,31 @@ Generated by Spec Flow Auto Skill with Claude Sonnet 4
         """強化された統計情報をフォーマット"""
         return f"""
 ### AI Processing Results
-- **Features Identified**: {stats['ai_processing']['features_identified']}
-- **Tasks Generated**: {stats['ai_processing']['tasks_generated']}
-- **AI Quality Score**: {stats['ai_processing']['quality_score']:.1%}
+- **Features Identified**: {stats["ai_processing"]["features_identified"]}
+- **Tasks Generated**: {stats["ai_processing"]["tasks_generated"]}
+- **AI Quality Score**: {stats["ai_processing"]["quality_score"]:.1%}
 
 ### Generated Files
-- requirements.md: {stats['files']['requirements_md']:,} bytes (AI-enhanced)
-- design.md: {stats['files']['design_md']:,} bytes (AI-recommended)
-- tasks.md: {stats['files']['tasks_md']:,} bytes (AI-optimized)
-- detailed_tasks.json: {stats['files']['detailed_tasks']:,} bytes
-- miyabi_integration.json: {stats['files']['miyabi_integration']:,} bytes
+- requirements.md: {stats["files"]["requirements_md"]:,} bytes (AI-enhanced)
+- design.md: {stats["files"]["design_md"]:,} bytes (AI-recommended)
+- tasks.md: {stats["files"]["tasks_md"]:,} bytes (AI-optimized)
+- detailed_tasks.json: {stats["files"]["detailed_tasks"]:,} bytes
+- miyabi_integration.json: {stats["files"]["miyabi_integration"]:,} bytes
 """
 
     def _format_enhanced_quality_metrics(self, stats: dict) -> str:
         """強化された品質指標をフォーマット"""
         return f"""
 ### AI Quality Validation
-- **Overall Score**: {stats['ai_processing']['quality_score']:.1%} ✅
+- **Overall Score**: {stats["ai_processing"]["quality_score"]:.1%} ✅
 - **Completeness**: 100% ✅
 - **AI Enhancement**: Applied ✅
 - **Miyabi Integration**: Ready ✅
 
 ### Complexity Assessment
-- **Technical Complexity**: {stats['complexity_score']}
+- **Technical Complexity**: {stats["complexity_score"]}
 - **Implementation Risk**: Low
-- **Quality Confidence**: {stats['quality_confidence']}
+- **Quality Confidence**: {stats["quality_confidence"]}
 """
 
     def _format_miyabi_plan_summary(self, stats: dict) -> str:
@@ -1065,7 +1036,7 @@ The system is ready for autonomous development with Miyabi agents:
 6. **PR Agent** - Will manage pull requests
 7. **Deployment Agent** - Will handle deployment
 
-**Integration Status**: {stats['integration_readiness']} ✅
+**Integration Status**: {stats["integration_readiness"]} ✅
 """
 
     def _generate_ai_recommendations(self, stats: dict) -> str:
@@ -1094,9 +1065,7 @@ The system is ready for autonomous development with Miyabi agents:
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Enhanced SDD Pipeline with AI Integration"
-    )
+    parser = argparse.ArgumentParser(description="Enhanced SDD Pipeline with AI Integration")
     parser.add_argument("--prd", required=True, help="Path to PRD document")
     parser.add_argument("--spec-name", required=True, help="Specification name")
     parser.add_argument("--output", default=".spec-workflow", help="Output directory")

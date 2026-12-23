@@ -94,7 +94,9 @@ def run_decompose(goal: str, output: str, skill_root: Path) -> bool:
         return False
 
 
-def run_execute(goal_file: str, progress_file: str, skill_root: Path, interactive: bool, resume: bool) -> bool:
+def run_execute(
+    goal_file: str, progress_file: str, skill_root: Path, interactive: bool, resume: bool
+) -> bool:
     """
     ステップ実行を行う
 

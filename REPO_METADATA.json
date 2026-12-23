@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "long_term": {
+    "summary": "組織横断で再利用可能なComposite Actionsの信頼できる唯一のソースを提供し、検証入口の緑化と組織内採用の証拠を維持する。",
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:e776b1263c4ac8995d304f375f792c1c05b12cd7",
+    "updated_at": "2026-12-24"
+  },
+  "short_term": {
+    "summary": "MS-001 の検査復旧を受けて、MS-002 で採用・受入の測定証拠を残す。",
+    "source": "docs/MILESTONES.md",
+    "source_hash": "git-blob:560857817060fb9ecf622e16e0ef51e0cda38099",
+    "updated_at": "2026-12-24",
+    "status": "in_progress"
+  },
+  "verified_at": "2026-12-24T00:00:00+00:00"
+}

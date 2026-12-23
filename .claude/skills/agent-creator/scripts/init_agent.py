@@ -170,12 +170,8 @@ def main():
 
     import argparse
 
-    parser = argparse.ArgumentParser(
-        description="Initialize and manage the agents directory"
-    )
-    parser.add_argument(
-        "--init", action="store_true", help="Create the agents directory structure"
-    )
+    parser = argparse.ArgumentParser(description="Initialize and manage the agents directory")
+    parser.add_argument("--init", action="store_true", help="Create the agents directory structure")
     parser.add_argument("--list", action="store_true", help="List existing agents")
     parser.add_argument("--status", action="store_true", help="Show directory status")
 

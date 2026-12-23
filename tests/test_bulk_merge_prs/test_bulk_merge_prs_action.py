@@ -1,7 +1,6 @@
 """Tests for the bulk-merge-prs GitHub Action."""
 
 
-
 class TestBulkMergePrsAction:
     """Test suite for bulk-merge-prs action."""
 
@@ -20,7 +19,9 @@ class TestBulkMergePrsAction:
         content = action_file.read_text()
 
         assert "Bulk" in content and "Merge" in content
-        assert "bulk" in content.lower() and ("pr" in content.lower() or "pull request" in content.lower())
+        assert "bulk" in content.lower() and (
+            "pr" in content.lower() or "pull request" in content.lower()
+        )
 
     def test_action_required_inputs(self, action_path):
         """Test that all required inputs are defined."""
@@ -58,6 +59,7 @@ class TestBulkMergePrsIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "bulk-merge-prs" / "action.yml"
 
         with open(action_file) as f:

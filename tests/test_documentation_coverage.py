@@ -1,6 +1,7 @@
 """
 Documentation coverage tests to ensure all actions have proper documentation.
 """
+
 from pathlib import Path
 
 
@@ -24,8 +25,7 @@ def test_all_actions_have_setup_guide():
     actions_dir = Path("actions")
 
     action_names = [
-        d.name for d in actions_dir.iterdir()
-        if d.is_dir() and not d.name.startswith("_")
+        d.name for d in actions_dir.iterdir() if d.is_dir() and not d.name.startswith("_")
     ]
 
     missing = []
@@ -54,8 +54,14 @@ def test_readmes_have_required_sections():
                 content = readme.read_text()
 
                 # Check for at least some required sections (be flexible)
-                has_inputs = "## Inputs" in content or "### Inputs" in content or "Inputs" in content
-                has_example = "## Example Usage" in content or "### Example" in content or "example" in content.lower()
+                has_inputs = (
+                    "## Inputs" in content or "### Inputs" in content or "Inputs" in content
+                )
+                has_example = (
+                    "## Example Usage" in content
+                    or "### Example" in content
+                    or "example" in content.lower()
+                )
 
                 if not (has_inputs and has_example):
                     issues.append(f"{action_dir.name}: Missing required sections")
@@ -79,9 +85,9 @@ def test_readme_quality():
 
                 # Should have some description (look for common patterns)
                 has_description = (
-                    "Features" in content or
-                    "## Overview" in content or
-                    "Description" in content or
-                    content.count("#") >= 2
+                    "Features" in content
+                    or "## Overview" in content
+                    or "Description" in content
+                    or content.count("#") >= 2
                 )
                 assert has_description, f"{action_dir.name}/README.md lacks description"

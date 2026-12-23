@@ -44,9 +44,7 @@ class ActionTestHelpers:
 
     @staticmethod
     def get_template_file(
-        action_path: Path,
-        action_name: str,
-        template_name: str = "gen_prompt.txt"
+        action_path: Path, action_name: str, template_name: str = "gen_prompt.txt"
     ) -> Path:
         """Get the template file path for a given action.
 
@@ -62,12 +60,7 @@ class ActionTestHelpers:
             template = ActionTestHelpers.get_template_file(action_path, "spec-to-code")
             # Returns: Path("actions/spec-to-code/templates/gen_prompt.txt")
         """
-        return (
-            action_path /
-            action_name /
-            ActionTestHelpers.TEMPLATES_DIR /
-            template_name
-        )
+        return action_path / action_name / ActionTestHelpers.TEMPLATES_DIR / template_name
 
     @staticmethod
     def get_action_content(action_path: Path, action_name: str) -> str:

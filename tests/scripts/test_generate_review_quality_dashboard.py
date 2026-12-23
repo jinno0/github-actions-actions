@@ -3,8 +3,6 @@ Tests for generate_review_quality_dashboard.py script
 """
 
 import json
-from pathlib import Path
-from unittest.mock import patch
 
 import pytest
 

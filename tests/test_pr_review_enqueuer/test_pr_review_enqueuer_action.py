@@ -58,6 +58,7 @@ class TestPrReviewEnqueuerIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "pr-review-enqueuer" / "action.yml"
 
         with open(action_file) as f:

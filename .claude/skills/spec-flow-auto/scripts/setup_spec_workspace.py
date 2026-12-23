@@ -75,9 +75,7 @@ class SpecWorkspaceSetup:
         }
 
         config_file = self.spec_workflow_dir / "spec-workflow.json"
-        config_file.write_text(
-            json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8"
-        )
+        config_file.write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"   Created: {config_file}")
 
         # README.md

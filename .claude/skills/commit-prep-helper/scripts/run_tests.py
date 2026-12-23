@@ -63,9 +63,7 @@ def run_jest_tests(coverage: bool = True) -> dict[str, Any]:
         coverage_pct = 0
 
         # Test results parsing
-        test_match = re.search(
-            r"Tests:\s+(\d+)\s+failed,\s+(\d+)\s+passed", result.stdout
-        )
+        test_match = re.search(r"Tests:\s+(\d+)\s+failed,\s+(\d+)\s+passed", result.stdout)
         if test_match:
             failed_tests = int(test_match.group(1))
             passed_tests = int(test_match.group(2))
@@ -76,9 +74,7 @@ def run_jest_tests(coverage: bool = True) -> dict[str, Any]:
                 passed_tests = int(test_match.group(1))
 
         # Coverage parsing
-        coverage_match = re.search(
-            r"All files\s+\|\s+(\d+(?:\.\d+)?)\s*\|", result.stdout
-        )
+        coverage_match = re.search(r"All files\s+\|\s+(\d+(?:\.\d+)?)\s*\|", result.stdout)
         if coverage_match:
             coverage_pct = float(coverage_match.group(1))
 
@@ -170,9 +166,7 @@ def run_pytest_tests(coverage: bool = True) -> dict[str, Any]:
                     failed_tests = count
 
         # Coverage
-        coverage_match = re.search(
-            r"TOTAL\s+\d+\s+\d+\s+(\d+(?:\.\d+)?)%", result.stdout
-        )
+        coverage_match = re.search(r"TOTAL\s+\d+\s+\d+\s+(\d+(?:\.\d+)?)%", result.stdout)
         if coverage_match:
             coverage_pct = float(coverage_match.group(1))
 

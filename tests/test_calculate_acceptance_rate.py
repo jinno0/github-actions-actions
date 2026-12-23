@@ -97,18 +97,9 @@ class TestFilterMetricsByTime:
         """Test filtering to last 7 days."""
         now = datetime.now(UTC)
         metrics = [
-            {
-                "outcome": "approved",
-                "timestamp": (now - timedelta(days=3)).isoformat()
-            },
-            {
-                "outcome": "rejected",
-                "timestamp": (now - timedelta(days=10)).isoformat()
-            },
-            {
-                "outcome": "approved",
-                "timestamp": (now - timedelta(days=1)).isoformat()
-            },
+            {"outcome": "approved", "timestamp": (now - timedelta(days=3)).isoformat()},
+            {"outcome": "rejected", "timestamp": (now - timedelta(days=10)).isoformat()},
+            {"outcome": "approved", "timestamp": (now - timedelta(days=1)).isoformat()},
         ]
 
         filtered = calculate_acceptance_rate.filter_metrics_by_time(metrics, "7d")
@@ -121,10 +112,7 @@ class TestFilterMetricsByTime:
         metrics = [
             {"outcome": "approved", "timestamp": "invalid-date"},
             {"outcome": "rejected"},  # No timestamp
-            {
-                "outcome": "approved",
-                "timestamp": datetime.now(UTC).isoformat()
-            },
+            {"outcome": "approved", "timestamp": datetime.now(UTC).isoformat()},
         ]
 
         filtered = calculate_acceptance_rate.filter_metrics_by_time(metrics, "7d")
@@ -174,14 +162,14 @@ class TestGenerateQualityReport:
                 "outcome": "approved",
                 "timestamp": datetime.now(UTC).isoformat(),
                 "suggestions_count": 3,
-                "accepted_count": 3
+                "accepted_count": 3,
             },
             {
                 "outcome": "modified",
                 "timestamp": datetime.now(UTC).isoformat(),
                 "suggestions_count": 5,
                 "accepted_count": 2,
-                "rejection_reasons": ["Too aggressive"]
+                "rejection_reasons": ["Too aggressive"],
             },
         ]
 
@@ -199,12 +187,12 @@ class TestGenerateQualityReport:
             {
                 "outcome": "rejected",
                 "timestamp": datetime.now(UTC).isoformat(),
-                "rejection_reasons": ["Too aggressive", "Missing context"]
+                "rejection_reasons": ["Too aggressive", "Missing context"],
             },
             {
                 "outcome": "rejected",
                 "timestamp": datetime.now(UTC).isoformat(),
-                "rejection_reasons": ["Too aggressive"]
+                "rejection_reasons": ["Too aggressive"],
             },
         ]
 
@@ -234,7 +222,9 @@ class TestLoadAndSave:
 
     def test_load_nonexistent_file(self, tmp_path):
         """Test loading from a non-existent file."""
-        loaded = calculate_acceptance_rate.load_metrics_from_file(str(tmp_path / "nonexistent.json"))
+        loaded = calculate_acceptance_rate.load_metrics_from_file(
+            str(tmp_path / "nonexistent.json")
+        )
         assert loaded == []
 
     def test_load_invalid_json(self, tmp_path):
@@ -253,20 +243,24 @@ class TestCliInterface:
         """Test main function with sample data."""
         # Create test metrics file
         metrics_file = tmp_path / "metrics.json"
+        now = datetime.now(UTC)
         test_metrics = [
-            {"outcome": "approved", "timestamp": "2026-02-03T00:00:00Z"},
-            {"outcome": "modified", "timestamp": "2026-02-03T01:00:00Z"},
-            {"outcome": "rejected", "timestamp": "2026-02-03T02:00:00Z"},
+            {"outcome": "approved", "timestamp": now.isoformat()},
+            {"outcome": "modified", "timestamp": (now - timedelta(hours=1)).isoformat()},
+            {"outcome": "rejected", "timestamp": (now - timedelta(hours=2)).isoformat()},
         ]
         metrics_file.write_text(json.dumps(test_metrics))
 
         # Run main
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "calculate_acceptance_rate.py",
-            "--metrics-file", str(metrics_file),
-            "--target-rate", "70"
+            "--metrics-file",
+            str(metrics_file),
+            "--target-rate",
+            "70",
         ]
 
         try:

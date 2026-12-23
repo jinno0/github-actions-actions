@@ -36,9 +36,7 @@ class IssueConfig:
 class IssueCreator:
     """GitHub Issue作成クラス"""
 
-    def _create_issue_config_from_dict(
-        self, issue_config: dict
-    ) -> IssueConfig:
+    def _create_issue_config_from_dict(self, issue_config: dict) -> IssueConfig:
         """
         辞書からIssueConfigを作成（共通処理）
 
@@ -50,11 +48,7 @@ class IssueCreator:
         """
         # issue_typeを文字列キーに変換
         issue_type = str(
-            next(
-                k
-                for k, v in self.ISSUE_TYPES.items()
-                if v["key"] == issue_config["type"]
-            )
+            next(k for k, v in self.ISSUE_TYPES.items() if v["key"] == issue_config["type"])
         )
 
         return IssueConfig(
@@ -110,12 +104,9 @@ class IssueCreator:
         except subprocess.CalledProcessError:
             return "owner/repo"
 
-
     def _create_issue_body(self, config: IssueConfig) -> str:
         """Issue本文を生成"""
-        issue_type_info = self.ISSUE_TYPES.get(
-            config.issue_type, {"emoji": "📝", "key": "general"}
-        )
+        issue_type_info = self.ISSUE_TYPES.get(config.issue_type, {"emoji": "📝", "key": "general"})
 
         body = f"# {issue_type_info['emoji']} {config.title}\n\n"
 
@@ -267,17 +258,13 @@ class IssueCreator:
                 return {"success": False, "message": "❌ 少なくとも1つの要件が必要です"}
 
             # 技術スタック (オプション)
-            tech_stack = input(
-                "\n使用する技術スタックを入力してください (任意): "
-            ).strip()
+            tech_stack = input("\n使用する技術スタックを入力してください (任意): ").strip()
 
             # 制約事項 (オプション)
             constraints = input("\n制約事項があれば入力してください (任意): ").strip()
 
             # Agent実行設定
-            auto_execute = (
-                input("\nAgent自動実行を有効にしますか? (y/n): ").strip().lower() == "y"
-            )
+            auto_execute = input("\nAgent自動実行を有効にしますか? (y/n): ").strip().lower() == "y"
 
             # 優先度設定
             print("\n優先度を選択してください:")

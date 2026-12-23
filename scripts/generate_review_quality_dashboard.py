@@ -77,11 +77,19 @@ def categorize_suggestions(metrics: list[dict]) -> dict[str, int]:
 
 def calculate_confidence_correlation(metrics: list[dict]) -> dict[str, float]:
     """Calculate correlation between confidence and acceptance."""
-    accepted_confidences = [m.get("confidence_score", 0) for m in metrics if m.get("outcome") == "approved"]
-    rejected_confidences = [m.get("confidence_score", 0) for m in metrics if m.get("outcome") == "rejected"]
+    accepted_confidences = [
+        m.get("confidence_score", 0) for m in metrics if m.get("outcome") == "approved"
+    ]
+    rejected_confidences = [
+        m.get("confidence_score", 0) for m in metrics if m.get("outcome") == "rejected"
+    ]
 
-    avg_accepted = sum(accepted_confidences) / len(accepted_confidences) if accepted_confidences else 0.0
-    avg_rejected = sum(rejected_confidences) / len(rejected_confidences) if rejected_confidences else 0.0
+    avg_accepted = (
+        sum(accepted_confidences) / len(accepted_confidences) if accepted_confidences else 0.0
+    )
+    avg_rejected = (
+        sum(rejected_confidences) / len(rejected_confidences) if rejected_confidences else 0.0
+    )
 
     return {
         "average_confidence_accepted": avg_accepted,
@@ -123,7 +131,10 @@ def generate_markdown_dashboard(metrics: list[dict]) -> str:
         md += "\n"
 
     # Confidence correlation
-    if correlation["average_confidence_accepted"] > 0 or correlation["average_confidence_rejected"] > 0:
+    if (
+        correlation["average_confidence_accepted"] > 0
+        or correlation["average_confidence_rejected"] > 0
+    ):
         md += "## Confidence Score Analysis\n\n"
         md += f"- **Average confidence (accepted):** {correlation['average_confidence_accepted']:.2f}\n"
         md += f"- **Average confidence (rejected):** {correlation['average_confidence_rejected']:.2f}\n"
@@ -165,9 +176,7 @@ def generate_markdown_dashboard(metrics: list[dict]) -> str:
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Generate AI Review Quality Dashboard"
-    )
+    parser = argparse.ArgumentParser(description="Generate AI Review Quality Dashboard")
     parser.add_argument(
         "--metrics",
         type=Path,

@@ -71,4 +71,6 @@ def test_release_notes_ai_steps_exist():
 
     # Check for critical steps
     assert len(steps) > 0, "release-notes-ai should have at least one step"
-    assert any("Generate Release Notes" in s.get("name", "") for s in steps), "Should have generation step"
+    assert any("Generate Release Notes" in s.get("name", "") for s in steps), (
+        "Should have generation step"
+    )

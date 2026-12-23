@@ -177,7 +177,7 @@ class AgentGenerator:
         return "\n".join(sections)
 
     def _generate_header(self, name: str, description: str) -> str:
-        return f"""# {name.replace('-', ' ').title()} Agent
+        return f"""# {name.replace("-", " ").title()} Agent
 
 > {description}
 """
@@ -277,9 +277,7 @@ def main():
 
         warnings.warn("Miyabi common libraries not found", stacklevel=2)
 
-    parser = argparse.ArgumentParser(
-        description="Generate specialized agents from templates"
-    )
+    parser = argparse.ArgumentParser(description="Generate specialized agents from templates")
     parser.add_argument("name", help="Agent name (e.g., 'code-review-expert')")
     parser.add_argument(
         "type",

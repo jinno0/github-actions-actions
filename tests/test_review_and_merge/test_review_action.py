@@ -41,7 +41,9 @@ class TestReviewAction:
 
         for input_name, default_value in optional_inputs.items():
             assert f"{input_name}:" in content, f"Input {input_name} should be defined"
-            assert f"default: '{default_value}'" in content, f"Input {input_name} should have default {default_value}"
+            assert f"default: '{default_value}'" in content, (
+                f"Input {input_name} should have default {default_value}"
+            )
 
     def test_action_outputs(self, action_path):
         """Test that all outputs are defined."""
@@ -107,10 +109,14 @@ class TestReviewAction:
         # Check for git operations
         assert "git diff" in content, "Script should check for changes"
         assert "git config" in content, "Script should configure git user"
-        assert "git commit" in content or "git push" in content, "Script should handle commits/pushes"
+        assert "git commit" in content or "git push" in content, (
+            "Script should handle commits/pushes"
+        )
 
         # Check for retry logic
-        assert "retry" in content.lower() or "max_retries" in content, "Script should have retry logic"
+        assert "retry" in content.lower() or "max_retries" in content, (
+            "Script should have retry logic"
+        )
 
     def test_review_script_validates_json(self, action_path):
         """Test that the script validates JSON output."""
@@ -151,6 +157,7 @@ class TestReviewActionIntegration:
 
         # Try to parse as YAML
         import yaml
+
         with open(action_file) as f:
             try:
                 config = yaml.safe_load(f)
@@ -166,8 +173,12 @@ class TestReviewActionIntegration:
         content = template_file.read_text().lower()
 
         # Check for key review elements
-        assert any(word in content for word in ["review", "analyze", "feedback"]), "Template should mention review"
-        assert any(word in content for word in ["verdict", "lgtm", "request_changes"]), "Template should mention verdicts"
+        assert any(word in content for word in ["review", "analyze", "feedback"]), (
+            "Template should mention review"
+        )
+        assert any(word in content for word in ["verdict", "lgtm", "request_changes"]), (
+            "Template should mention verdicts"
+        )
 
     def test_fix_prompt_template_content(self, action_path):
         """Test that the fix prompt template has required content."""
@@ -175,7 +186,9 @@ class TestReviewActionIntegration:
         content = template_file.read_text().lower()
 
         # Check for key fix elements
-        assert any(word in content for word in ["fix", "correct", "improve"]), "Template should mention fixing"
+        assert any(word in content for word in ["fix", "correct", "improve"]), (
+            "Template should mention fixing"
+        )
         assert "diff" in content, "Template should reference the diff"
 
     def test_comment_template_content(self, action_path):
@@ -184,7 +197,9 @@ class TestReviewActionIntegration:
         content = template_file.read_text()
 
         # Check for placeholders
-        assert "{" in content or "{" in content, "Template should have placeholders for dynamic content"
+        assert "{" in content or "{" in content, (
+            "Template should have placeholders for dynamic content"
+        )
 
     def test_action_directory_structure(self, action_path):
         """Test that the action directory has the expected structure."""
@@ -196,7 +211,9 @@ class TestReviewActionIntegration:
 
         # Check for required files
         assert (action_dir / "action.yml").exists(), "action.yml should exist"
-        assert (action_dir / "scripts" / "review-and-fix.sh").exists(), "review-and-fix.sh should exist"
+        assert (action_dir / "scripts" / "review-and-fix.sh").exists(), (
+            "review-and-fix.sh should exist"
+        )
         assert (action_dir / "scripts" / "post-comment.sh").exists(), "post-comment.sh should exist"
 
     def test_all_templates_readable(self, action_path):

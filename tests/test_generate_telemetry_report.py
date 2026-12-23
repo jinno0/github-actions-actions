@@ -4,6 +4,7 @@
 import json
 import sys
 import tempfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 # Add scripts directory to path
@@ -28,11 +29,19 @@ class TestLoadTelemetryData:
 
             # Write sample telemetry data
             sample_events = [
-                {"action_name": "review-and-merge", "status": "success", "timestamp": "2026-02-04T00:00:00Z"},
-                {"action_name": "auto-refactor", "status": "failure", "timestamp": "2026-02-04T01:00:00Z"}
+                {
+                    "action_name": "review-and-merge",
+                    "status": "success",
+                    "timestamp": "2026-02-04T00:00:00Z",
+                },
+                {
+                    "action_name": "auto-refactor",
+                    "status": "failure",
+                    "timestamp": "2026-02-04T01:00:00Z",
+                },
             ]
 
-            with open(data_path, 'w') as f:
+            with open(data_path, "w") as f:
                 for event in sample_events:
                     f.write(json.dumps(event) + "\n")
 
@@ -47,9 +56,9 @@ class TestLoadTelemetryData:
         with tempfile.TemporaryDirectory() as tmpdir:
             data_path = Path(tmpdir) / "telemetry.log"
 
-            with open(data_path, 'w') as f:
+            with open(data_path, "w") as f:
                 f.write('{"valid": "event"}\n')
-                f.write('invalid json line\n')
+                f.write("invalid json line\n")
                 f.write('{"another": "event"}\n')
 
             events = generate_telemetry_report.load_telemetry_data(data_path)
@@ -65,32 +74,28 @@ class TestFilterEventsByPeriod:
 
     def test_filter_with_zero_days_returns_all(self):
         """Test that days=0 returns all events."""
-        events = [
-            {"timestamp": "2026-01-01T00:00:00Z"},
-            {"timestamp": "2026-02-01T00:00:00Z"}
-        ]
+        events = [{"timestamp": "2026-01-01T00:00:00Z"}, {"timestamp": "2026-02-01T00:00:00Z"}]
 
         filtered = generate_telemetry_report.filter_events_by_period(events, 0)
         assert len(filtered) == 2
 
     def test_filter_by_recent_days(self):
         """Test filtering to last N days."""
+        now = datetime.now(UTC)
+        recent_timestamp = now.isoformat()
         events = [
-            {"timestamp": "2026-01-01T00:00:00Z"},  # Old event
-            {"timestamp": "2026-02-04T00:00:00Z"}   # Recent event (today)
+            {"timestamp": (now - timedelta(days=30)).isoformat()},  # Old event
+            {"timestamp": recent_timestamp},  # Recent event (today)
         ]
 
         # Filter to last 7 days - should only get recent event
         filtered = generate_telemetry_report.filter_events_by_period(events, 7)
         assert len(filtered) == 1
-        assert filtered[0]["timestamp"] == "2026-02-04T00:00:00Z"
+        assert filtered[0]["timestamp"] == recent_timestamp
 
     def test_filter_handles_invalid_timestamps(self):
         """Test that events with invalid timestamps are included."""
-        events = [
-            {"timestamp": "invalid-timestamp"},
-            {"timestamp": "2026-02-04T00:00:00Z"}
-        ]
+        events = [{"timestamp": "invalid-timestamp"}, {"timestamp": datetime.now(UTC).isoformat()}]
 
         filtered = generate_telemetry_report.filter_events_by_period(events, 7)
         # Invalid timestamp events should be included
@@ -109,7 +114,7 @@ class TestAggregateMetrics:
         """Test aggregating successful events."""
         events = [
             {"action_name": "test-action", "status": "success"},
-            {"action_name": "test-action", "status": "success"}
+            {"action_name": "test-action", "status": "success"},
         ]
 
         metrics = generate_telemetry_report.aggregate_metrics(events)
@@ -123,7 +128,7 @@ class TestAggregateMetrics:
         """Test aggregating mix of success and failure."""
         events = [
             {"action_name": "test-action", "status": "success"},
-            {"action_name": "test-action", "status": "failure", "error_type": "Test error"}
+            {"action_name": "test-action", "status": "failure", "error_type": "Test error"},
         ]
 
         metrics = generate_telemetry_report.aggregate_metrics(events)
@@ -139,7 +144,7 @@ class TestAggregateMetrics:
         events = [
             {"action_name": "action-a", "status": "success"},
             {"action_name": "action-b", "status": "success"},
-            {"action_name": "action-a", "status": "success"}
+            {"action_name": "action-a", "status": "success"},
         ]
 
         metrics = generate_telemetry_report.aggregate_metrics(events)
@@ -167,7 +172,7 @@ class TestGenerateReport:
                 "total_runs": 100,
                 "successes": 95,
                 "failures": 5,
-                "errors": ["Error 1", "Error 2"]
+                "errors": ["Error 1", "Error 2"],
             }
         }
 
@@ -197,7 +202,7 @@ class TestGenerateReport:
                 "total_runs": 100,
                 "successes": 95,  # 95% = Excellent
                 "failures": 5,
-                "errors": []
+                "errors": [],
             }
         }
 
@@ -224,21 +229,22 @@ class TestIntegration:
         with tempfile.TemporaryDirectory() as tmpdir:
             # Setup: Create sample telemetry.log
             data_path = Path(tmpdir) / "telemetry.log"
+            now = datetime.now(UTC)
             sample_events = [
                 {
                     "action_name": "review-and-merge",
                     "status": "success",
-                    "timestamp": "2026-02-04T00:00:00Z"
+                    "timestamp": now.isoformat(),
                 },
                 {
                     "action_name": "auto-refactor",
                     "status": "failure",
-                    "timestamp": "2026-02-04T01:00:00Z",
-                    "error_type": "Test error"
-                }
+                    "timestamp": (now - timedelta(hours=1)).isoformat(),
+                    "error_type": "Test error",
+                },
             ]
 
-            with open(data_path, 'w') as f:
+            with open(data_path, "w") as f:
                 for event in sample_events:
                     f.write(json.dumps(event) + "\n")
 

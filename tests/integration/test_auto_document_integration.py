@@ -64,4 +64,6 @@ def test_auto_document_steps_exist():
 
     # Check for critical steps
     assert len(steps) > 0, "auto-document should have at least one step"
-    assert any("Update Documentation" in name for name in step_names), "Should have documentation update step"
+    assert any("Update Documentation" in name for name in step_names), (
+        "Should have documentation update step"
+    )

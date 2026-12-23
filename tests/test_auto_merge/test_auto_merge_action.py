@@ -1,7 +1,6 @@
 """Tests for the auto-merge GitHub Action."""
 
 
-
 class TestAutoMergeAction:
     """Test suite for auto-merge action."""
 
@@ -76,7 +75,7 @@ class TestAutoMergeAction:
         action_file = action_path / "auto-merge" / "action.yml"
         content = action_file.read_text()
 
-        assert '--auto' in content, "Action should support --auto flag"
+        assert "--auto" in content, "Action should support --auto flag"
         assert "AUTO=" in content, "Action should check auto-merge input"
 
     def test_action_deletes_branch_after_merge(self, action_path):
@@ -93,6 +92,7 @@ class TestAutoMergeIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "auto-merge" / "action.yml"
 
         with open(action_file) as f:

@@ -1,7 +1,6 @@
 """Tests for the bulk-rebase-prs GitHub Action."""
 
 
-
 class TestBulkRebasePrsAction:
     """Test suite for bulk-rebase-prs action."""
 
@@ -20,7 +19,9 @@ class TestBulkRebasePrsAction:
         content = action_file.read_text()
 
         assert "Bulk" in content and "Rebase" in content
-        assert "bulk" in content.lower() and ("pr" in content.lower() or "pull request" in content.lower())
+        assert "bulk" in content.lower() and (
+            "pr" in content.lower() or "pull request" in content.lower()
+        )
 
     def test_action_required_inputs(self, action_path):
         """Test that all required inputs are defined."""
@@ -58,6 +59,7 @@ class TestBulkRebasePrsIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "bulk-rebase-prs" / "action.yml"
 
         with open(action_file) as f:

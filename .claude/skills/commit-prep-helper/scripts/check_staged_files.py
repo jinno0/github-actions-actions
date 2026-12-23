@@ -93,14 +93,10 @@ def analyze_changes(files: list[str]) -> dict:
                 "is_binary": True,
                 "added_lines": 0,
                 "removed_lines": 0,
-                "has_test": any(
-                    p in file_path.lower() for p in ("test", "spec")
-                ),
+                "has_test": any(p in file_path.lower() for p in ("test", "spec")),
             }
             analysis["files_detail"].append(file_detail)
-            analysis["file_types"][file_ext] = (
-                analysis["file_types"].get(file_ext, 0) + 1
-            )
+            analysis["file_types"][file_ext] = analysis["file_types"].get(file_ext, 0) + 1
             continue
 
         file_detail = {
@@ -109,9 +105,7 @@ def analyze_changes(files: list[str]) -> dict:
             "is_binary": False,
             "added_lines": diff_stats["added"],
             "removed_lines": diff_stats["removed"],
-            "has_test": any(
-                p in file_path.lower() for p in ("test", "spec")
-            ),
+            "has_test": any(p in file_path.lower() for p in ("test", "spec")),
         }
 
         analysis["files_detail"].append(file_detail)

@@ -1,7 +1,6 @@
 """Tests for the review-auto-merge GitHub Action."""
 
 
-
 class TestReviewAutoMergeAction:
     """Test suite for review-auto-merge action."""
 
@@ -19,7 +18,9 @@ class TestReviewAutoMergeAction:
         action_file = action_path / "review-auto-merge" / "action.yml"
         content = action_file.read_text()
 
-        assert "review" in content.lower() and "auto" in content.lower() and "merge" in content.lower()
+        assert (
+            "review" in content.lower() and "auto" in content.lower() and "merge" in content.lower()
+        )
 
     def test_action_required_inputs(self, action_path):
         """Test that all required inputs are defined."""
@@ -57,6 +58,7 @@ class TestReviewAutoMergeIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "review-auto-merge" / "action.yml"
 
         with open(action_file) as f:
