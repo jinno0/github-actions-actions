@@ -45,6 +45,7 @@ if claude_lib_path:
 
 # Define fallback SkillBase class (used when common lib is not available)
 if not COMMON_LIB_AVAILABLE:
+
     class SkillBase:
         def __init__(self, skill_name: str, start_path: Path | None = None):
             self.skill_name = skill_name
@@ -143,9 +144,7 @@ class IssueImprover(SkillBase):
             body_changed = analysis.suggested_body != issue.body
             labels_changed = set(analysis.suggested_labels) != set(issue.labels)
 
-            improvements["needs_improvement"] = (
-                title_changed or body_changed or labels_changed
-            )
+            improvements["needs_improvement"] = title_changed or body_changed or labels_changed
             improvements["changes"] = {
                 "title": title_changed,
                 "body": body_changed,
@@ -171,16 +170,12 @@ class IssueImprover(SkillBase):
                     }
                 else:
                     improvements["updated"] = False
-                    improvements[
-                        "message"
-                    ] = "Issue is already well-structured. No changes needed."
+                    improvements["message"] = "Issue is already well-structured. No changes needed."
 
             elif mode == "comment":
                 # Add improvement suggestion as comment
                 comment = self._generate_suggestion_comment(analysis, issue)
-                comment_result = self.github_client.add_comment(
-                    repo, issue_number, comment
-                )
+                comment_result = self.github_client.add_comment(repo, issue_number, comment)
                 improvements["comment_added"] = True
                 improvements["comment_url"] = comment_result["html_url"]
 
@@ -217,10 +212,10 @@ class IssueImprover(SkillBase):
 ```
 
 ### **Suggested Labels:**
-{', '.join(f'`{label}`' for label in analysis.suggested_labels)}
+{", ".join(f"`{label}`" for label in analysis.suggested_labels)}
 
 ### **Missing Information:**
-{chr(10).join(f'- {info}' for info in analysis.missing_info) if analysis.missing_info else 'None - well documented!'}
+{chr(10).join(f"- {info}" for info in analysis.missing_info) if analysis.missing_info else "None - well documented!"}
 
 ### **Improved Description:**
 {analysis.suggested_body}
@@ -269,36 +264,24 @@ Examples:
         help="Repository in format owner/repo (not required for diagnostics)",
     )
     parser.add_argument("--issue", type=int, help="Single issue number to improve")
-    parser.add_argument(
-        "--issues", nargs="+", type=int, help="Multiple issue numbers to improve"
-    )
+    parser.add_argument("--issues", nargs="+", type=int, help="Multiple issue numbers to improve")
     parser.add_argument(
         "--mode",
         choices=["update", "comment"],
         default="comment",
         help="How to apply improvements (update=modify issue, comment=add suggestion)",
     )
-    parser.add_argument(
-        "--update-title", action="store_true", help="Update issue title"
-    )
+    parser.add_argument("--update-title", action="store_true", help="Update issue title")
     parser.add_argument("--update-body", action="store_true", help="Update issue body")
-    parser.add_argument(
-        "--update-labels", action="store_true", help="Update issue labels"
-    )
-    parser.add_argument(
-        "--output", choices=["json", "text"], default="text", help="Output format"
-    )
+    parser.add_argument("--update-labels", action="store_true", help="Update issue labels")
+    parser.add_argument("--output", choices=["json", "text"], default="text", help="Output format")
     parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Show what would be changed without doing it",
     )
-    parser.add_argument(
-        "--token", help="GitHub token (optional, will also check .env file)"
-    )
-    parser.add_argument(
-        "--diagnostics", action="store_true", help="Run diagnostics and exit"
-    )
+    parser.add_argument("--token", help="GitHub token (optional, will also check .env file)")
+    parser.add_argument("--diagnostics", action="store_true", help="Run diagnostics and exit")
     parser.add_argument(
         "--verbose-diagnostics", action="store_true", help="Run verbose diagnostics"
     )
@@ -327,9 +310,7 @@ Examples:
 
     # For normal operation, repo is required
     if not args.repo:
-        print(
-            "Error: --repo is required for non-diagnostics operations", file=sys.stderr
-        )
+        print("Error: --repo is required for non-diagnostics operations", file=sys.stderr)
         sys.exit(1)
 
     if not args.issue and not args.issues:

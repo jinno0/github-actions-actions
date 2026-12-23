@@ -67,7 +67,7 @@ jobs:
   # ============================================
   bulk-merge:
     if: github.event.action == 'bulk-merge'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Bulk Merge PRs
         env:
@@ -142,7 +142,7 @@ jobs:
   # ============================================
   run-tests:
     if: github.event.action == 'run-tests'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -169,7 +169,7 @@ jobs:
   # ============================================
   enable-auto-merge:
     if: github.event.action == 'enable-auto-merge'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -217,7 +217,7 @@ jobs:
   # ============================================
   direct-merge:
     if: github.event.action == 'direct-merge'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -388,7 +388,7 @@ jobs:
   # ============================================
   auto-merge:
     if: github.event.action == 'auto-merge'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout github-actions-actions
         uses: actions/checkout@v4
@@ -456,7 +456,7 @@ jobs:
   # ============================================
   pr-review-enqueuer:
     if: github.event.action == 'pr-review-enqueuer'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout github-actions-actions
         uses: actions/checkout@v4
@@ -477,7 +477,7 @@ jobs:
   # ============================================
   publish-pr:
     if: github.event.action == 'publish-pr'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout github-actions-actions
         uses: actions/checkout@v4
@@ -567,4 +567,3 @@ jobs:
           output-dir: ${{ github.event.client_payload.output_dir || 'src/' }}
           language: ${{ github.event.client_payload.language || 'python' }}
           claude-model: ${{ github.event.client_payload.model || 'claude-sonnet-4.5' }}
-

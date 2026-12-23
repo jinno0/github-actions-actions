@@ -117,10 +117,10 @@ The `scripts/calculate_acceptance_rate.py` script:
 3. Categorizes based on keyword analysis:
    ```python
    keywords = {
-       'accepted': ['lgtm', 'looks good', 'applied', '+1'],
-       'modified': ['applied with', 'changed', 'tweaked'],
-       'rejected': ['incorrect', 'wrong', 'not applicable', 'n/a'],
-       'needs_work': ['partially', 'rework', 'revision']
+       "accepted": ["lgtm", "looks good", "applied", "+1"],
+       "modified": ["applied with", "changed", "tweaked"],
+       "rejected": ["incorrect", "wrong", "not applicable", "n/a"],
+       "needs_work": ["partially", "rework", "revision"],
    }
    ```
 

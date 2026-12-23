@@ -70,7 +70,7 @@ def filter_events_by_period(events: list, days: int) -> list:
 
     for event in events:
         try:
-            timestamp = datetime.fromisoformat(event["timestamp"].replace('Z', '+00:00'))
+            timestamp = datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
             # Convert to naive datetime for comparison
             timestamp_naive = timestamp.replace(tzinfo=None)
             if timestamp_naive > cutoff:
@@ -150,12 +150,7 @@ def calculate_success_rate(events: list) -> dict:
     }
 
 
-def generate_report(
-    all_events: list,
-    events_30d: list,
-    events_7d: list,
-    output_path: Path
-) -> None:
+def generate_report(all_events: list, events_30d: list, events_7d: list, output_path: Path) -> None:
     """
     Generate adoption metrics report in Markdown format.
 
@@ -182,7 +177,7 @@ def generate_report(
     # Generate report
     report = f"""# Adoption Metrics Report
 
-**Generated**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S UTC')}
+**Generated**: {datetime.now().strftime("%Y-%m-%d %H:%M:%S UTC")}
 **Data Source**: metrics/telemetry/telemetry.log
 
 ---
@@ -352,13 +347,13 @@ def main():
         "--telemetry-data",
         type=Path,
         default=Path("metrics/telemetry/telemetry.log"),
-        help="Path to telemetry.log file"
+        help="Path to telemetry.log file",
     )
     parser.add_argument(
         "--output",
         type=Path,
         default=Path("metrics/ADOPTION_REPORT.md"),
-        help="Path for generated report"
+        help="Path for generated report",
     )
 
     args = parser.parse_args()

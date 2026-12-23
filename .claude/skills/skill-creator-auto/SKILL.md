@@ -163,17 +163,19 @@ Claude/エージェントは「ローカル環境に対してコマンド実行�
 import sys
 from pathlib import Path
 
+
 # 共通ライブラリパスを追加（.claudeディレクトリを動的に探す）
 def find_claude_lib():
     current = Path(__file__).resolve()
     for _ in range(8):  # 最大8階層まで遡る
-        claude_lib = current / '.claude' / 'lib'
+        claude_lib = current / ".claude" / "lib"
         if claude_lib.exists():
             return str(claude_lib)
         current = current.parent
         if current == current.parent:  # ファイルシステムルートに到達
             break
     return None  # 見つからない場合
+
 
 claude_lib_path = find_claude_lib()
 if claude_lib_path:
@@ -185,6 +187,7 @@ if claude_lib_path:
     load_env_files()
 else:
     import warnings
+
     warnings.warn("Miyabi共通ライブラリが見つかりませんでした")
 ```
 
@@ -393,17 +396,19 @@ python skill-creator/scripts/init_skill.py <skill-name> --path <output-directory
   import sys
   from pathlib import Path
 
+
   # 共通ライブラリパスを追加（.claudeディレクトリを動的に探す）
   def find_claude_lib():
       current = Path(__file__).resolve()
       for _ in range(8):  # 最大8階層まで遡る
-          claude_lib = current / '.claude' / 'lib'
+          claude_lib = current / ".claude" / "lib"
           if claude_lib.exists():
               return str(claude_lib)
           current = current.parent
           if current == current.parent:  # ファイルシステムルートに到達
               break
       return None  # 見つからない場合
+
 
   claude_lib_path = find_claude_lib()
   if claude_lib_path:
@@ -418,6 +423,7 @@ python skill-creator/scripts/init_skill.py <skill-name> --path <output-directory
           # ここからスクリプト本体の処理
   else:
       import warnings
+
       warnings.warn("Miyabi共通ライブラリが見つかりませんでした")
   ```
 

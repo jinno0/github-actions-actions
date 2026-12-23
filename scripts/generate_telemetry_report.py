@@ -20,6 +20,7 @@ Environment Variables:
 Data Source:
     Reads from metrics/telemetry/telemetry.log (newline-delimited JSON)
 """
+
 import argparse
 import json
 import os
@@ -92,7 +93,7 @@ def filter_events_by_period(events: list[dict], days: int) -> list[dict]:
         try:
             timestamp_str = event.get("timestamp", "")
             # Handle both 'Z' and '+00:00' timezone formats
-            timestamp_str = timestamp_str.replace('Z', '+00:00')
+            timestamp_str = timestamp_str.replace("Z", "+00:00")
             timestamp = datetime.fromisoformat(timestamp_str)
             if timestamp > cutoff:
                 filtered.append(event)
@@ -113,12 +114,7 @@ def aggregate_metrics(events: list[dict]) -> dict[str, dict]:
     Returns:
         Dictionary mapping action names to aggregated statistics
     """
-    metrics = defaultdict(lambda: {
-        "total_runs": 0,
-        "successes": 0,
-        "failures": 0,
-        "errors": []
-    })
+    metrics = defaultdict(lambda: {"total_runs": 0, "successes": 0, "failures": 0, "errors": []})
 
     for event in events:
         action_name = event.get("action_name", "unknown")
@@ -149,7 +145,7 @@ def generate_report(metrics: dict[str, dict], period_days: int) -> str:
 
     report = f"""# AI Actions Telemetry Report
 
-**Generated**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S UTC')}
+**Generated**: {datetime.now().strftime("%Y-%m-%d %H:%M:%S UTC")}
 **Period**: {period_desc}
 
 ---
@@ -205,11 +201,13 @@ To generate telemetry data, run any GitHub Action in this repository.
 
 """
 
-    for action_name, data in sorted(metrics.items(), key=lambda x: x[1]["total_runs"], reverse=True):
+    for action_name, data in sorted(
+        metrics.items(), key=lambda x: x[1]["total_runs"], reverse=True
+    ):
         if data["total_runs"] == 0:
             continue
 
-        success_rate = (data["successes"] / data["total_runs"] * 100)
+        success_rate = data["successes"] / data["total_runs"] * 100
         report += f"### {action_name}\n\n"
         report += "| Metric | Value |\n"
         report += "|--------|-------|\n"
@@ -286,26 +284,25 @@ def main() -> int:
     default_output = Path(os.getenv("OUTPUT_PATH", "docs/telemetry_report.md"))
 
     parser = argparse.ArgumentParser(
-        description="Generate weekly telemetry report from collected metrics",
-        epilog=__doc__
+        description="Generate weekly telemetry report from collected metrics", epilog=__doc__
     )
     parser.add_argument(
         "--days",
         type=int,
         default=7,
-        help="Number of days to include in report (default: 7, use 0 for all-time)"
+        help="Number of days to include in report (default: 7, use 0 for all-time)",
     )
     parser.add_argument(
         "--input",
         type=Path,
         default=default_input,
-        help="Path to telemetry.log file (default: metrics/telemetry/telemetry.log)"
+        help="Path to telemetry.log file (default: metrics/telemetry/telemetry.log)",
     )
     parser.add_argument(
         "--output",
         type=Path,
         default=default_output,
-        help="Output report path (default: docs/telemetry_report.md)"
+        help="Output report path (default: docs/telemetry_report.md)",
     )
 
     args = parser.parse_args()

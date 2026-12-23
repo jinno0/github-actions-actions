@@ -51,7 +51,7 @@ class PRDToSpecGenerator:
 
 ## Overview
 
-{sections.get('Overview', sections.get('概要', 'このプロジェクトの概要'))}
+{sections.get("Overview", sections.get("概要", "このプロジェクトの概要"))}
 
 ## Functional Requirements
 

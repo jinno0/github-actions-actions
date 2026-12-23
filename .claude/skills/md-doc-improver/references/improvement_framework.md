@@ -253,25 +253,25 @@ The framework can be customized for specific document types:
 ```python
 # API Documentation Focus
 api_rules = {
-    'required_sections': ['## API Reference', '## Endpoints', '## Authentication'],
-    'content_focus': ['examples', 'error_handling', 'rate_limits'],
-    'review_weights': {'technical': 0.6, 'ux': 0.2, 'educational': 0.2}
+    "required_sections": ["## API Reference", "## Endpoints", "## Authentication"],
+    "content_focus": ["examples", "error_handling", "rate_limits"],
+    "review_weights": {"technical": 0.6, "ux": 0.2, "educational": 0.2},
 }
 
 # Tutorial Focus
 tutorial_rules = {
-    'required_sections': ['## Prerequisites', '## Getting Started', '## Exercises'],
-    'content_focus': ['step_by_step', 'examples', 'practice'],
-    'review_weights': {'technical': 0.2, 'ux': 0.3, 'educational': 0.5}
+    "required_sections": ["## Prerequisites", "## Getting Started", "## Exercises"],
+    "content_focus": ["step_by_step", "examples", "practice"],
+    "review_weights": {"technical": 0.2, "ux": 0.3, "educational": 0.5},
 }
 ```
 
 #### Quality Thresholds
 ```python
 # Different standards for different contexts
-production_threshold = 0.90    # Published documentation
-internal_threshold = 0.80      # Internal documentation
-draft_threshold = 0.70         # Work in progress
+production_threshold = 0.90  # Published documentation
+internal_threshold = 0.80  # Internal documentation
+draft_threshold = 0.70  # Work in progress
 ```
 
 ## Best Practices

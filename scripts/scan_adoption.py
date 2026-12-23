@@ -25,11 +25,7 @@ def try_scan_github_org() -> list[dict[str, Any]]:
     """
     try:
         # Use subprocess.run() instead of os.system() for security
-        result = subprocess.run(
-            ["gh", "--version"],
-            capture_output=True,
-            timeout=5
-        )
+        result = subprocess.run(["gh", "--version"], capture_output=True, timeout=5)
         if result.returncode != 0:
             print("⚠️  GitHub CLI not found. Skipping organization scan.")
             return []
@@ -45,7 +41,7 @@ def try_scan_github_org() -> list[dict[str, Any]]:
             return []
 
         # Validate org name (GitHub org names: alphanumeric, hyphens, max 39 chars)
-        if not re.match(r'^[a-zA-Z0-9-]{1,39}$', org):
+        if not re.match(r"^[a-zA-Z0-9-]{1,39}$", org):
             print(f"⚠️  Invalid organization name format: {org}")
             return []
 
@@ -55,7 +51,7 @@ def try_scan_github_org() -> list[dict[str, Any]]:
             ["gh", "search", "repos", "--org", org, "--json", "name,url", "--limit", "100"],
             capture_output=True,
             timeout=30,
-            text=True
+            text=True,
         )
 
         if result.returncode == 0:
@@ -76,6 +72,7 @@ def try_scan_github_org() -> list[dict[str, Any]]:
         print(f"❌ Error scanning organization: {e}")
         return []
 
+
 def generate_adoption_report() -> dict[str, Any]:
     """
     Generate adoption statistics from ADOPTION.md.
@@ -92,47 +89,45 @@ def generate_adoption_report() -> dict[str, Any]:
             "internal_projects": 0,
             "external_projects": 0,
             "most_used_actions": [],
-            "last_updated": datetime.now().isoformat()
+            "last_updated": datetime.now().isoformat(),
         }
 
     try:
-        content = adoption_file.read_text(encoding='utf-8')
+        content = adoption_file.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as e:
         print(f"⚠️  Error reading ADOPTION.md: {e}")
-        return {
-            "total_adopters": 0,
-            "error": str(e),
-            "last_updated": datetime.now().isoformat()
-        }
+        return {"total_adopters": 0, "error": str(e), "last_updated": datetime.now().isoformat()}
 
     # Parse markdown table with better error handling
     adopters = []
-    for line_num, line in enumerate(content.split('\n'), 1):
+    for line_num, line in enumerate(content.split("\n"), 1):
         try:
-            if '|' in line and 'http' in line and '*[' in line:
-                parts = [p.strip() for p in line.split('|')]
+            if "|" in line and "http" in line and "*[" in line:
+                parts = [p.strip() for p in line.split("|")]
 
                 # Skip header rows (empty first or second column)
                 if len(parts) < 4 or not parts[1] or not parts[2]:
                     continue
 
                 # Validate URL format
-                if not ('.github' in parts[1] or 'http' in parts[1]):
+                if not (".github" in parts[1] or "http" in parts[1]):
                     continue
 
                 # Extract repository name from markdown link
-                repo_match = re.search(r'\*\[([^\]]+)\]\(([^)]+)\)', parts[1])
+                repo_match = re.search(r"\*\[([^\]]+)\]\(([^)]+)\)", parts[1])
                 if not repo_match:
                     continue
 
-                adopters.append({
-                    "name": repo_match.group(1),
-                    "url": repo_match.group(2),
-                    "team": parts[2],
-                    "actions": parts[3],
-                    "notes": parts[4] if len(parts) > 4 else "",
-                    "line_number": line_num
-                })
+                adopters.append(
+                    {
+                        "name": repo_match.group(1),
+                        "url": repo_match.group(2),
+                        "team": parts[2],
+                        "actions": parts[3],
+                        "notes": parts[4] if len(parts) > 4 else "",
+                        "line_number": line_num,
+                    }
+                )
         except Exception as e:
             print(f"⚠️  Warning: Error parsing line {line_num}: {e}")
             continue
@@ -140,8 +135,9 @@ def generate_adoption_report() -> dict[str, Any]:
     return {
         "total_adopters": len(adopters),
         "adopters": adopters,
-        "last_updated": datetime.now().isoformat()
+        "last_updated": datetime.now().isoformat(),
     }
+
 
 def main() -> int:
     """
@@ -165,13 +161,15 @@ def main() -> int:
     print(f"  Last Updated: {report['last_updated']}")
     print()
 
-    if report['total_adopters'] > 0:
+    if report["total_adopters"] > 0:
         print("✅ Adoption tracking is working!")
-        if 'adopters' in report and report['adopters']:
+        if "adopters" in report and report["adopters"]:
             print(f"  Registered adopters: {report['total_adopters']}")
-            for adopter in report['adopters'][:3]:  # Show first 3
-                print(f"    - {adopter.get('name', 'Unknown')} ({adopter.get('team', 'Unknown team')})")
-            if len(report['adopters']) > 3:
+            for adopter in report["adopters"][:3]:  # Show first 3
+                print(
+                    f"    - {adopter.get('name', 'Unknown')} ({adopter.get('team', 'Unknown team')})"
+                )
+            if len(report["adopters"]) > 3:
                 print(f"    ... and {len(report['adopters']) - 3} more")
     else:
         print("ℹ️  No external adopters registered yet.")
@@ -191,6 +189,7 @@ def main() -> int:
     except OSError as e:
         print(f"❌ Error saving report: {e}")
         return 1
+
 
 if __name__ == "__main__":
     sys.exit(main())

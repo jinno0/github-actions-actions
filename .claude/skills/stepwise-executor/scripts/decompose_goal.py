@@ -89,9 +89,7 @@ def load_goal_patterns(skill_path: Path) -> dict[str, Any]:
     return patterns
 
 
-def create_decomposition_prompt(
-    goal: str, strategies: str, patterns: dict[str, Any]
-) -> str:
+def create_decomposition_prompt(goal: str, strategies: str, patterns: dict[str, Any]) -> str:
     """
     Claude APIに送信するプロンプトを作成する
 
@@ -177,8 +175,7 @@ def decompose_with_claude(prompt: str) -> dict[str, Any]:
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         raise RuntimeError(
-            "ANTHROPIC_API_KEY 環境変数が設定されていません。"
-            ".envファイルに設定してください。"
+            "ANTHROPIC_API_KEY 環境変数が設定されていません。.envファイルに設定してください。"
         )
 
     client = anthropic.Anthropic(api_key=api_key)
@@ -239,9 +236,7 @@ def print_decomposition_summary(result: dict[str, Any]):
         deps_str = ""
         if step.get("dependencies"):
             deps_str = f" (依存: {', '.join(map(str, step['dependencies']))})"
-        print(
-            f"  {step['step']}. {step['title']} [{step['estimated_effort']}]{deps_str}"
-        )
+        print(f"  {step['step']}. {step['title']} [{step['estimated_effort']}]{deps_str}")
         print(f"     {step['description']}")
 
 
@@ -260,9 +255,7 @@ def save_decomposition(result: dict[str, Any], output_file: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="作業目標をAIで中間目標に自動分解します"
-    )
+    parser = argparse.ArgumentParser(description="作業目標をAIで中間目標に自動分解します")
     parser.add_argument("goal", help="作業目標の説明")
     parser.add_argument(
         "-o",

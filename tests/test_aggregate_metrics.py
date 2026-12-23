@@ -67,13 +67,13 @@ class TestFindMetricsFiles:
         """Test that all metric directories are searched."""
         # Create files in multiple locations
         (Path(temp_dir) / "metrics").mkdir()
-        (Path(temp_dir) / "metrics" / "m1.json").write_text('{}')
+        (Path(temp_dir) / "metrics" / "m1.json").write_text("{}")
 
         (Path(temp_dir) / ".metrics").mkdir()
-        (Path(temp_dir) / ".metrics" / "m2.json").write_text('{}')
+        (Path(temp_dir) / ".metrics" / "m2.json").write_text("{}")
 
         (Path(temp_dir) / ".audit" / "metrics").mkdir(parents=True)
-        (Path(temp_dir) / ".audit" / "metrics" / "m3.json").write_text('{}')
+        (Path(temp_dir) / ".audit" / "metrics" / "m3.json").write_text("{}")
 
         files = aggregate_metrics.find_metrics_files(temp_dir)
 
@@ -126,8 +126,8 @@ class TestFindMetricsFiles:
         """Test that non-JSON files are not included."""
         metrics_dir = Path(temp_dir) / "metrics"
         metrics_dir.mkdir()
-        (metrics_dir / "data.json").write_text('{}')
-        (metrics_dir / "readme.md").write_text('# Documentation')
+        (metrics_dir / "data.json").write_text("{}")
+        (metrics_dir / "readme.md").write_text("# Documentation")
         (metrics_dir / "script.py").write_text('print("hello")')
 
         files = aggregate_metrics.find_metrics_files(temp_dir)
@@ -144,7 +144,7 @@ class TestLoadMetricsData:
         metrics_file = Path(temp_dir) / "metrics.json"
         data = {
             "action": "test-action",
-            "metrics": {"suggestions_made": 10, "suggestions_accepted": 5}
+            "metrics": {"suggestions_made": 10, "suggestions_accepted": 5},
         }
         metrics_file.write_text(json.dumps(data))
 
@@ -159,7 +159,7 @@ class TestLoadMetricsData:
         metrics_file = Path(temp_dir) / "metrics.json"
         data = [
             {"action": "action1", "metrics": {"suggestions_made": 10}},
-            {"action": "action2", "metrics": {"suggestions_made": 20}}
+            {"action": "action2", "metrics": {"suggestions_made": 20}},
         ]
         metrics_file.write_text(json.dumps(data))
 
@@ -207,7 +207,7 @@ class TestLoadMetricsData:
     def test_handles_empty_file(self, temp_dir):
         """Test that empty JSON files are handled."""
         empty_file = Path(temp_dir) / "empty.json"
-        empty_file.write_text('')
+        empty_file.write_text("")
 
         result = aggregate_metrics.load_metrics_data([str(empty_file)])
 
@@ -219,12 +219,9 @@ class TestLoadMetricsData:
         valid_file.write_text(json.dumps([{"action": "valid"}]))
 
         invalid_file = Path(temp_dir) / "invalid.json"
-        invalid_file.write_text('not json')
+        invalid_file.write_text("not json")
 
-        result = aggregate_metrics.load_metrics_data([
-            str(valid_file),
-            str(invalid_file)
-        ])
+        result = aggregate_metrics.load_metrics_data([str(valid_file), str(invalid_file)])
 
         assert len(result) == 1
         assert result[0]["action"] == "valid"
@@ -242,9 +239,9 @@ class TestAggregateMetrics:
                     "suggestions_made": 10,
                     "suggestions_accepted": 5,
                     "suggestions_rejected": 3,
-                    "suggestions_modified": 2
+                    "suggestions_modified": 2,
                 },
-                "timestamp": "2024-01-01T00:00:00"
+                "timestamp": "2024-01-01T00:00:00",
             },
             {
                 "action": "action1",
@@ -252,9 +249,9 @@ class TestAggregateMetrics:
                     "suggestions_made": 20,
                     "suggestions_accepted": 15,
                     "suggestions_rejected": 3,
-                    "suggestions_modified": 2
+                    "suggestions_modified": 2,
                 },
-                "timestamp": "2024-01-02T00:00:00"
+                "timestamp": "2024-01-02T00:00:00",
             },
             {
                 "action": "action2",
@@ -262,10 +259,10 @@ class TestAggregateMetrics:
                     "suggestions_made": 5,
                     "suggestions_accepted": 4,
                     "suggestions_rejected": 1,
-                    "suggestions_modified": 0
+                    "suggestions_modified": 0,
                 },
-                "timestamp": "2024-01-03T00:00:00"
-            }
+                "timestamp": "2024-01-03T00:00:00",
+            },
         ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
@@ -306,8 +303,8 @@ class TestAggregateMetrics:
                     "suggestions_made": 100,
                     "suggestions_accepted": 60,
                     "suggestions_rejected": 30,
-                    "suggestions_modified": 10
-                }
+                    "suggestions_modified": 10,
+                },
             }
         ]
 
@@ -326,8 +323,8 @@ class TestAggregateMetrics:
                     "suggestions_made": 0,
                     "suggestions_accepted": 0,
                     "suggestions_rejected": 0,
-                    "suggestions_modified": 0
-                }
+                    "suggestions_modified": 0,
+                },
             }
         ]
 
@@ -343,18 +340,18 @@ class TestAggregateMetrics:
             {
                 "action": "test",
                 "metrics": {"suggestions_made": 10},
-                "timestamp": "2024-01-01T00:00:00"
+                "timestamp": "2024-01-01T00:00:00",
             },
             {
                 "action": "test",
                 "metrics": {"suggestions_made": 20},
-                "timestamp": "2024-01-05T00:00:00"
+                "timestamp": "2024-01-05T00:00:00",
             },
             {
                 "action": "test",
                 "metrics": {"suggestions_made": 15},
-                "timestamp": "2024-01-03T00:00:00"
-            }
+                "timestamp": "2024-01-03T00:00:00",
+            },
         ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
@@ -366,7 +363,7 @@ class TestAggregateMetrics:
         """Test entries without action name are grouped as 'unknown'."""
         metrics_data = [
             {"metrics": {"suggestions_made": 10}},
-            {"action": "test", "metrics": {"suggestions_made": 5}}
+            {"action": "test", "metrics": {"suggestions_made": 5}},
         ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
@@ -380,7 +377,7 @@ class TestAggregateMetrics:
         """Test entries without metrics dict."""
         metrics_data = [
             {"action": "test", "metrics": {"suggestions_made": 10}},
-            {"action": "test"}  # No metrics field
+            {"action": "test"},  # No metrics field
         ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
@@ -395,9 +392,9 @@ class TestAggregateMetrics:
                 "action": "test",
                 "metrics": {
                     "suggestions_made": 100,
-                    "suggestions_accepted": 50
+                    "suggestions_accepted": 50,
                     # Missing rejected and modified
-                }
+                },
             }
         ]
 
@@ -420,18 +417,18 @@ class TestAggregateMetrics:
             {
                 "action": "test",
                 "metrics": {"suggestions_made": 10},
-                "timestamp": "2024-01-01T10:00:00"
+                "timestamp": "2024-01-01T10:00:00",
             },
             {
                 "action": "test",
                 "metrics": {"suggestions_made": 20},
-                "timestamp": "2024-01-01T09:00:00"
+                "timestamp": "2024-01-01T09:00:00",
             },
             {
                 "action": "test",
                 "metrics": {"suggestions_made": 30},
-                "timestamp": "2024-01-01T11:00:00"
-            }
+                "timestamp": "2024-01-01T11:00:00",
+            },
         ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
@@ -451,14 +448,14 @@ class TestCalculateOverallMetrics:
                 "suggestions_made": 100,
                 "suggestions_accepted": 60,
                 "suggestions_rejected": 30,
-                "suggestions_modified": 10
+                "suggestions_modified": 10,
             },
             "action2": {
                 "suggestions_made": 50,
                 "suggestions_accepted": 40,
                 "suggestions_rejected": 5,
-                "suggestions_modified": 5
-            }
+                "suggestions_modified": 5,
+            },
         }
 
         result = aggregate_metrics.calculate_overall_metrics(aggregated)
@@ -476,7 +473,7 @@ class TestCalculateOverallMetrics:
                 "suggestions_made": 100,
                 "suggestions_accepted": 60,
                 "suggestions_rejected": 30,
-                "suggestions_modified": 10
+                "suggestions_modified": 10,
             }
         }
 
@@ -506,7 +503,7 @@ class TestCalculateOverallMetrics:
                 "suggestions_made": 0,
                 "suggestions_accepted": 0,
                 "suggestions_rejected": 0,
-                "suggestions_modified": 0
+                "suggestions_modified": 0,
             }
         }
 
@@ -523,20 +520,20 @@ class TestCalculateOverallMetrics:
                 "suggestions_made": 10,
                 "suggestions_accepted": 5,
                 "suggestions_rejected": 3,
-                "suggestions_modified": 2
+                "suggestions_modified": 2,
             },
             "action2": {
                 "suggestions_made": 20,
                 "suggestions_accepted": 10,
                 "suggestions_rejected": 5,
-                "suggestions_modified": 5
+                "suggestions_modified": 5,
             },
             "action3": {
                 "suggestions_made": 30,
                 "suggestions_accepted": 15,
                 "suggestions_rejected": 10,
-                "suggestions_modified": 5
-            }
+                "suggestions_modified": 5,
+            },
         }
 
         result = aggregate_metrics.calculate_overall_metrics(aggregated)
@@ -549,11 +546,16 @@ class TestMainFunction:
 
     def test_main_with_no_metrics_files(self, temp_dir, capsys):
         """Test main() when no metrics files exist."""
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(Path(temp_dir) / "output.json")
-        ]):
+        with patch(
+            "sys.argv",
+            [
+                "aggregate_metrics.py",
+                "--root-dir",
+                temp_dir,
+                "--output",
+                str(Path(temp_dir) / "output.json"),
+            ],
+        ):
             aggregate_metrics.main()
 
         captured = capsys.readouterr()
@@ -579,25 +581,26 @@ class TestMainFunction:
         metrics_dir.mkdir()
 
         metrics_file = metrics_dir / "test_metrics.json"
-        test_data = [{
-            "action": "test-action",
-            "metrics": {
-                "suggestions_made": 10,
-                "suggestions_accepted": 7,
-                "suggestions_rejected": 2,
-                "suggestions_modified": 1
-            },
-            "timestamp": "2024-01-01T00:00:00"
-        }]
+        test_data = [
+            {
+                "action": "test-action",
+                "metrics": {
+                    "suggestions_made": 10,
+                    "suggestions_accepted": 7,
+                    "suggestions_rejected": 2,
+                    "suggestions_modified": 1,
+                },
+                "timestamp": "2024-01-01T00:00:00",
+            }
+        ]
         metrics_file.write_text(json.dumps(test_data))
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path)
-        ]):
+        with patch(
+            "sys.argv",
+            ["aggregate_metrics.py", "--root-dir", temp_dir, "--output", str(output_path)],
+        ):
             aggregate_metrics.main()
 
         captured = capsys.readouterr()
@@ -621,24 +624,27 @@ class TestMainFunction:
 
         # Create old and new files
         old_file = metrics_dir / "old.json"
-        old_file.write_text('[]')
+        old_file.write_text("[]")
         old_time = datetime.now() - timedelta(days=10)
         os.utime(old_file, (old_time.timestamp(), old_time.timestamp()))
 
         new_file = metrics_dir / "new.json"
-        new_file.write_text(json.dumps([{
-            "action": "test",
-            "metrics": {"suggestions_made": 5}
-        }]))
+        new_file.write_text(json.dumps([{"action": "test", "metrics": {"suggestions_made": 5}}]))
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path),
-            "--since", "7 days ago"
-        ]):
+        with patch(
+            "sys.argv",
+            [
+                "aggregate_metrics.py",
+                "--root-dir",
+                temp_dir,
+                "--output",
+                str(output_path),
+                "--since",
+                "7 days ago",
+            ],
+        ):
             aggregate_metrics.main()
 
         with open(output_path) as f:
@@ -655,18 +661,24 @@ class TestMainFunction:
         metrics_file = metrics_dir / "metrics.json"
         test_data = [
             {"action": "action1", "metrics": {"suggestions_made": 10}},
-            {"action": "action2", "metrics": {"suggestions_made": 20}}
+            {"action": "action2", "metrics": {"suggestions_made": 20}},
         ]
         metrics_file.write_text(json.dumps(test_data))
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path),
-            "--action", "action1"
-        ]):
+        with patch(
+            "sys.argv",
+            [
+                "aggregate_metrics.py",
+                "--root-dir",
+                temp_dir,
+                "--output",
+                str(output_path),
+                "--action",
+                "action1",
+            ],
+        ):
             aggregate_metrics.main()
 
         with open(output_path) as f:
@@ -681,16 +693,15 @@ class TestMainFunction:
         """Test that main() creates output directory if needed."""
         metrics_dir = Path(temp_dir) / "metrics"
         metrics_dir.mkdir()
-        (metrics_dir / "test.json").write_text('[]')
+        (metrics_dir / "test.json").write_text("[]")
 
         # Output in nested directory that doesn't exist
         output_path = Path(temp_dir) / "nested" / "dir" / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path)
-        ]):
+        with patch(
+            "sys.argv",
+            ["aggregate_metrics.py", "--root-dir", temp_dir, "--output", str(output_path)],
+        ):
             aggregate_metrics.main()
 
         assert output_path.exists()
@@ -702,23 +713,28 @@ class TestMainFunction:
         metrics_dir.mkdir()
 
         metrics_file = metrics_dir / "test.json"
-        metrics_file.write_text(json.dumps([{
-            "action": "test",
-            "metrics": {
-                "suggestions_made": 100,
-                "suggestions_accepted": 60,
-                "suggestions_rejected": 30,
-                "suggestions_modified": 10
-            }
-        }]))
+        metrics_file.write_text(
+            json.dumps(
+                [
+                    {
+                        "action": "test",
+                        "metrics": {
+                            "suggestions_made": 100,
+                            "suggestions_accepted": 60,
+                            "suggestions_rejected": 30,
+                            "suggestions_modified": 10,
+                        },
+                    }
+                ]
+            )
+        )
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path)
-        ]):
+        with patch(
+            "sys.argv",
+            ["aggregate_metrics.py", "--root-dir", temp_dir, "--output", str(output_path)],
+        ):
             aggregate_metrics.main()
 
         captured = capsys.readouterr()
@@ -734,16 +750,22 @@ class TestMainFunction:
         """Test main() with invalid time range format."""
         metrics_dir = Path(temp_dir) / "metrics"
         metrics_dir.mkdir()
-        (metrics_dir / "test.json").write_text('[]')
+        (metrics_dir / "test.json").write_text("[]")
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path),
-            "--since", "invalid days ago"  # This will trigger ValueError
-        ]):
+        with patch(
+            "sys.argv",
+            [
+                "aggregate_metrics.py",
+                "--root-dir",
+                temp_dir,
+                "--output",
+                str(output_path),
+                "--since",
+                "invalid days ago",  # This will trigger ValueError
+            ],
+        ):
             aggregate_metrics.main()
 
         captured = capsys.readouterr()
@@ -759,21 +781,26 @@ class TestMainFunction:
 
         # Create file modified 3 days ago
         metrics_file = metrics_dir / "test.json"
-        metrics_file.write_text(json.dumps([{
-            "action": "test",
-            "metrics": {"suggestions_made": 10}
-        }]))
+        metrics_file.write_text(
+            json.dumps([{"action": "test", "metrics": {"suggestions_made": 10}}])
+        )
         old_time = datetime.now() - timedelta(days=3)
         os.utime(metrics_file, (old_time.timestamp(), old_time.timestamp()))
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path),
-            "--since", "5 days ago"
-        ]):
+        with patch(
+            "sys.argv",
+            [
+                "aggregate_metrics.py",
+                "--root-dir",
+                temp_dir,
+                "--output",
+                str(output_path),
+                "--since",
+                "5 days ago",
+            ],
+        ):
             aggregate_metrics.main()
 
         with open(output_path) as f:
@@ -788,19 +815,24 @@ class TestMainFunction:
         metrics_dir.mkdir()
 
         metrics_file = metrics_dir / "test.json"
-        metrics_file.write_text(json.dumps([{
-            "action": "test",
-            "metrics": {"suggestions_made": 10}
-        }]))
+        metrics_file.write_text(
+            json.dumps([{"action": "test", "metrics": {"suggestions_made": 10}}])
+        )
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path),
-            "--since", "2 hours ago"
-        ]):
+        with patch(
+            "sys.argv",
+            [
+                "aggregate_metrics.py",
+                "--root-dir",
+                temp_dir,
+                "--output",
+                str(output_path),
+                "--since",
+                "2 hours ago",
+            ],
+        ):
             aggregate_metrics.main()
 
         # Recent file should be included
@@ -814,19 +846,24 @@ class TestMainFunction:
         metrics_dir.mkdir()
 
         metrics_file = metrics_dir / "test.json"
-        metrics_file.write_text(json.dumps([{
-            "action": "test",
-            "metrics": {"suggestions_made": 10}
-        }]))
+        metrics_file.write_text(
+            json.dumps([{"action": "test", "metrics": {"suggestions_made": 10}}])
+        )
 
         output_path = Path(temp_dir) / "output.json"
 
-        with patch("sys.argv", [
-            "aggregate_metrics.py",
-            "--root-dir", temp_dir,
-            "--output", str(output_path),
-            "--since", "30 minutes ago"
-        ]):
+        with patch(
+            "sys.argv",
+            [
+                "aggregate_metrics.py",
+                "--root-dir",
+                temp_dir,
+                "--output",
+                str(output_path),
+                "--since",
+                "30 minutes ago",
+            ],
+        ):
             aggregate_metrics.main()
 
         # Recent file should be included
@@ -844,14 +881,11 @@ class TestEdgeCases:
         metrics_dir.mkdir()
 
         # Create corrupted file
-        (metrics_dir / "corrupted.json").write_text('{invalid json}')
+        (metrics_dir / "corrupted.json").write_text("{invalid json}")
 
         # Create valid file
         valid_file = metrics_dir / "valid.json"
-        valid_file.write_text(json.dumps([{
-            "action": "test",
-            "metrics": {"suggestions_made": 10}
-        }]))
+        valid_file.write_text(json.dumps([{"action": "test", "metrics": {"suggestions_made": 10}}]))
 
         files = aggregate_metrics.find_metrics_files(temp_dir)
         metrics_data = aggregate_metrics.load_metrics_data(files)
@@ -882,10 +916,7 @@ class TestEdgeCases:
     def test_very_long_action_names(self):
         """Test with unusually long action names."""
         long_name = "a" * 1000
-        metrics_data = [{
-            "action": long_name,
-            "metrics": {"suggestions_made": 10}
-        }]
+        metrics_data = [{"action": long_name, "metrics": {"suggestions_made": 10}}]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
 
@@ -894,10 +925,7 @@ class TestEdgeCases:
 
     def test_unicode_in_action_names(self):
         """Test with Unicode characters in action names."""
-        metrics_data = [{
-            "action": "test-acción-测试",
-            "metrics": {"suggestions_made": 10}
-        }]
+        metrics_data = [{"action": "test-acción-测试", "metrics": {"suggestions_made": 10}}]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
 
@@ -905,13 +933,9 @@ class TestEdgeCases:
 
     def test_negative_metric_values(self):
         """Test handling of negative metric values."""
-        metrics_data = [{
-            "action": "test",
-            "metrics": {
-                "suggestions_made": -10,
-                "suggestions_accepted": -5
-            }
-        }]
+        metrics_data = [
+            {"action": "test", "metrics": {"suggestions_made": -10, "suggestions_accepted": -5}}
+        ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
 
@@ -921,13 +945,9 @@ class TestEdgeCases:
 
     def test_fractional_metric_values(self):
         """Test handling of fractional metric values."""
-        metrics_data = [{
-            "action": "test",
-            "metrics": {
-                "suggestions_made": 10.5,
-                "suggestions_accepted": 5.3
-            }
-        }]
+        metrics_data = [
+            {"action": "test", "metrics": {"suggestions_made": 10.5, "suggestions_accepted": 5.3}}
+        ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
 
@@ -940,13 +960,13 @@ class TestEdgeCases:
             {
                 "action": "test",
                 "metrics": {"suggestions_made": 10},
-                "timestamp": "2024-01-01T00:00:00"
+                "timestamp": "2024-01-01T00:00:00",
             },
             {
                 "action": "test",
-                "metrics": {"suggestions_made": 20}
+                "metrics": {"suggestions_made": 20},
                 # No timestamp
-            }
+            },
         ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
@@ -957,11 +977,7 @@ class TestEdgeCases:
 
     def test_empty_timestamp_field(self):
         """Test entries with empty timestamp field."""
-        metrics_data = [{
-            "action": "test",
-            "metrics": {"suggestions_made": 10},
-            "timestamp": ""
-        }]
+        metrics_data = [{"action": "test", "metrics": {"suggestions_made": 10}, "timestamp": ""}]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
 
@@ -971,13 +987,12 @@ class TestEdgeCases:
 
     def test_very_large_metric_values(self):
         """Test with very large metric values."""
-        metrics_data = [{
-            "action": "test",
-            "metrics": {
-                "suggestions_made": 10**15,
-                "suggestions_accepted": 10**14
+        metrics_data = [
+            {
+                "action": "test",
+                "metrics": {"suggestions_made": 10**15, "suggestions_accepted": 10**14},
             }
-        }]
+        ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)
 
@@ -989,7 +1004,7 @@ class TestEdgeCases:
         metrics_data = [
             {"action": "test", "metrics": {"suggestions_made": 10}},
             {"action": "test", "metrics": {"suggestions_made": 20}},
-            {"action": "TEST", "metrics": {"suggestions_made": 30}}  # Different case
+            {"action": "TEST", "metrics": {"suggestions_made": 30}},  # Different case
         ]
 
         result = aggregate_metrics.aggregate_metrics(metrics_data)

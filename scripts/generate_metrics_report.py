@@ -41,26 +41,38 @@ def generate_markdown_report(metrics_data: dict) -> str:
 
     if total > 0:
         lines.append(f"- **Total Suggestions:** {total}")
-        lines.append(f"- **Accepted:** {overall.get('suggestions_accepted', 0)} ({overall.get('acceptance_rate', 0):.1f}%)")
-        lines.append(f"- **Rejected:** {overall.get('suggestions_rejected', 0)} ({overall.get('rejection_rate', 0):.1f}%)")
-        lines.append(f"- **Modified:** {overall.get('suggestions_modified', 0)} ({overall.get('modification_rate', 0):.1f}%)")
+        lines.append(
+            f"- **Accepted:** {overall.get('suggestions_accepted', 0)} ({overall.get('acceptance_rate', 0):.1f}%)"
+        )
+        lines.append(
+            f"- **Rejected:** {overall.get('suggestions_rejected', 0)} ({overall.get('rejection_rate', 0):.1f}%)"
+        )
+        lines.append(
+            f"- **Modified:** {overall.get('suggestions_modified', 0)} ({overall.get('modification_rate', 0):.1f}%)"
+        )
         lines.append(f"- **Actions Tracked:** {overall.get('actions_tracked', 0)}")
         lines.append("")
 
         # Status indicator
-        acceptance_rate = overall.get('acceptance_rate', 0)
+        acceptance_rate = overall.get("acceptance_rate", 0)
         if acceptance_rate >= 80:
             lines.append("### ✅ Status: Target Achieved")
             lines.append("")
-            lines.append(f"Acceptance rate of {acceptance_rate:.1f}% meets or exceeds the 80% target (QA-001).")
+            lines.append(
+                f"Acceptance rate of {acceptance_rate:.1f}% meets or exceeds the 80% target (QA-001)."
+            )
         elif acceptance_rate >= 60:
             lines.append("### ⚠️ Status: Approaching Target")
             lines.append("")
-            lines.append(f"Acceptance rate of {acceptance_rate:.1f}% is below the 80% target but shows positive trend.")
+            lines.append(
+                f"Acceptance rate of {acceptance_rate:.1f}% is below the 80% target but shows positive trend."
+            )
         else:
             lines.append("### 🔴 Status: Below Target")
             lines.append("")
-            lines.append(f"Acceptance rate of {acceptance_rate:.1f}% is significantly below the 80% target.")
+            lines.append(
+                f"Acceptance rate of {acceptance_rate:.1f}% is significantly below the 80% target."
+            )
             lines.append("Consider reviewing suggestion quality and user feedback.")
     else:
         lines.append("### 📊 No Data Available")
@@ -84,9 +96,7 @@ def generate_markdown_report(metrics_data: dict) -> str:
 
         # Sort by acceptance rate
         sorted_actions = sorted(
-            by_action.items(),
-            key=lambda x: x[1].get("acceptance_rate", 0),
-            reverse=True
+            by_action.items(), key=lambda x: x[1].get("acceptance_rate", 0), reverse=True
         )
 
         for action_name, action_metrics in sorted_actions:
@@ -109,9 +119,15 @@ def generate_markdown_report(metrics_data: dict) -> str:
                 lines.append("")
                 lines.append("| Metric | Count | Percentage |")
                 lines.append("|--------|-------|------------|")
-                lines.append(f"| Accepted | {action_metrics.get('suggestions_accepted', 0)} | {acceptance_rate:.1f}% |")
-                lines.append(f"| Rejected | {action_metrics.get('suggestions_rejected', 0)} | {action_metrics.get('rejection_rate', 0):.1f}% |")
-                lines.append(f"| Modified | {action_metrics.get('suggestions_modified', 0)} | {action_metrics.get('modification_rate', 0):.1f}% |")
+                lines.append(
+                    f"| Accepted | {action_metrics.get('suggestions_accepted', 0)} | {acceptance_rate:.1f}% |"
+                )
+                lines.append(
+                    f"| Rejected | {action_metrics.get('suggestions_rejected', 0)} | {action_metrics.get('rejection_rate', 0):.1f}% |"
+                )
+                lines.append(
+                    f"| Modified | {action_metrics.get('suggestions_modified', 0)} | {action_metrics.get('modification_rate', 0):.1f}% |"
+                )
                 lines.append(f"| **Total** | **{suggestions}** | **100%** |")
                 lines.append("")
 
@@ -139,22 +155,25 @@ def generate_markdown_report(metrics_data: dict) -> str:
 
         # Identify best performing actions
         sorted_by_rate = sorted(
-            by_action.items(),
-            key=lambda x: x[1].get("acceptance_rate", 0),
-            reverse=True
+            by_action.items(), key=lambda x: x[1].get("acceptance_rate", 0), reverse=True
         )
 
         if sorted_by_rate:
             best_action, best_metrics = sorted_by_rate[0]
             lines.append("### 🏆 Best Performing Action")
             lines.append("")
-            lines.append(f"**{best_action}:** {best_metrics.get('acceptance_rate', 0):.1f}% acceptance rate")
+            lines.append(
+                f"**{best_action}:** {best_metrics.get('acceptance_rate', 0):.1f}% acceptance rate"
+            )
             lines.append("")
-            lines.append("Consider analyzing what makes this action successful and applying those patterns to other actions.")
+            lines.append(
+                "Consider analyzing what makes this action successful and applying those patterns to other actions."
+            )
 
         # Identify actions needing improvement
         needs_improvement = [
-            (name, metrics) for name, metrics in sorted_by_rate
+            (name, metrics)
+            for name, metrics in sorted_by_rate
             if metrics.get("suggestions_made", 0) > 0 and metrics.get("acceptance_rate", 0) < 60
         ]
 
@@ -180,15 +199,15 @@ def generate_markdown_report(metrics_data: dict) -> str:
     lines.append("")
     lines.append("**Target:** Acceptance Rate >= 80% (QA-001)")
     lines.append("")
-    lines.append(f"*For raw data, see: {metrics_data.get('source_file', 'metrics/acceptance_rate.json')}*")
+    lines.append(
+        f"*For raw data, see: {metrics_data.get('source_file', 'metrics/acceptance_rate.json')}*"
+    )
 
     return "\n".join(lines)
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Generate acceptance rate metrics report"
-    )
+    parser = argparse.ArgumentParser(description="Generate acceptance rate metrics report")
     parser.add_argument(
         "--input",
         type=str,

@@ -14,6 +14,7 @@ from typing import Any
 MAX_PARENT_LEVELS = 8
 CLADE_TIMEOUT_SECONDS = 600
 
+
 # Setup common library path
 def find_claude_lib():
     current = Path(__file__).resolve()
@@ -71,7 +72,7 @@ Body:
         response_text = result.stdout.strip()
 
         # Extract JSON from markdown code blocks
-        json_match = re.search(r'```(?:json)?\s*\n(.*?)\n```', response_text, re.DOTALL)
+        json_match = re.search(r"```(?:json)?\s*\n(.*?)\n```", response_text, re.DOTALL)
         if json_match:
             response_text = json_match.group(1).strip()
 
@@ -104,9 +105,7 @@ def main():
     instructions = os.environ.get("CLAUDE_INSTRUCTIONS", "")
 
     if not instructions:
-        instructions = (
-            "Implement the requested feature. Return JSON with 'plan' and 'files'."
-        )
+        instructions = "Implement the requested feature. Return JSON with 'plan' and 'files'."
 
     result = implement_feature(title, body, instructions)
     print(json.dumps(result, indent=2))

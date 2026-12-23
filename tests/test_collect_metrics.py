@@ -30,9 +30,7 @@ class TestTelemetryDisabled:
         """Test that telemetry is skipped when DISABLE_TELEMETRY=true."""
         with patch.dict(os.environ, {"DISABLE_TELEMETRY": "true"}):
             result = collect_metrics.collect_metrics(
-                action_name="test-action",
-                status="success",
-                duration_ms=1000
+                action_name="test-action", status="success", duration_ms=1000
             )
             assert result["status"] == "skipped"
             assert result["reason"] == "telemetry_disabled"
@@ -44,9 +42,7 @@ class TestTelemetryDisabled:
             os.environ.pop("DISABLE_TELEMETRY", None)
 
             result = collect_metrics.collect_metrics(
-                action_name="test-action",
-                status="success",
-                duration_ms=1000
+                action_name="test-action", status="success", duration_ms=1000
             )
             assert result.get("status") != "skipped"
             assert "action_name" in result
@@ -56,9 +52,7 @@ class TestTelemetryDisabled:
         for value in ["true", "True", "TRUE", "TrUe"]:
             with patch.dict(os.environ, {"DISABLE_TELEMETRY": value}):
                 result = collect_metrics.collect_metrics(
-                    action_name="test-action",
-                    status="success",
-                    duration_ms=1000
+                    action_name="test-action", status="success", duration_ms=1000
                 )
                 assert result["status"] == "skipped"
 
@@ -96,15 +90,12 @@ class TestMetricsCollection:
 
     def test_collect_basic_metrics(self):
         """Test collecting basic metrics."""
-        with patch.dict(os.environ, {
-            "GITHUB_REPOSITORY": "test/repo",
-            "RUNNER_OS": "Linux",
-            "CLAUDE_CLI_VERSION": "1.2.3"
-        }):
+        with patch.dict(
+            os.environ,
+            {"GITHUB_REPOSITORY": "test/repo", "RUNNER_OS": "Linux", "CLAUDE_CLI_VERSION": "1.2.3"},
+        ):
             result = collect_metrics.collect_metrics(
-                action_name="review-and-merge",
-                status="success",
-                duration_ms=1234
+                action_name="review-and-merge", status="success", duration_ms=1234
             )
 
             assert result["action_name"] == "review-and-merge"
@@ -123,7 +114,7 @@ class TestMetricsCollection:
                 action_name="test-action",
                 status="error",
                 duration_ms=500,
-                error_type="File not found: /path/to/file.txt"
+                error_type="File not found: /path/to/file.txt",
             )
 
             assert result["status"] == "error"
@@ -136,10 +127,7 @@ class TestMetricsCollection:
 
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "test/repo"}):
             result = collect_metrics.collect_metrics(
-                action_name="test-action",
-                status="error",
-                duration_ms=100,
-                error_type=long_error
+                action_name="test-action", status="error", duration_ms=100, error_type=long_error
             )
 
             assert len(result["error_type"]) == 200
@@ -152,9 +140,7 @@ class TestMetricsCollection:
                 os.environ.pop(key, None)
 
             result = collect_metrics.collect_metrics(
-                action_name="test-action",
-                status="success",
-                duration_ms=100
+                action_name="test-action", status="success", duration_ms=100
             )
 
             assert result["repository_anonymous_id"] == "unknown"
@@ -165,9 +151,7 @@ class TestMetricsCollection:
         """Test that invalid status defaults to 'error'."""
         with patch.dict(os.environ, {}):
             result = collect_metrics.collect_metrics(
-                action_name="test-action",
-                status="invalid_status",
-                duration_ms=100
+                action_name="test-action", status="invalid_status", duration_ms=100
             )
 
             # Status validation happens in main(), not collect_metrics()
@@ -181,11 +165,7 @@ class TestSendMetrics:
     def test_send_metrics_creates_log_file(self):
         """Test that send_metrics creates a log file."""
         with tempfile.TemporaryDirectory() as tmpdir:
-            metrics = {
-                "action_name": "test-action",
-                "status": "success",
-                "duration_ms": 100
-            }
+            metrics = {"action_name": "test-action", "status": "success", "duration_ms": 100}
 
             # Create actual metrics directory in temp location
             temp_metrics_dir = Path(tmpdir) / "metrics" / "telemetry"
@@ -195,7 +175,9 @@ class TestSendMetrics:
                 # Mock Path class to return our temp directory
                 mock_path_instance = MagicMock()
                 mock_path_instance.mkdir = temp_metrics_dir.mkdir
-                mock_path_instance.__truediv__ = lambda self, other: Path(tmpdir) / "metrics" / "telemetry" / other
+                mock_path_instance.__truediv__ = lambda self, other: (
+                    Path(tmpdir) / "metrics" / "telemetry" / other
+                )
                 mock_path_class.return_value = mock_path_instance
 
                 result = collect_metrics.send_metrics(metrics)
@@ -223,12 +205,7 @@ class TestCommandLineInterface:
     def test_main_with_valid_arguments(self, capsys):
         """Test main() with valid arguments."""
         with patch.dict(os.environ, {}):
-            sys.argv = [
-                "collect_metrics.py",
-                "test-action",
-                "success",
-                "1000"
-            ]
+            sys.argv = ["collect_metrics.py", "test-action", "success", "1000"]
 
             with patch.object(collect_metrics, "send_metrics", return_value=True):
                 with pytest.raises(SystemExit) as exc_info:
@@ -239,12 +216,7 @@ class TestCommandLineInterface:
 
     def test_main_with_invalid_duration(self):
         """Test main() with invalid duration_ms."""
-        sys.argv = [
-            "collect_metrics.py",
-            "test-action",
-            "success",
-            "not_a_number"
-        ]
+        sys.argv = ["collect_metrics.py", "test-action", "success", "not_a_number"]
 
         with pytest.raises(SystemExit) as exc_info:
             collect_metrics.main()
@@ -268,9 +240,7 @@ class TestPrivacy:
         """Test that actual repository name is not in metrics."""
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "acme-corp/main-project"}):
             result = collect_metrics.collect_metrics(
-                action_name="test-action",
-                status="success",
-                duration_ms=100
+                action_name="test-action", status="success", duration_ms=100
             )
 
             # Original repository name should not be in result
@@ -282,9 +252,7 @@ class TestPrivacy:
         """Test that code snippets are not collected."""
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "test/repo"}):
             result = collect_metrics.collect_metrics(
-                action_name="test-action",
-                status="success",
-                duration_ms=100
+                action_name="test-action", status="success", duration_ms=100
             )
 
             # Check for code-related fields

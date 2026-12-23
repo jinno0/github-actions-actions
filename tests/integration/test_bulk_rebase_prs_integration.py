@@ -64,4 +64,6 @@ def test_bulk_rebase_prs_steps_exist():
 
     # Check for critical steps
     assert len(steps) > 0, "bulk-rebase-prs should have at least one step"
-    assert any("Bulk Rebase PRs" in s.get("name", "") for s in steps), "Should have bulk rebase step"
+    assert any("Bulk Rebase PRs" in s.get("name", "") for s in steps), (
+        "Should have bulk rebase step"
+    )

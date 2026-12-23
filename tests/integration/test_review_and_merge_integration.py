@@ -4,7 +4,7 @@ Tests the action structure and basic functionality
 """
 
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 import pytest
 import yaml
@@ -17,7 +17,7 @@ DEFAULT_AUTO_FIX: str = "true"  # String format as stored in YAML
 
 
 @pytest.fixture
-def action_config() -> Dict[str, Any]:
+def action_config() -> dict[str, Any]:
     """Load and return the review-and-merge action configuration"""
     action_yml = Path(ACTION_YML_PATH)
 

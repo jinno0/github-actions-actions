@@ -264,9 +264,7 @@ def main():
         action="store_true",
         help="サマリーのみ表示（ステップ詳細を省略）",
     )
-    parser.add_argument(
-        "-e", "--export", help="レポートをMarkdown形式で出力するファイルパス"
-    )
+    parser.add_argument("-e", "--export", help="レポートをMarkdown形式で出力するファイルパス")
 
     args = parser.parse_args()
 

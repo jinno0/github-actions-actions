@@ -25,7 +25,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 3
+                "actions_tracked": 3,
             },
             "by_action": {
                 "action-a": {
@@ -38,7 +38,7 @@ class TestGenerateMarkdownReport:
                     "modification_rate": 4.0,
                     "entries": 5,
                     "first_seen": "2026-02-01T00:00:00Z",
-                    "last_seen": "2026-02-07T12:00:00Z"
+                    "last_seen": "2026-02-07T12:00:00Z",
                 },
                 "action-b": {
                     "suggestions_made": 30,
@@ -50,7 +50,7 @@ class TestGenerateMarkdownReport:
                     "modification_rate": 3.3,
                     "entries": 3,
                     "first_seen": "2026-02-02T00:00:00Z",
-                    "last_seen": "2026-02-06T12:00:00Z"
+                    "last_seen": "2026-02-06T12:00:00Z",
                 },
                 "action-c": {
                     "suggestions_made": 20,
@@ -62,9 +62,9 @@ class TestGenerateMarkdownReport:
                     "modification_rate": 10.0,
                     "entries": 2,
                     "first_seen": "2026-02-03T00:00:00Z",
-                    "last_seen": "2026-02-05T12:00:00Z"
-                }
-            }
+                    "last_seen": "2026-02-05T12:00:00Z",
+                },
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -120,7 +120,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 50.0,
                 "rejection_rate": 40.0,
                 "modification_rate": 10.0,
-                "actions_tracked": 2
+                "actions_tracked": 2,
             },
             "by_action": {
                 "action-a": {
@@ -131,7 +131,7 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 60.0,
                     "rejection_rate": 30.0,
                     "modification_rate": 10.0,
-                    "entries": 5
+                    "entries": 5,
                 },
                 "action-b": {
                     "suggestions_made": 50,
@@ -141,9 +141,9 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 40.0,
                     "rejection_rate": 50.0,
                     "modification_rate": 10.0,
-                    "entries": 5
-                }
-            }
+                    "entries": 5,
+                },
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -172,9 +172,9 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 70.0,
                 "rejection_rate": 25.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 2
+                "actions_tracked": 2,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -195,9 +195,9 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 0.0,
                 "rejection_rate": 0.0,
                 "modification_rate": 0.0,
-                "actions_tracked": 0
+                "actions_tracked": 0,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -224,7 +224,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 80.0,
                 "rejection_rate": 15.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 2
+                "actions_tracked": 2,
             },
             "by_action": {
                 "active-action": {
@@ -235,7 +235,7 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 80.0,
                     "rejection_rate": 15.0,
                     "modification_rate": 5.0,
-                    "entries": 10
+                    "entries": 10,
                 },
                 "inactive-action": {
                     "suggestions_made": 0,
@@ -245,9 +245,9 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 0.0,
                     "rejection_rate": 0.0,
                     "modification_rate": 0.0,
-                    "entries": 0
-                }
-            }
+                    "entries": 0,
+                },
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -274,7 +274,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
             "by_action": {
                 "high-action": {
@@ -285,9 +285,9 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 90.0,
                     "rejection_rate": 6.0,
                     "modification_rate": 4.0,
-                    "entries": 5
+                    "entries": 5,
                 }
-            }
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(high_metrics)
@@ -304,7 +304,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 70.0,
                 "rejection_rate": 25.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
             "by_action": {
                 "medium-action": {
@@ -315,9 +315,9 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 70.0,
                     "rejection_rate": 24.0,
                     "modification_rate": 6.0,
-                    "entries": 5
+                    "entries": 5,
                 }
-            }
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(medium_metrics)
@@ -334,7 +334,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 40.0,
                 "rejection_rate": 50.0,
                 "modification_rate": 10.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
             "by_action": {
                 "low-action": {
@@ -345,9 +345,9 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 30.0,
                     "rejection_rate": 60.0,
                     "modification_rate": 10.0,
-                    "entries": 5
+                    "entries": 5,
                 }
-            }
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(low_metrics)
@@ -365,7 +365,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
             "by_action": {
                 "action-a": {
@@ -375,10 +375,10 @@ class TestGenerateMarkdownReport:
                     "suggestions_modified": 5,
                     "acceptance_rate": 85.0,
                     "rejection_rate": 10.0,
-                    "modification_rate": 5.0
+                    "modification_rate": 5.0,
                     # Missing entries, first_seen, last_seen
                 }
-            }
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -400,7 +400,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 80.0,
                 "rejection_rate": 13.3,
                 "modification_rate": 6.7,
-                "actions_tracked": 3
+                "actions_tracked": 3,
             },
             "by_action": {
                 "action-c": {  # 95%
@@ -411,7 +411,7 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 94.0,
                     "rejection_rate": 4.0,
                     "modification_rate": 2.0,
-                    "entries": 5
+                    "entries": 5,
                 },
                 "action-a": {  # 90%
                     "suggestions_made": 50,
@@ -421,7 +421,7 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 90.0,
                     "rejection_rate": 6.0,
                     "modification_rate": 4.0,
-                    "entries": 5
+                    "entries": 5,
                 },
                 "action-b": {  # 56%
                     "suggestions_made": 50,
@@ -431,9 +431,9 @@ class TestGenerateMarkdownReport:
                     "acceptance_rate": 56.0,
                     "rejection_rate": 30.0,
                     "modification_rate": 14.0,
-                    "entries": 5
-                }
-            }
+                    "entries": 5,
+                },
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -458,10 +458,10 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
             "by_action": {},
-            "source_file": "custom/path/to/metrics.json"
+            "source_file": "custom/path/to/metrics.json",
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -480,7 +480,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 80.0,
                 "rejection_rate": 20.0,
                 "modification_rate": 0.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
             "by_action": {
                 "action-a": {
@@ -493,9 +493,9 @@ class TestGenerateMarkdownReport:
                     "modification_rate": 0.0,
                     "entries": 1,
                     "first_seen": "2026-02-07T12:00:00Z",
-                    "last_seen": "2026-02-07T12:00:00Z"
+                    "last_seen": "2026-02-07T12:00:00Z",
                 }
-            }
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -519,7 +519,7 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
             "by_action": {
                 "action-a": {
@@ -532,9 +532,9 @@ class TestGenerateMarkdownReport:
                     "modification_rate": 5.0,
                     "entries": 10,
                     "first_seen": "2026-02-01T00:00:00Z",
-                    "last_seen": "2026-02-07T12:00:00Z"
+                    "last_seen": "2026-02-07T12:00:00Z",
                 }
-            }
+            },
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -554,9 +554,9 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 0
+                "actions_tracked": 0,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -583,9 +583,9 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_data)
@@ -606,9 +606,9 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 80.0,
                 "rejection_rate": 15.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_80)
@@ -625,9 +625,9 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 60.0,
                 "rejection_rate": 30.0,
                 "modification_rate": 10.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_60)
@@ -644,9 +644,9 @@ class TestGenerateMarkdownReport:
                 "acceptance_rate": 59.0,
                 "rejection_rate": 30.0,
                 "modification_rate": 11.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
         report = generate_metrics_report.generate_markdown_report(metrics_59)
@@ -670,7 +670,7 @@ class TestMain:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 2
+                "actions_tracked": 2,
             },
             "by_action": {
                 "action-a": {
@@ -681,23 +681,26 @@ class TestMain:
                     "acceptance_rate": 90.0,
                     "rejection_rate": 6.0,
                     "modification_rate": 4.0,
-                    "entries": 5
+                    "entries": 5,
                 }
-            }
+            },
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         output_path = tmp_path / "acceptance_report.md"
 
         # Run main
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -730,11 +733,14 @@ class TestMain:
         output_path = tmp_path / "acceptance_report.md"
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -765,23 +771,26 @@ class TestMain:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         # Create output path in non-existent subdirectory
         output_path = tmp_path / "subdir" / "nested" / "acceptance_report.md"
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -810,22 +819,25 @@ class TestMain:
                 "acceptance_rate": 0.0,
                 "rejection_rate": 0.0,
                 "modification_rate": 0.0,
-                "actions_tracked": 0
+                "actions_tracked": 0,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         output_path = tmp_path / "acceptance_report.md"
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -865,15 +877,16 @@ class TestMain:
                 "acceptance_rate": 80.0,
                 "rejection_rate": 16.0,
                 "modification_rate": 4.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         import sys
+
         old_argv = sys.argv
         sys.argv = ["generate_metrics_report.py"]
 
@@ -901,22 +914,25 @@ class TestMain:
                 "acceptance_rate": 85.0,
                 "rejection_rate": 10.0,
                 "modification_rate": 5.0,
-                "actions_tracked": 1
+                "actions_tracked": 1,
             },
-            "by_action": {}
+            "by_action": {},
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         output_path = tmp_path / "acceptance_report.md"
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -947,7 +963,7 @@ class TestIntegration:
                 "acceptance_rate": 84.0,
                 "rejection_rate": 12.0,
                 "modification_rate": 4.0,
-                "actions_tracked": 5
+                "actions_tracked": 5,
             },
             "by_action": {
                 "review-and-merge": {
@@ -960,7 +976,7 @@ class TestIntegration:
                     "modification_rate": 2.5,
                     "entries": 20,
                     "first_seen": "2026-01-15T00:00:00Z",
-                    "last_seen": "2026-02-07T11:00:00Z"
+                    "last_seen": "2026-02-07T11:00:00Z",
                 },
                 "auto-refactor": {
                     "suggestions_made": 150,
@@ -972,7 +988,7 @@ class TestIntegration:
                     "modification_rate": 6.7,
                     "entries": 15,
                     "first_seen": "2026-01-20T00:00:00Z",
-                    "last_seen": "2026-02-07T10:00:00Z"
+                    "last_seen": "2026-02-07T10:00:00Z",
                 },
                 "auto-test": {
                     "suggestions_made": 100,
@@ -984,7 +1000,7 @@ class TestIntegration:
                     "modification_rate": 10.0,
                     "entries": 10,
                     "first_seen": "2026-02-01T00:00:00Z",
-                    "last_seen": "2026-02-07T09:00:00Z"
+                    "last_seen": "2026-02-07T09:00:00Z",
                 },
                 "spec-to-code": {
                     "suggestions_made": 30,
@@ -996,7 +1012,7 @@ class TestIntegration:
                     "modification_rate": 6.7,
                     "entries": 5,
                     "first_seen": "2026-02-05T00:00:00Z",
-                    "last_seen": "2026-02-07T08:00:00Z"
+                    "last_seen": "2026-02-07T08:00:00Z",
                 },
                 "code-review": {
                     "suggestions_made": 20,
@@ -1008,23 +1024,26 @@ class TestIntegration:
                     "modification_rate": 35.0,
                     "entries": 3,
                     "first_seen": "2026-02-06T00:00:00Z",
-                    "last_seen": "2026-02-07T07:00:00Z"
-                }
-            }
+                    "last_seen": "2026-02-07T07:00:00Z",
+                },
+            },
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         output_path = tmp_path / "acceptance_report.md"
 
         # Run main
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -1082,7 +1101,7 @@ class TestIntegration:
                 "acceptance_rate": 45.0,
                 "rejection_rate": 45.0,
                 "modification_rate": 10.0,
-                "actions_tracked": 3
+                "actions_tracked": 3,
             },
             "by_action": {
                 "action-a": {
@@ -1093,7 +1112,7 @@ class TestIntegration:
                     "acceptance_rate": 50.0,
                     "rejection_rate": 40.0,
                     "modification_rate": 10.0,
-                    "entries": 5
+                    "entries": 5,
                 },
                 "action-b": {
                     "suggestions_made": 30,
@@ -1103,7 +1122,7 @@ class TestIntegration:
                     "acceptance_rate": 40.0,
                     "rejection_rate": 50.0,
                     "modification_rate": 10.0,
-                    "entries": 3
+                    "entries": 3,
                 },
                 "action-c": {
                     "suggestions_made": 20,
@@ -1113,22 +1132,25 @@ class TestIntegration:
                     "acceptance_rate": 40.0,
                     "rejection_rate": 50.0,
                     "modification_rate": 10.0,
-                    "entries": 2
-                }
-            }
+                    "entries": 2,
+                },
+            },
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         output_path = tmp_path / "acceptance_report.md"
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:
@@ -1157,7 +1179,7 @@ class TestIntegration:
                 "acceptance_rate": 70.0,
                 "rejection_rate": 23.3,
                 "modification_rate": 6.7,
-                "actions_tracked": 3
+                "actions_tracked": 3,
             },
             "by_action": {
                 "excellent-action": {  # >= 80%
@@ -1168,7 +1190,7 @@ class TestIntegration:
                     "acceptance_rate": 90.0,
                     "rejection_rate": 8.0,
                     "modification_rate": 2.0,
-                    "entries": 10
+                    "entries": 10,
                 },
                 "approaching-action": {  # 60-79%
                     "suggestions_made": 100,
@@ -1178,7 +1200,7 @@ class TestIntegration:
                     "acceptance_rate": 70.0,
                     "rejection_rate": 22.0,
                     "modification_rate": 8.0,
-                    "entries": 10
+                    "entries": 10,
                 },
                 "needs-work-action": {  # < 60%
                     "suggestions_made": 100,
@@ -1188,22 +1210,25 @@ class TestIntegration:
                     "acceptance_rate": 50.0,
                     "rejection_rate": 40.0,
                     "modification_rate": 10.0,
-                    "entries": 10
-                }
-            }
+                    "entries": 10,
+                },
+            },
         }
 
-        with open(input_path, 'w') as f:
+        with open(input_path, "w") as f:
             json.dump(metrics_data, f)
 
         output_path = tmp_path / "acceptance_report.md"
 
         import sys
+
         old_argv = sys.argv
         sys.argv = [
             "generate_metrics_report.py",
-            "--input", str(input_path),
-            "--output", str(output_path)
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
         ]
 
         try:

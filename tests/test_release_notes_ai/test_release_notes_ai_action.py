@@ -1,7 +1,6 @@
 """Tests for the release-notes-ai GitHub Action."""
 
 
-
 class TestReleaseNotesAiAction:
     """Test suite for release-notes-ai action."""
 
@@ -29,7 +28,9 @@ class TestReleaseNotesAiAction:
 
         assert "github-token:" in content, "github-token should be defined"
         # github-token is optional in this action with a default value
-        assert "required: false" in content or "default:" in content, "github-token should have default"
+        assert "required: false" in content or "default:" in content, (
+            "github-token should have default"
+        )
 
     def test_action_uses_composite_run_type(self, action_path):
         """Test that action uses composite run type."""
@@ -66,6 +67,7 @@ class TestReleaseNotesAiIntegration:
     def test_action_yaml_syntax(self, action_path):
         """Test that action.yml has valid YAML syntax."""
         import yaml
+
         action_file = action_path / "release-notes-ai" / "action.yml"
 
         with open(action_file) as f:

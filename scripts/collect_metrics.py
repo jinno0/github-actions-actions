@@ -46,15 +46,12 @@ def anonymize_repository(repo: str) -> str:
     if repo == "unknown":
         return repo
 
-    hash_obj = hashlib.sha256(repo.encode('utf-8'))
+    hash_obj = hashlib.sha256(repo.encode("utf-8"))
     return hash_obj.hexdigest()[:16]
 
 
 def collect_metrics(
-    action_name: str,
-    status: str,
-    duration_ms: int,
-    error_type: str = None
+    action_name: str, status: str, duration_ms: int, error_type: str = None
 ) -> dict:
     """
     Collect metrics for Action execution.
@@ -84,7 +81,7 @@ def collect_metrics(
 
     metrics = {
         "action_name": action_name,
-        "timestamp": datetime.now(UTC).isoformat().replace('+00:00', 'Z'),
+        "timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "status": status,
         "duration_ms": duration_ms,
         "repository_anonymous_id": repo_id,
@@ -141,7 +138,7 @@ def main():
     if len(sys.argv) < 4:
         print(
             f"Usage: {sys.argv[0]} <action_name> <status> <duration_ms> [error_type]",
-            file=sys.stderr
+            file=sys.stderr,
         )
         sys.exit(1)
 
@@ -159,7 +156,9 @@ def main():
     # Validate status
     valid_statuses = ["success", "failure", "error"]
     if status not in valid_statuses:
-        print(f"Warning: Invalid status '{status}', must be one of {valid_statuses}", file=sys.stderr)
+        print(
+            f"Warning: Invalid status '{status}', must be one of {valid_statuses}", file=sys.stderr
+        )
         status = "error"
 
     # Collect and send metrics
