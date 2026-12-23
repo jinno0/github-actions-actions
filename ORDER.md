@@ -6,8 +6,8 @@ Plan ID: `GHA-ACTIONS-STABLE-001`。事業参照は none。持続する成果と
 
 ## 短期の成果と優先順位
 
-1. **MS-001 — 検証入口の緑化**。現行リビジョンで失敗する 4 件の pytest（`tests/test_calculate_acceptance_rate.py`・`tests/test_generate_telemetry_report.py`）を最小修正で回復し、`pytest -q` を exit 0 にする。現在の Work は [MS-001-W1](docs/MILESTONES.md#work-ms-001-w1)。
-2. **MS-002 — 採用状況の測定証拠**。`scripts/scan_adoption.py` とメトリクス生成パイプラインを現行リビジョンで実行し、PURPOSE Phase 3 の「導入とフィードバック収集」の現状証拠を `metrics/` に残す。MS-001 の受入後に選ぶ。
+1. **MS-001 — 検証入口の緑化**。現行リビジョンで失敗する 4 件の pytest（`tests/test_calculate_acceptance_rate.py`・`tests/test_generate_telemetry_report.py`）を最小修正で回復し、`pytest -q` を exit 0 にする。[MS-001-W1](docs/MILESTONES.md#work-ms-001-w1) で達成。
+2. **MS-002 — 採用状況の測定証拠**。`scripts/scan_adoption.py` とメトリクス生成パイプラインを現行リビジョンで実行し、PURPOSE Phase 3 の「導入とフィードバック収集」の現状証拠を `metrics/` に残す。現在の Work は [MS-002-W1](docs/MILESTONES.md#work-ms-002-w1)。
 
 MS-002 は MS-001 の緑の検証入口に依存する。各 Work の具体的な Acceptance と状態は [MILESTONES](docs/MILESTONES.md) に記録する。
 

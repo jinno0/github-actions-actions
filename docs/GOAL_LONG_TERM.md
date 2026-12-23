@@ -20,7 +20,7 @@
 ## 証拠
 
 - 計画基準: 2026-12-24 / `9176554211164d78963cfc8e41296106c9265742`。
-- 現状観測: `pytest -q` は 4 failed / 496 passed / 2 skipped（失敗は `tests/test_calculate_acceptance_rate.py` と `tests/test_generate_telemetry_report.py` の時刻・データ依存系）。採用・受入メトリクスは `metrics/` に生成物があるが、現行リビジョンでの再生成証拠は未確認。
+- 計画開始時の観測: `pytest -q` は 4 failed / 496 passed / 2 skipped（失敗は `tests/test_calculate_acceptance_rate.py` と `tests/test_generate_telemetry_report.py` の時刻・データ依存系）。採用・受入メトリクスは `metrics/` に生成物があるが、現行リビジョンでの再生成証拠は未確認。
 
 ## 見直し基準
 

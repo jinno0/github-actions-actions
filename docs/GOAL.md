@@ -6,10 +6,8 @@ Updated: 2026-12-24
 
 ## Active Goal
 
-Plan `GHA-ACTIONS-STABLE-001` に沿って、現行リビジョンで失敗している 4 件の pytest を修正し、回帰を検出できる緑の検証入口を回復する。
-
-- 完了条件。`pytest -q` が exit 0 で失敗 0 件・coverage 閾値 80% を満たし、対象 commit・コマンド・結果を Evidence に記録する。失敗があれば原因と未達範囲を同じ Work に残す。
+Plan `GHA-ACTIONS-STABLE-001` の次の判断に使うため、現行版で採用状況と受入率の集計を再現し、対象範囲と欠測を [作業記録](MILESTONES.md) に残す。
 
 ## Next Action
 
-Milestone Work: [MS-001-W1](MILESTONES.md#work-ms-001-w1)
+Milestone Work: [MS-002-W1](MILESTONES.md#work-ms-002-w1)
