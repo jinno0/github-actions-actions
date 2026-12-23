@@ -71,6 +71,16 @@ AIエージェントがタスクを実行する際は、以下の手順を守っ
 5. **出力**
    - Summary, Decision trace, Files changed, Test result を記録
 
+## 計画の正本（Doc Spine）
+
+計画は次の順でたどる。各文書はここからリンクで到達できること：
+
+1. **長期計画**: [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md) — 到達点・依存・再評価条件
+2. **短期計画**: [ORDER.md](ORDER.md) — Plan ID と実行順
+3. **Work と受入条件**: [docs/MILESTONES.md](docs/MILESTONES.md) — 安定 Work ID と AC
+4. **現在の一手**: [docs/GOAL.md](docs/GOAL.md) — Active Goal と Next Action
+5. **ワーカー指示**: [docs/DOT.md](docs/DOT.md) — Dot の起動・報告・終了条件
+
 ## 人間へのフィードバック
 
 AIエージェントは以下の場合に人間に報告してください：
